@@ -1,0 +1,11 @@
+FormKey: 000863:StarfieldExchange.esm
+EditorID: SE_Tok_NoContract
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: No active contract. Accept one below to earn a bonus payout.
+Name:
+  TargetLanguage: English
+  Value: No active contract. Accept one below to earn a bonus payout.
+Flags: []
+BNAM: 4294967295

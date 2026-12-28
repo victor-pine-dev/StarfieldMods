@@ -1,0 +1,11 @@
+FormKey: 00087A:StarfieldExchange.esm
+EditorID: SE_Tok_MsgNoShip
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: No Home Ship detected. Claim or switch to a ship with cargo space.
+Name:
+  TargetLanguage: English
+  Value: No Home Ship detected. Claim or switch to a ship with cargo space.
+Flags: []
+BNAM: 4294967295

@@ -1,0 +1,11 @@
+FormKey: 000821:StarfieldExchange.esm
+EditorID: SE_Cargo_LuxuryGoods
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Luxury Consumer Crate
+Model:
+  File: SetDressing\SuppliesCrates\Supplies_Generic01.nif
+  LightLayer: 1
+Value: 1800
+Weight: 10

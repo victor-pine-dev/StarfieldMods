@@ -1,0 +1,11 @@
+FormKey: 000823:StarfieldExchange.esm
+EditorID: SE_Cargo_MiningAlloys
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Heavy Mining Alloys
+Model:
+  File: SetDressing\SuppliesCrates\Supplies_Generic01.nif
+  LightLayer: 1
+Value: 1250
+Weight: 22

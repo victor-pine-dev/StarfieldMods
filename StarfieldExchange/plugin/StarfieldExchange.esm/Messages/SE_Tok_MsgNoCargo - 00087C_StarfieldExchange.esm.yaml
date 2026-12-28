@@ -1,0 +1,11 @@
+FormKey: 00087C:StarfieldExchange.esm
+EditorID: SE_Tok_MsgNoCargo
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Not enough free Cargo space in your Home Ship Hold.
+Name:
+  TargetLanguage: English
+  Value: Not enough free Cargo space in your Home Ship Hold.
+Flags: []
+BNAM: 4294967295

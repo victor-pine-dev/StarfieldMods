@@ -1,0 +1,11 @@
+FormKey: 00087E:StarfieldExchange.esm
+EditorID: SE_Tok_MsgBought
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Purchase complete! Cargo loaded straight into your Home Ship Hold.
+Name:
+  TargetLanguage: English
+  Value: Purchase complete! Cargo loaded straight into your Home Ship Hold.
+Flags: []
+BNAM: 4294967295

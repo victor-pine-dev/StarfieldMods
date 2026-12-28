@@ -1,0 +1,37 @@
+FormKey: 00081A:StarfieldExchange.esm
+EditorID: SE_TMLM_HubSheet
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: REMOTE HUB PRICE SHEET
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Hub: <Token.Name=ViewHubTok>
+      Active News: <Token.Name=NewsTitleTok>
+
+      [ LIVE MARKET QUOTES ]
+      - Bio-MedTech Pallet: Buy <Token.Name=H0Buy> / Sell <Token.Name=H0Sell> | Stk <Token.Name=H0Stk>
+      - Luxury Consumer Crate: Buy <Token.Name=H1Buy> / Sell <Token.Name=H1Sell> | Stk <Token.Name=H1Stk>
+      - Refined Ore Pallet: Buy <Token.Name=H2Buy> / Sell <Token.Name=H2Sell> | Stk <Token.Name=H2Stk>
+      - Heavy Mining Alloys: Buy <Token.Name=H3Buy> / Sell <Token.Name=H3Sell> | Stk <Token.Name=H3Stk>
+      - Agri-Provisions Crate: Buy <Token.Name=H4Buy> / Sell <Token.Name=H4Sell> | Stk <Token.Name=H4Stk>
+      - Frontier Munitions Crate: Buy <Token.Name=H5Buy> / Sell <Token.Name=H5Sell> | Stk <Token.Name=H5Stk>
+      - Neon Cybernetics Crate: Buy <Token.Name=H6Buy> / Sell <Token.Name=H6Sell> | Stk <Token.Name=H6Stk>
+      - Synthetic Compounds Crate: Buy <Token.Name=H7Buy> / Sell <Token.Name=H7Sell> | Stk <Token.Name=H7Stk>
+      - Starship Hull Alloys: Buy <Token.Name=H8Buy> / Sell <Token.Name=H8Sell> | Stk <Token.Name=H8Stk>
+      - Exotic Resort Spirits: Buy <Token.Name=H9Buy> / Sell <Token.Name=H9Sell> | Stk <Token.Name=H9Stk>
+      - Black-Market Tech Crate: Buy <Token.Name=H10Buy> / Sell <Token.Name=H10Sell> | Stk <Token.Name=H10Stk>
+      - Staryard Precision Optics: Buy <Token.Name=H11Buy> / Sell <Token.Name=H11Sell> | Stk <Token.Name=H11Stk>
+      - Iron: Buy <Token.Name=H12Buy> / Sell <Token.Name=H12Sell> | Stk <Token.Name=H12Stk>
+      - Aluminum: Buy <Token.Name=H13Buy> / Sell <Token.Name=H13Sell> | Stk <Token.Name=H13Stk>
+      - Titanium: Buy <Token.Name=H14Buy> / Sell <Token.Name=H14Sell> | Stk <Token.Name=H14Stk>
+      - Uranium: Buy <Token.Name=H15Buy> / Sell <Token.Name=H15Sell> | Stk <Token.Name=H15Stk>
+      - Helium-3: Buy <Token.Name=H16Buy> / Sell <Token.Name=H16Sell> | Stk <Token.Name=H16Stk>
+      - Zero Wire: Buy <Token.Name=H17Buy> / Sell <Token.Name=H17Sell> | Stk <Token.Name=H17Stk>
+      - Tau Grade Rheostat: Buy <Token.Name=H18Buy> / Sell <Token.Name=H18Sell> | Stk <Token.Name=H18Stk>
+      - Vytinium Fuel Rod: Buy <Token.Name=H19Buy> / Sell <Token.Name=H19Sell> | Stk <Token.Name=H19Stk>
+  UseTemplatedText: False

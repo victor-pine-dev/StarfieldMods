@@ -1,0 +1,11 @@
+FormKey: 000824:StarfieldExchange.esm
+EditorID: SE_Cargo_Provisions
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Agri-Provisions Crate
+Model:
+  File: SetDressing\SuppliesCrates\Supplies_Food01.nif
+  LightLayer: 1
+Value: 850
+Weight: 15

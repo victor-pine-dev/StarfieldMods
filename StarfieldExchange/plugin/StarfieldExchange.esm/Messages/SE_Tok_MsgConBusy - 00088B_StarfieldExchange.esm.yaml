@@ -1,0 +1,11 @@
+FormKey: 00088B:StarfieldExchange.esm
+EditorID: SE_Tok_MsgConBusy
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Finish or abandon your active contract before accepting another.
+Name:
+  TargetLanguage: English
+  Value: Finish or abandon your active contract before accepting another.
+Flags: []
+BNAM: 4294967295

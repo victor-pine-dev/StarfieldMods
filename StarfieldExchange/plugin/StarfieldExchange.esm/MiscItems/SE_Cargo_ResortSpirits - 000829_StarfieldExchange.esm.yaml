@@ -1,0 +1,11 @@
+FormKey: 000829:StarfieldExchange.esm
+EditorID: SE_Cargo_ResortSpirits
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Exotic Resort Spirits
+Model:
+  File: SetDressing\SuppliesCrates\Supplies_Food01.nif
+  LightLayer: 1
+Value: 1450
+Weight: 12

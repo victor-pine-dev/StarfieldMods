@@ -1,0 +1,64 @@
+FormKey: 000814:StarfieldExchange.esm
+EditorID: SE_TMLM_Contracts
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: BULK HAUL CONTRACTS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Location: <Token.Name=CurHubTok>
+
+      [ ACTIVE CONTRACT ]
+      - Status: <Token.Name=ActConStateTok>
+      - Deliver: <Token.Name=ActConQty>x <Token.Name=ActConGood> -> <Token.Name=ActConDest>
+      - Bonus Payout: +<Token.Name=ActConBonus> cr  |  Time Left: <Token.Name=ActConHours>h in-game
+
+      [ AVAILABLE CONTRACTS ]
+      - #1: Haul <Token.Name=C0Qty>x <Token.Name=C0Good> -> <Token.Name=C0Dest> | Bonus +<Token.Name=C0Bonus> cr (72h)
+      - #2: Haul <Token.Name=C1Qty>x <Token.Name=C1Good> -> <Token.Name=C1Dest> | Bonus +<Token.Name=C1Bonus> cr (72h)
+      - #3: Haul <Token.Name=C2Qty>x <Token.Name=C2Good> -> <Token.Name=C2Dest> | Bonus +<Token.Name=C2Bonus> cr (72h)
+
+      [ RESULT ]
+      <Token.Name=FeedbackTok>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Deliver Active Contract Here
+  ID: 501
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Accept Contract #1'
+  ID: 502
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Accept Contract #2'
+  ID: 503
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Accept Contract #3'
+  ID: 504
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Refresh Contract Board
+  ID: 505
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Abandon Active Contract
+  ID: 506
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

@@ -1,0 +1,11 @@
+FormKey: 000885:StarfieldExchange.esm
+EditorID: SE_Tok_MsgConWrongHub
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Wrong star system! Fly to the contract's destination hub to deliver.
+Name:
+  TargetLanguage: English
+  Value: Wrong star system! Fly to the contract's destination hub to deliver.
+Flags: []
+BNAM: 4294967295

@@ -2,6 +2,8 @@
 .tools/
 **/build/
 **/*.esm
+!**/plugin/*.esm/
+!**/plugin/*.esm/**
 **/*.esp
 **/*.pex
 **/*.log

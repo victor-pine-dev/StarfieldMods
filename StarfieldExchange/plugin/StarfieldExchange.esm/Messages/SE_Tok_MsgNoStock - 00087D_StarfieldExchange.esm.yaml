@@ -1,0 +1,11 @@
+FormKey: 00087D:StarfieldExchange.esm
+EditorID: SE_Tok_MsgNoStock
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: This hub is out of stock. Check back after 24h or visit another hub.
+Name:
+  TargetLanguage: English
+  Value: This hub is out of stock. Check back after 24h or visit another hub.
+Flags: []
+BNAM: 4294967295

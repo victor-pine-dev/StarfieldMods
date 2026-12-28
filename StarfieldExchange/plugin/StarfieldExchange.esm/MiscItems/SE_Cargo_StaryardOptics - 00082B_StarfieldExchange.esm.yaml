@@ -1,0 +1,11 @@
+FormKey: 00082B:StarfieldExchange.esm
+EditorID: SE_Cargo_StaryardOptics
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Staryard Precision Optics
+Model:
+  File: SetDressing\SuppliesCrates\Supplies_Generic01.nif
+  LightLayer: 1
+Value: 2150
+Weight: 9

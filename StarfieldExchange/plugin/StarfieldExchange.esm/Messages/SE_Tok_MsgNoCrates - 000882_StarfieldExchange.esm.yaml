@@ -1,0 +1,11 @@
+FormKey: 000882:StarfieldExchange.esm
+EditorID: SE_Tok_MsgNoCrates
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: No bulk Trade Crates found in your Home Ship Hold.
+Name:
+  TargetLanguage: English
+  Value: No bulk Trade Crates found in your Home Ship Hold.
+Flags: []
+BNAM: 4294967295

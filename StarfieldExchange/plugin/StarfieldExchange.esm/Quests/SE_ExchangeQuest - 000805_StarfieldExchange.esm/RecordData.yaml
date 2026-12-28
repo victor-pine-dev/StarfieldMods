@@ -1,0 +1,435 @@
+FormKey: 000805:StarfieldExchange.esm
+EditorID: SE_ExchangeQuest
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SE_ExchangeQuestScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_ExchangeSlate
+      Object: 000801:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Msg_ClassicMenu
+      Object: 000803:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Credits001
+      Object: 00000F:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LocTypeStarSystem
+      Object: 00149F:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Constellation
+      Object: 000806:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_UC
+      Object: 000807:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Ryujin
+      Object: 000808:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Freestar
+      Object: 000809:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_NASA
+      Object: 00080A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_ThemeConst
+      Object: 000830:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_ThemeUC
+      Object: 000831:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_ThemeRyujin
+      Object: 000832:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_ThemeFS
+      Object: 000833:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_ThemeNASA
+      Object: 000834:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_HubNone
+      Object: 000835:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub0
+      Object: 000836:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub1
+      Object: 000837:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub2
+      Object: 000838:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub3
+      Object: 000839:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub4
+      Object: 00083A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub5
+      Object: 00083B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub6
+      Object: 00083C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Hub7
+      Object: 00083D:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good0
+      Object: 000840:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good1
+      Object: 000841:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good2
+      Object: 000842:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good3
+      Object: 000843:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good4
+      Object: 000844:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good5
+      Object: 000845:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good6
+      Object: 000846:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good7
+      Object: 000847:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good8
+      Object: 000848:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good9
+      Object: 000849:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good10
+      Object: 00084A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good11
+      Object: 00084B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good12
+      Object: 00084C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good13
+      Object: 00084D:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good14
+      Object: 00084E:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good15
+      Object: 00084F:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good16
+      Object: 000850:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good17
+      Object: 000851:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good18
+      Object: 000852:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Good19
+      Object: 000853:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_TagCheap
+      Object: 000854:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_TagHigh
+      Object: 000855:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_TagSurge
+      Object: 000856:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_TagFair
+      Object: 000857:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Rank0
+      Object: 000858:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Rank1
+      Object: 000859:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Rank2
+      Object: 00085A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Rank3
+      Object: 00085B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Rank4
+      Object: 00085C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_CharterOn
+      Object: 00085D:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_CharterOff
+      Object: 00085E:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_DockReady
+      Object: 00085F:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_DockRemote
+      Object: 000860:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_None
+      Object: 000861:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Yes
+      Object: 000862:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NoContract
+      Object: 000863:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT0
+      Object: 000864:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD0
+      Object: 000865:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT1
+      Object: 000866:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD1
+      Object: 000867:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT2
+      Object: 000868:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD2
+      Object: 000869:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT3
+      Object: 00086A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD3
+      Object: 00086B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT4
+      Object: 00086C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD4
+      Object: 00086D:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT5
+      Object: 00086E:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD5
+      Object: 00086F:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT6
+      Object: 000870:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD6
+      Object: 000871:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT7
+      Object: 000872:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD7
+      Object: 000873:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT8
+      Object: 000874:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD8
+      Object: 000875:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsT9
+      Object: 000876:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_NewsD9
+      Object: 000877:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgReady
+      Object: 000878:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgNotInHub
+      Object: 000879:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgNoShip
+      Object: 00087A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgNoCreds
+      Object: 00087B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgNoCargo
+      Object: 00087C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgNoStock
+      Object: 00087D:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgBought
+      Object: 00087E:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgSold
+      Object: 00087F:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgNoneOwned
+      Object: 000880:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgQuickSold
+      Object: 000881:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgNoCrates
+      Object: 000882:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConAccepted
+      Object: 000883:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConDelivered
+      Object: 000884:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConWrongHub
+      Object: 000885:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConShort
+      Object: 000886:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConAbandoned
+      Object: 000887:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConRefreshed
+      Object: 000888:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgCycleAdv
+      Object: 000889:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRefreshed
+      Object: 00088A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConBusy
+      Object: 00088B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgConActive
+      Object: 00088C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: HubLocations
+      Objects:
+      - Object: 061581:Starfield.esm
+      - Object: 061527:Starfield.esm
+      - Object: 061572:Starfield.esm
+      - Object: 06158E:Starfield.esm
+      - Object: 0615AF:Starfield.esm
+      - Object: 061591:Starfield.esm
+      - Object: 061569:Starfield.esm
+      - Object: 0615B0:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: CommodityForms
+      Objects:
+      - Object: 000820:StarfieldExchange.esm
+      - Object: 000821:StarfieldExchange.esm
+      - Object: 000822:StarfieldExchange.esm
+      - Object: 000823:StarfieldExchange.esm
+      - Object: 000824:StarfieldExchange.esm
+      - Object: 000825:StarfieldExchange.esm
+      - Object: 000826:StarfieldExchange.esm
+      - Object: 000827:StarfieldExchange.esm
+      - Object: 000828:StarfieldExchange.esm
+      - Object: 000829:StarfieldExchange.esm
+      - Object: 00082A:StarfieldExchange.esm
+      - Object: 00082B:StarfieldExchange.esm
+      - Object: 00556E:Starfield.esm
+      - Object: 00557D:Starfield.esm
+      - Object: 00556D:Starfield.esm
+      - Object: 005589:Starfield.esm
+      - Object: 00558E:Starfield.esm
+      - Object: 246B65:Starfield.esm
+      - Object: 246B68:Starfield.esm
+      - Object: 203EB3:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: ThemeTokens
+      Objects:
+      - Object: 000830:StarfieldExchange.esm
+      - Object: 000831:StarfieldExchange.esm
+      - Object: 000832:StarfieldExchange.esm
+      - Object: 000833:StarfieldExchange.esm
+      - Object: 000834:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: HubTokens
+      Objects:
+      - Object: 000836:StarfieldExchange.esm
+      - Object: 000837:StarfieldExchange.esm
+      - Object: 000838:StarfieldExchange.esm
+      - Object: 000839:StarfieldExchange.esm
+      - Object: 00083A:StarfieldExchange.esm
+      - Object: 00083B:StarfieldExchange.esm
+      - Object: 00083C:StarfieldExchange.esm
+      - Object: 00083D:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: GoodTokens
+      Objects:
+      - Object: 000840:StarfieldExchange.esm
+      - Object: 000841:StarfieldExchange.esm
+      - Object: 000842:StarfieldExchange.esm
+      - Object: 000843:StarfieldExchange.esm
+      - Object: 000844:StarfieldExchange.esm
+      - Object: 000845:StarfieldExchange.esm
+      - Object: 000846:StarfieldExchange.esm
+      - Object: 000847:StarfieldExchange.esm
+      - Object: 000848:StarfieldExchange.esm
+      - Object: 000849:StarfieldExchange.esm
+      - Object: 00084A:StarfieldExchange.esm
+      - Object: 00084B:StarfieldExchange.esm
+      - Object: 00084C:StarfieldExchange.esm
+      - Object: 00084D:StarfieldExchange.esm
+      - Object: 00084E:StarfieldExchange.esm
+      - Object: 00084F:StarfieldExchange.esm
+      - Object: 000850:StarfieldExchange.esm
+      - Object: 000851:StarfieldExchange.esm
+      - Object: 000852:StarfieldExchange.esm
+      - Object: 000853:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: RankTokens
+      Objects:
+      - Object: 000858:StarfieldExchange.esm
+      - Object: 000859:StarfieldExchange.esm
+      - Object: 00085A:StarfieldExchange.esm
+      - Object: 00085B:StarfieldExchange.esm
+      - Object: 00085C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: NewsTitleTokens
+      Objects:
+      - Object: 000864:StarfieldExchange.esm
+      - Object: 000866:StarfieldExchange.esm
+      - Object: 000868:StarfieldExchange.esm
+      - Object: 00086A:StarfieldExchange.esm
+      - Object: 00086C:StarfieldExchange.esm
+      - Object: 00086E:StarfieldExchange.esm
+      - Object: 000870:StarfieldExchange.esm
+      - Object: 000872:StarfieldExchange.esm
+      - Object: 000874:StarfieldExchange.esm
+      - Object: 000876:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: NewsDescTokens
+      Objects:
+      - Object: 000865:StarfieldExchange.esm
+      - Object: 000867:StarfieldExchange.esm
+      - Object: 000869:StarfieldExchange.esm
+      - Object: 00086B:StarfieldExchange.esm
+      - Object: 00086D:StarfieldExchange.esm
+      - Object: 00086F:StarfieldExchange.esm
+      - Object: 000871:StarfieldExchange.esm
+      - Object: 000873:StarfieldExchange.esm
+      - Object: 000875:StarfieldExchange.esm
+      - Object: 000877:StarfieldExchange.esm
+  Versioning:
+  - Break0
+  ExtraBindDataVersion: 0
+  Script:
+    Name: ''
+Name:
+  TargetLanguage: English
+  Value: Galactic Commodity Exchange
+Data:
+  Flags:
+  - StartGameEnabled
+  - StartsEnabled
+  - RunOnce
+  Unused: 0x000000
+  Type: Misc
+UnusedConditions: []
+Objectives: []
+Aliases: []

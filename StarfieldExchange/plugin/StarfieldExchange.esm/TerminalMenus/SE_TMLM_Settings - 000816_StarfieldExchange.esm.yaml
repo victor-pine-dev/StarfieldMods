@@ -1,0 +1,65 @@
+FormKey: 000816:StarfieldExchange.esm
+EditorID: SE_TMLM_Settings
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: FIELD GUIDE & OS SETTINGS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Current Theme: <Token.Name=ThemeTok>
+
+      [ QUICK FIELD GUIDE ]
+      - View prices & Best Routes anywhere in the galaxy.
+      - Fly into any of the 8 hub systems (orbit or landed) to buy/sell directly with your Home Ship Cargo Hold.
+      - Buying drains stock & raises prices; selling floods supply & drops prices. Markets recover 35% every 24h in-game.
+      - Galactic News shifts every 48h, creating +40% surges and -30% gluts.
+      - Rank up with net profit to cut brokerage fees from 6% down to 0% and boost hub stock.
+      - Tip: Bind Galactic Exchange Slate to Favorites for instant 0ms opening!
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Constellation (Navy & Gold)'
+  ID: 901
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: United Colonies (Blue & Silver)'
+  ID: 902
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Ryujin Industries (Crimson & Dark)'
+  ID: 903
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Freestar Collective (Amber)'
+  ID: 904
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: NASA (Classic Aerospace)'
+  ID: 905
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Advance Market Cycle +24h (Recover Stock & Roll News)
+  ID: 910
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Switch to Classic MessageBox Mode
+  ID: 920
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

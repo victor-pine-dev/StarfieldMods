@@ -1,0 +1,11 @@
+FormKey: 000879:StarfieldExchange.esm
+EditorID: SE_Tok_MsgNotInHub
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Fly into one of the 8 hub star systems (orbit or landed) to trade.
+Name:
+  TargetLanguage: English
+  Value: Fly into one of the 8 hub star systems (orbit or landed) to trade.
+Flags: []
+BNAM: 4294967295

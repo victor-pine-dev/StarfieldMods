@@ -1,0 +1,11 @@
+FormKey: 000883:StarfieldExchange.esm
+EditorID: SE_Tok_MsgConAccepted
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Contract accepted! Haul the cargo to the destination hub before time runs out.
+Name:
+  TargetLanguage: English
+  Value: Contract accepted! Haul the cargo to the destination hub before time runs out.
+Flags: []
+BNAM: 4294967295

@@ -1,0 +1,28 @@
+FormKey: 000803:StarfieldExchange.esm
+EditorID: SE_Msg_ClassicMenu
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Galactic Commodity Exchange (Classic Mode)
+    Pick an option below, or switch back to the full-screen Terminal OS.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Local Market Summary
+- Text:
+    TargetLanguage: English
+    Value: Best Trade Routes & News
+- Text:
+    TargetLanguage: English
+    Value: Active Contract Status
+- Text:
+    TargetLanguage: English
+    Value: Switch Back to Terminal OS Mode
+- Text:
+    TargetLanguage: English
+    Value: Close

@@ -1,0 +1,11 @@
+FormKey: 000880:StarfieldExchange.esm
+EditorID: SE_Tok_MsgNoneOwned
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: You have none of this commodity to sell.
+Name:
+  TargetLanguage: English
+  Value: You have none of this commodity to sell.
+Flags: []
+BNAM: 4294967295

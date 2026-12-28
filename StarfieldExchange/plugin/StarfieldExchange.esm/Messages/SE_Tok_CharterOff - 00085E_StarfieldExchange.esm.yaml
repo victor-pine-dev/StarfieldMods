@@ -1,0 +1,11 @@
+FormKey: 00085E:StarfieldExchange.esm
+EditorID: SE_Tok_CharterOff
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Inactive (Install FrontierRestoration.esm for +5% bonus)
+Name:
+  TargetLanguage: English
+  Value: Inactive (Install FrontierRestoration.esm for +5% bonus)
+Flags: []
+BNAM: 4294967295

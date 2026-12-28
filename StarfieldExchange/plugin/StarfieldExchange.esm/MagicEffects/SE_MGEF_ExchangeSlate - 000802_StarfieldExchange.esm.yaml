@@ -1,0 +1,30 @@
+FormKey: 000802:StarfieldExchange.esm
+EditorID: SE_MGEF_ExchangeSlate
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SE_ExchangeSlateEffectScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_ExchangeQuest
+      Object: 000805:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_ExchangeSlate
+      Object: 000801:StarfieldExchange.esm
+Name:
+  TargetLanguage: English
+  Value: Open Galactic Exchange
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+Flags:
+- NoHitEvent
+- HideInUI
+Unknown: 0x00000000000000000000000000000000000000000000
+Unknown2: '[]'
+Description:
+  TargetLanguage: English
+  Value: ''
+DATADataTypeState:
+- Break0

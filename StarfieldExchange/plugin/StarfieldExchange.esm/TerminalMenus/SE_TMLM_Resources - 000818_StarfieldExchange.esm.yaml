@@ -1,0 +1,82 @@
+FormKey: 000818:StarfieldExchange.esm
+EditorID: SE_TMLM_Resources
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: VANILLA RESOURCES & PARTS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Hub: <Token.Name=CurHubTok>  |  Free Cargo: <Token.Name=ShipFree> kg  |  Credits: <Token.Name=PlayCr> cr
+      Reads both your Home Ship Cargo Hold and personal inventory when selling.
+
+      [ LIVE RESOURCE QUOTES ]
+      - Iron: Buy <Token.Name=G12Buy> / Sell <Token.Name=G12Sell> | Stk <Token.Name=G12Stk> | Own <Token.Name=G12Own> <Token.Name=G12Tag>
+      - Aluminum: Buy <Token.Name=G13Buy> / Sell <Token.Name=G13Sell> | Stk <Token.Name=G13Stk> | Own <Token.Name=G13Own> <Token.Name=G13Tag>
+      - Titanium: Buy <Token.Name=G14Buy> / Sell <Token.Name=G14Sell> | Stk <Token.Name=G14Stk> | Own <Token.Name=G14Own> <Token.Name=G14Tag>
+      - Uranium: Buy <Token.Name=G15Buy> / Sell <Token.Name=G15Sell> | Stk <Token.Name=G15Stk> | Own <Token.Name=G15Own> <Token.Name=G15Tag>
+      - Helium-3: Buy <Token.Name=G16Buy> / Sell <Token.Name=G16Sell> | Stk <Token.Name=G16Stk> | Own <Token.Name=G16Own> <Token.Name=G16Tag>
+      - Zero Wire: Buy <Token.Name=G17Buy> / Sell <Token.Name=G17Sell> | Stk <Token.Name=G17Stk> | Own <Token.Name=G17Own> <Token.Name=G17Tag>
+      - Tau Grade Rheostat: Buy <Token.Name=G18Buy> / Sell <Token.Name=G18Sell> | Stk <Token.Name=G18Stk> | Own <Token.Name=G18Own> <Token.Name=G18Tag>
+      - Vytinium Fuel Rod: Buy <Token.Name=G19Buy> / Sell <Token.Name=G19Sell> | Stk <Token.Name=G19Stk> | Own <Token.Name=G19Own> <Token.Name=G19Tag>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Iron
+  ID: 212
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Aluminum
+  ID: 213
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Titanium
+  ID: 214
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Uranium
+  ID: 215
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Helium-3
+  ID: 216
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Zero Wire
+  ID: 217
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Tau Grade Rheostat
+  ID: 218
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Vytinium Fuel Rod
+  ID: 219
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm

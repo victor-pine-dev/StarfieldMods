@@ -1,0 +1,11 @@
+FormKey: 000826:StarfieldExchange.esm
+EditorID: SE_Cargo_Cybernetics
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Neon Cybernetics Crate
+Model:
+  File: SetDressing\SuppliesCrates\Supplies_Medical01.nif
+  LightLayer: 1
+Value: 2400
+Weight: 8

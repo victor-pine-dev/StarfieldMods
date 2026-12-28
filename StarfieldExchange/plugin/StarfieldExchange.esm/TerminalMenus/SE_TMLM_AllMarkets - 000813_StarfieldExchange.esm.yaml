@@ -1,0 +1,81 @@
+FormKey: 000813:StarfieldExchange.esm
+EditorID: SE_TMLM_AllMarkets
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: GALACTIC MARKET DIRECTORY
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Select any star system below to inspect its live buy/sell prices and stock levels remotely.
+
+      [ HUB SPECIALTIES ]
+      - Alpha Centauri: Exports Bio-MedTech, Luxury Goods  |  Buys Ore, Spirits
+      - Sol (Cydonia): Exports Refined Ore, Mining Alloys, Iron, He-3  |  Buys Provisions, Arms
+      - Cheyenne (Akila): Exports Provisions, Frontier Arms  |  Buys Bio-MedTech, Cybernetics
+      - Volii (Neon): Exports Cybernetics, Chem Synth  |  Buys Spirits, Zero Wire, Optics
+      - Valo (Hopetown): Exports Hull Alloys  |  Buys Mining Alloys, Titanium, Aluminum
+      - Porrima (Paradiso): Exports Resort Spirits  |  Buys Luxury Goods, Provisions
+      - Kryx (The Key): Exports Black-Market Tech  |  Buys Munitions, Cybernetics, Rheostats
+      - Narion (Stroud-Eklund): Exports Staryard Optics  |  Buys Hull Alloys, Titanium, Vytinium
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Alpha Centauri (New Atlantis)
+  ID: 410
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Sol (Cydonia)
+  ID: 411
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Cheyenne (Akila City)
+  ID: 412
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Volii (Neon)
+  ID: 413
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Valo (Hopetown)
+  ID: 414
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Porrima (Paradiso / Red Mile)
+  ID: 415
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Kryx (The Key)
+  ID: 416
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Narion (Stroud-Eklund Staryard)
+  ID: 417
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 00081A:StarfieldExchange.esm

@@ -1,0 +1,11 @@
+FormKey: 00087B:StarfieldExchange.esm
+EditorID: SE_Tok_MsgNoCreds
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Not enough Credits to complete this purchase.
+Name:
+  TargetLanguage: English
+  Value: Not enough Credits to complete this purchase.
+Flags: []
+BNAM: 4294967295

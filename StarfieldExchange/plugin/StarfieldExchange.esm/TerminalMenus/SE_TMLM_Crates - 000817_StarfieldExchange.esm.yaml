@@ -1,0 +1,113 @@
+FormKey: 000817:StarfieldExchange.esm
+EditorID: SE_TMLM_Crates
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: REGIONAL BULK TRADE CRATES
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Hub: <Token.Name=CurHubTok>  |  Free Cargo: <Token.Name=ShipFree> kg  |  Credits: <Token.Name=PlayCr> cr
+
+      [ LIVE CRATE QUOTES ]
+      - Bio-MedTech Pallet: Buy <Token.Name=G0Buy> / Sell <Token.Name=G0Sell> | Stk <Token.Name=G0Stk> | Hold <Token.Name=G0Own> <Token.Name=G0Tag>
+      - Luxury Consumer Crate: Buy <Token.Name=G1Buy> / Sell <Token.Name=G1Sell> | Stk <Token.Name=G1Stk> | Hold <Token.Name=G1Own> <Token.Name=G1Tag>
+      - Refined Ore Pallet: Buy <Token.Name=G2Buy> / Sell <Token.Name=G2Sell> | Stk <Token.Name=G2Stk> | Hold <Token.Name=G2Own> <Token.Name=G2Tag>
+      - Heavy Mining Alloys: Buy <Token.Name=G3Buy> / Sell <Token.Name=G3Sell> | Stk <Token.Name=G3Stk> | Hold <Token.Name=G3Own> <Token.Name=G3Tag>
+      - Agri-Provisions Crate: Buy <Token.Name=G4Buy> / Sell <Token.Name=G4Sell> | Stk <Token.Name=G4Stk> | Hold <Token.Name=G4Own> <Token.Name=G4Tag>
+      - Frontier Munitions Crate: Buy <Token.Name=G5Buy> / Sell <Token.Name=G5Sell> | Stk <Token.Name=G5Stk> | Hold <Token.Name=G5Own> <Token.Name=G5Tag>
+      - Neon Cybernetics Crate: Buy <Token.Name=G6Buy> / Sell <Token.Name=G6Sell> | Stk <Token.Name=G6Stk> | Hold <Token.Name=G6Own> <Token.Name=G6Tag>
+      - Synthetic Compounds Crate: Buy <Token.Name=G7Buy> / Sell <Token.Name=G7Sell> | Stk <Token.Name=G7Stk> | Hold <Token.Name=G7Own> <Token.Name=G7Tag>
+      - Starship Hull Alloys: Buy <Token.Name=G8Buy> / Sell <Token.Name=G8Sell> | Stk <Token.Name=G8Stk> | Hold <Token.Name=G8Own> <Token.Name=G8Tag>
+      - Exotic Resort Spirits: Buy <Token.Name=G9Buy> / Sell <Token.Name=G9Sell> | Stk <Token.Name=G9Stk> | Hold <Token.Name=G9Own> <Token.Name=G9Tag>
+      - Black-Market Tech Crate: Buy <Token.Name=G10Buy> / Sell <Token.Name=G10Sell> | Stk <Token.Name=G10Stk> | Hold <Token.Name=G10Own> <Token.Name=G10Tag>
+      - Staryard Precision Optics: Buy <Token.Name=G11Buy> / Sell <Token.Name=G11Sell> | Stk <Token.Name=G11Stk> | Hold <Token.Name=G11Own> <Token.Name=G11Tag>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Bio-MedTech Pallet (12 kg)
+  ID: 200
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Luxury Consumer Crate (10 kg)
+  ID: 201
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Refined Ore Pallet (25 kg)
+  ID: 202
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Heavy Mining Alloys (22 kg)
+  ID: 203
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Agri-Provisions Crate (15 kg)
+  ID: 204
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Frontier Munitions (16 kg)
+  ID: 205
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Neon Cybernetics (8 kg)
+  ID: 206
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Synthetic Compounds (10 kg)
+  ID: 207
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Starship Hull Alloys (24 kg)
+  ID: 208
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Exotic Resort Spirits (12 kg)
+  ID: 209
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Black-Market Tech (14 kg)
+  ID: 210
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: Staryard Optics (9 kg)
+  ID: 211
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000819:StarfieldExchange.esm

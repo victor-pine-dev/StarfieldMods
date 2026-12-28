@@ -1,0 +1,11 @@
+FormKey: 000822:StarfieldExchange.esm
+EditorID: SE_Cargo_RefinedOre
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Refined Ore Pallet
+Model:
+  File: SetDressing\SuppliesCrates\Supplies_Generic01.nif
+  LightLayer: 1
+Value: 950
+Weight: 25

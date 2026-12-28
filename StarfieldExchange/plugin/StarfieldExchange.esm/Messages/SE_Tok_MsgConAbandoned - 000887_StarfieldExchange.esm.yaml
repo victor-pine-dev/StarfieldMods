@@ -1,0 +1,11 @@
+FormKey: 000887:StarfieldExchange.esm
+EditorID: SE_Tok_MsgConAbandoned
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Active contract abandoned.
+Name:
+  TargetLanguage: English
+  Value: Active contract abandoned.
+Flags: []
+BNAM: 4294967295

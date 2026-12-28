@@ -1,0 +1,36 @@
+FormKey: 000815:StarfieldExchange.esm
+EditorID: SE_TMLM_Career
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: CARGO MANIFEST & TRADER CAREER
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Trader Rank: <Token.Name=RankTok>
+      Frontier Charter: <Token.Name=CharterTok>
+
+      [ LIFETIME PERFORMANCE ]
+      - Net Trading Profit: <Token.Name=NetProfit> cr
+      - Total Revenue: <Token.Name=TotalRev> cr
+      - Trades Executed: <Token.Name=TotalTrades>
+      - Contracts Completed: <Token.Name=ConDone>
+
+      [ HOME SHIP CARGO HOLD ]
+      - Capacity: <Token.Name=ShipUsed> / <Token.Name=ShipMax> kg (<Token.Name=ShipFree> kg free)
+      - Bio-MedTech Pallet: <Token.Name=G0Own> crate(s)
+      - Luxury Consumer Crate: <Token.Name=G1Own> crate(s)
+      - Refined Ore Pallet: <Token.Name=G2Own> crate(s)
+      - Heavy Mining Alloys: <Token.Name=G3Own> crate(s)
+      - Agri-Provisions Crate: <Token.Name=G4Own> crate(s)
+      - Frontier Munitions Crate: <Token.Name=G5Own> crate(s)
+      - Neon Cybernetics Crate: <Token.Name=G6Own> crate(s)
+      - Synthetic Compounds Crate: <Token.Name=G7Own> crate(s)
+      - Starship Hull Alloys: <Token.Name=G8Own> crate(s)
+      - Exotic Resort Spirits: <Token.Name=G9Own> crate(s)
+      - Black-Market Tech Crate: <Token.Name=G10Own> crate(s)
+      - Staryard Precision Optics: <Token.Name=G11Own> crate(s)
+  UseTemplatedText: False

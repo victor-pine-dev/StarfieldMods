@@ -1,0 +1,11 @@
+FormKey: 00082A:StarfieldExchange.esm
+EditorID: SE_Cargo_BlackMarket
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Black-Market Tech Crate
+Model:
+  File: SetDressing\Crates\CrimsonFleetCrates\Crate_CrimsonFleet01.nif
+  LightLayer: 1
+Value: 2800
+Weight: 14

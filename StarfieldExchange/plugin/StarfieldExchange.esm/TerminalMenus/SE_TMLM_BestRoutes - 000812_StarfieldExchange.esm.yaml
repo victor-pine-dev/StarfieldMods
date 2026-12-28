@@ -1,0 +1,31 @@
+FormKey: 000812:StarfieldExchange.esm
+EditorID: SE_TMLM_BestRoutes
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: BEST TRADE ROUTES & NEWS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      [ GALACTIC NEWS ]
+      - <Token.Name=NewsTitleTok>: <Token.Name=NewsDescTok>
+
+      [ TOP 5 LIVE ROUTES (BUY -> SELL) ]
+      - 1. <Token.Name=R0Good>: <Token.Name=R0BuyHub> (<Token.Name=R0BuyPr> cr) -> <Token.Name=R0SellHub> (<Token.Name=R0SellPr> cr) | +<Token.Name=R0Prof> cr/u
+      - 2. <Token.Name=R1Good>: <Token.Name=R1BuyHub> (<Token.Name=R1BuyPr> cr) -> <Token.Name=R1SellHub> (<Token.Name=R1SellPr> cr) | +<Token.Name=R1Prof> cr/u
+      - 3. <Token.Name=R2Good>: <Token.Name=R2BuyHub> (<Token.Name=R2BuyPr> cr) -> <Token.Name=R2SellHub> (<Token.Name=R2SellPr> cr) | +<Token.Name=R2Prof> cr/u
+      - 4. <Token.Name=R3Good>: <Token.Name=R3BuyHub> (<Token.Name=R3BuyPr> cr) -> <Token.Name=R3SellHub> (<Token.Name=R3SellPr> cr) | +<Token.Name=R3Prof> cr/u
+      - 5. <Token.Name=R4Good>: <Token.Name=R4BuyHub> (<Token.Name=R4BuyPr> cr) -> <Token.Name=R4SellHub> (<Token.Name=R4SellPr> cr) | +<Token.Name=R4Prof> cr/u
+
+      Prices include your current Trader Rank brokerage fee and Frontier Charter bonus.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Refresh Live Quotes & Best Routes
+  ID: 401
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
