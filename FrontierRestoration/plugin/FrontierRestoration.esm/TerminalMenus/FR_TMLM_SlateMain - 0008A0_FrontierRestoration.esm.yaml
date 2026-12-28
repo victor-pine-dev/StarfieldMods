@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: FRONTIER COMMAND OS
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: FRONTIER COMMAND OS
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -24,7 +27,7 @@ MenuItems:
     TargetLanguage: English
     Value: All Sites
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 1
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -33,7 +36,7 @@ MenuItems:
     TargetLanguage: English
     Value: Travel & Map
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 2
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -42,7 +45,7 @@ MenuItems:
     TargetLanguage: English
     Value: Field Build
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 3
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -51,7 +54,7 @@ MenuItems:
     TargetLanguage: English
     Value: Field Tools
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 4
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -60,7 +63,7 @@ MenuItems:
     TargetLanguage: English
     Value: Field Guide
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 5
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -69,7 +72,7 @@ MenuItems:
     TargetLanguage: English
     Value: OS Settings
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 6
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

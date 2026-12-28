@@ -81,6 +81,24 @@ VirtualMachineAdapter:
       Name: FR_Term_Site_NASA
       Object: 000899:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Slate_CrimsonFleet
+      Object: 00089A:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Slate_Slayton
+      Object: 00089B:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Site_CrimsonFleet
+      Object: 00089C:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Term_Site_Slayton
+      Object: 00089D:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ThemeCrimson
+      Object: 000904:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Tok_ThemeSlayton
+      Object: 000905:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: FR_Tok_ThemeConst
       Object: 0008C0:FrontierRestoration.esm
     - MutagenObjectType: ScriptObjectProperty

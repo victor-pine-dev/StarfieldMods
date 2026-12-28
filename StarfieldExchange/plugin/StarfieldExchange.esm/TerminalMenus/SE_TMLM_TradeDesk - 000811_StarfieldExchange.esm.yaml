@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: LOCAL TRADE DESK
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: LOCAL TRADE DESK
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -23,6 +26,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Regional Bulk Trade Crates (12 Commodities)
+  Flags:
+  - OverrideItemText
   ID: 101
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -30,6 +35,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Vanilla Resources & Parts (8 Commodities)
+  Flags:
+  - OverrideItemText
   ID: 102
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

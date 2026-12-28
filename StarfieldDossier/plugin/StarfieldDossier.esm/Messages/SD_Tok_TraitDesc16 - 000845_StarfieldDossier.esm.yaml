@@ -1,0 +1,11 @@
+FormKey: 000845:StarfieldDossier.esm
+EditorID: SD_Tok_TraitDesc16
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: Spaced (+50 Health & O2 in space; lower on planet surfaces)
+Name:
+  TargetLanguage: English
+  Value: Spaced (+50 Health & O2 in space; lower on planet surfaces)
+Flags: []
+BNAM: 4294967295

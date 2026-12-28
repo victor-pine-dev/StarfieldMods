@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: ALL RESTORED SITES
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: ALL RESTORED SITES
 BodyTexts:
 - Text:
     TargetLanguage: English

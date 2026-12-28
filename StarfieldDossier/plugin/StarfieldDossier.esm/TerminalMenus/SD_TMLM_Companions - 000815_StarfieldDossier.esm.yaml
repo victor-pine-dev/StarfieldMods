@@ -5,7 +5,10 @@ Name:
   TargetLanguage: English
   Value: COMPANION AFFINITY & STATUS
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: COMPANION AFFINITY & STATUS
 BodyTexts:
 - Text:
     TargetLanguage: English

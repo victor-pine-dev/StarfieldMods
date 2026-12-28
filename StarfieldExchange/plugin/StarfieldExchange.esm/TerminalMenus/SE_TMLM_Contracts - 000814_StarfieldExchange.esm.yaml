@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: BULK HAUL CONTRACTS
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: BULK HAUL CONTRACTS
 BodyTexts:
 - Text:
     TargetLanguage: English

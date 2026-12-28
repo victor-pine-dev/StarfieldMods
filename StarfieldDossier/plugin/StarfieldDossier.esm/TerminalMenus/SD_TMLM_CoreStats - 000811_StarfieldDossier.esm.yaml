@@ -5,7 +5,10 @@ Name:
   TargetLanguage: English
   Value: CORE STATS & RESISTANCES
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: CORE STATS & RESISTANCES
 BodyTexts:
 - Text:
     TargetLanguage: English

@@ -5,7 +5,10 @@ Name:
   TargetLanguage: English
   Value: REMOTE HUB PRICE SHEET
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: REMOTE HUB PRICE SHEET
 BodyTexts:
 - Text:
     TargetLanguage: English

@@ -16,6 +16,8 @@ Group TerminalUI
     Form Property SE_Term_Ryujin Auto Const
     Form Property SE_Term_Freestar Auto Const
     Form Property SE_Term_NASA Auto Const
+    Form Property SE_Term_CrimsonFleet Auto Const
+    Form Property SE_Term_Slayton Auto Const
 EndGroup
 
 Group TokenLists
@@ -61,11 +63,13 @@ Group StatusTokens
     Message Property SE_Tok_MsgRefreshed Auto Const
     Message Property SE_Tok_MsgConBusy Auto Const
     Message Property SE_Tok_MsgConActive Auto Const
+    Message Property SE_Tok_ThemeCrimson Auto Const
+    Message Property SE_Tok_ThemeSlayton Auto Const
 EndGroup
 
 Bool bSlateGranted = false
 Bool bMarketInit = false
-Int ThemeIndex = 0
+Int ThemeIndex = 6
 Bool bUseClassicPopup = false
 ObjectReference HiddenTerminalRef
 Int HiddenTerminalTheme = -1
@@ -972,6 +976,10 @@ Form Function GetTerminalForm(Int aiTheme)
         Return SE_Term_Freestar
     ElseIf aiTheme == 4 && SE_Term_NASA != None
         Return SE_Term_NASA
+    ElseIf aiTheme == 5 && SE_Term_CrimsonFleet != None
+        Return SE_Term_CrimsonFleet
+    ElseIf aiTheme == 6 && SE_Term_Slayton != None
+        Return SE_Term_Slayton
     EndIf
     Return SE_Term_Constellation
 EndFunction
@@ -1376,9 +1384,11 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
         ActiveConHours = 0
         LastFeedbackCode = 15
         PopulateSubpageTokens(tRef, p)
-    ElseIf auiMenuItemID >= 901 && auiMenuItemID <= 905
+    ElseIf auiMenuItemID >= 901 && auiMenuItemID <= 907
         ThemeIndex = auiMenuItemID - 901
-        SetTok(tRef, "ThemeTok", ThemeTokens[ThemeIndex])
+        If ThemeTokens != None && ThemeIndex < ThemeTokens.Length
+            SetTok(tRef, "ThemeTok", ThemeTokens[ThemeIndex])
+        EndIf
         Debug.Notification("Exchange OS Theme updated! Reopen slate to view the new theme.")
     ElseIf auiMenuItemID == 910
         AdvanceMarketCycle()

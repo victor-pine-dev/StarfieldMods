@@ -3,16 +3,20 @@ EditorID: SD_TMLM_Settings
 FormVersion: 582
 Name:
   TargetLanguage: English
-  Value: SETTINGS & OS COLOR THEMES
-ShowBodyText: Folder
-Style: Windows
+  Value: THEME & ALERT SETTINGS
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: DOSSIER SETTINGS & COLOR THEMES
 BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Current Theme: <Token.Name=ThemeName>  |  Affinity Alerts: <Token.Name=AlertsState>
+      Current Theme: <Token.Name=ThemeName>
+      Live Companion Affinity Alerts: <Token.Name=AlertsState>
 
-      Pick a faction OS theme below. Reopen your Personal Dossier Slate from Aid or Favorites to apply the new color and logo theme.
+      Pick one of Starfield's 7 native corporate and faction themes below. Reopen your Personal Dossier Slate to see the new color theme and splash logo.
   UseTemplatedText: False
 MenuItems:
 - Text:
@@ -41,7 +45,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Freestar Collective (Amber)'
+    Value: 'Theme: Freestar Collective (Warm Amber)'
   ID: 204
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
@@ -49,6 +53,18 @@ MenuItems:
     TargetLanguage: English
     Value: 'Theme: NASA (Classic Aerospace)'
   ID: 205
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Crimson Fleet (Dark Red & Black)'
+  ID: 206
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Slayton Aerospace (Corporate Teal)'
+  ID: 207
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:

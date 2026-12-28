@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: SETUP STEPS & INCOME
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: SETUP STEPS & INCOME
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -31,6 +34,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: 'Step 1: Clean Corpses & Secure Area'
+  Flags:
+  - OverrideItemText
   ID: 502
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -38,6 +43,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: 'Step 2: Choose Facility Role & Yield Locker'
+  Flags:
+  - OverrideItemText
   ID: 503
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -45,6 +52,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: 'Step 3: Hire 2 Workers & 2 Guards'
+  Flags:
+  - OverrideItemText
   ID: 504
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

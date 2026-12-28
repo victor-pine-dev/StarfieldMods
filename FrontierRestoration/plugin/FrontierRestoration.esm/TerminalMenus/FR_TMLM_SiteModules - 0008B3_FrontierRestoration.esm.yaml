@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: BUILD / PACK UP MODULES
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: BUILD / PACK UP MODULES
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -25,6 +28,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Workshop Bay (Deploy / Pack Up)
+  Flags:
+  - OverrideItemText
   ID: 601
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -32,6 +37,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Trade & Yield Hub (Deploy / Pack Up)
+  Flags:
+  - OverrideItemText
   ID: 602
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -39,6 +46,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Crew Quarters (Deploy / Pack Up)
+  Flags:
+  - OverrideItemText
   ID: 603
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -46,6 +55,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Research & Med Bay (Deploy / Pack Up)
+  Flags:
+  - OverrideItemText
   ID: 604
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -53,6 +64,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Hydroponics Bay - Indoor (Deploy / Pack Up)
+  Flags:
+  - OverrideItemText
   ID: 605
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -60,6 +73,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Outdoor Farm Plots & Greenhouse (Deploy / Pack Up)
+  Flags:
+  - OverrideItemText
   ID: 606
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

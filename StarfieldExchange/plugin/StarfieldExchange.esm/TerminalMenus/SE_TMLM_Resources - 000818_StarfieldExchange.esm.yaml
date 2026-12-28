@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: VANILLA RESOURCES & PARTS
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: VANILLA RESOURCES & PARTS
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -27,6 +30,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Iron
+  Flags:
+  - OverrideItemText
   ID: 212
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -34,6 +39,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Aluminum
+  Flags:
+  - OverrideItemText
   ID: 213
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -41,6 +48,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Titanium
+  Flags:
+  - OverrideItemText
   ID: 214
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -48,6 +57,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Uranium
+  Flags:
+  - OverrideItemText
   ID: 215
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -55,6 +66,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Helium-3
+  Flags:
+  - OverrideItemText
   ID: 216
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -62,6 +75,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Zero Wire
+  Flags:
+  - OverrideItemText
   ID: 217
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -69,6 +84,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Tau Grade Rheostat
+  Flags:
+  - OverrideItemText
   ID: 218
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -76,6 +93,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Vytinium Fuel Rod
+  Flags:
+  - OverrideItemText
   ID: 219
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

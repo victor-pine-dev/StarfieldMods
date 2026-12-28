@@ -5,7 +5,10 @@ Name:
   TargetLanguage: English
   Value: SHIP & CREW TELEMETRY
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: SHIP & CREW TELEMETRY
 BodyTexts:
 - Text:
     TargetLanguage: English

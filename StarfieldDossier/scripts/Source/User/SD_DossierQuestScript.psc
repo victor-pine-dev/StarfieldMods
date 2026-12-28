@@ -84,6 +84,8 @@ Group TerminalUI
     Form Property SD_Term_Ryujin Auto Const
     Form Property SD_Term_Freestar Auto Const
     Form Property SD_Term_NASA Auto Const
+    Form Property SD_Term_CrimsonFleet Auto Const
+    Form Property SD_Term_Slayton Auto Const
 EndGroup
 
 Group StatusTokens
@@ -106,6 +108,15 @@ Group StatusTokens
     Message Property SD_Tok_Ryujin Auto Const
     Message Property SD_Tok_Freestar Auto Const
     Message Property SD_Tok_NASA Auto Const
+    Message Property SD_Tok_CrimsonFleet Auto Const
+    Message Property SD_Tok_Slayton Auto Const
+    Message Property SD_Tok_NoTraits Auto Const
+    Message Property SD_Tok_EmptyLine Auto Const
+    Message Property SD_Tok_Unlocked Auto Const
+    Message Property SD_Tok_NotFound Auto Const
+    Message Property SD_Tok_OnCrew Auto Const
+    Message Property SD_Tok_NotCrew Auto Const
+    Message[] Property TraitDescTokens Auto Const
 EndGroup
 
 Bool bSlateGranted = false
@@ -113,7 +124,7 @@ Bool bShowFullMagChecklist = false
 Bool bAffinityAlertsDisabled = false
 Float[] LastCompAffinity
 
-Int ThemeIndex = 0
+Int ThemeIndex = 1
 Bool bUseClassicPopup = false
 ObjectReference HiddenTerminalRef
 Int HiddenTerminalTheme = -1
@@ -384,6 +395,10 @@ Form Function GetTerminalFormByTheme(Int aiTheme)
         Return SD_Term_Freestar
     ElseIf aiTheme == 4 && SD_Term_NASA != None
         Return SD_Term_NASA
+    ElseIf aiTheme == 5 && SD_Term_CrimsonFleet != None
+        Return SD_Term_CrimsonFleet
+    ElseIf aiTheme == 6 && SD_Term_Slayton != None
+        Return SD_Term_Slayton
     EndIf
     Return SD_Term_Constellation
 EndFunction
@@ -397,6 +412,10 @@ Message Function GetThemeNameToken(Int aiTheme)
         Return SD_Tok_Freestar
     ElseIf aiTheme == 4 && SD_Tok_NASA != None
         Return SD_Tok_NASA
+    ElseIf aiTheme == 5 && SD_Tok_CrimsonFleet != None
+        Return SD_Tok_CrimsonFleet
+    ElseIf aiTheme == 6 && SD_Tok_Slayton != None
+        Return SD_Tok_Slayton
     EndIf
     Return SD_Tok_Constellation
 EndFunction
@@ -479,7 +498,7 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
             EndIf
             Debug.Notification("Dossier Affinity Alerts: ON.")
         EndIf
-    ElseIf auiMenuItemID >= 201 && auiMenuItemID <= 205
+    ElseIf auiMenuItemID >= 201 && auiMenuItemID <= 207
         ThemeIndex = auiMenuItemID - 201
         Message thTok = GetThemeNameToken(ThemeIndex)
         If tRef != None && thTok != None
@@ -592,29 +611,54 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("MagNasa", AppendMultiMagLine(p, MagNasaPerks, "", 10, ""))
     t.AddTextReplacementValue("MagStarship", AppendMultiMagLine(p, MagStarshipPerks, "", 10, ""))
 
-    ; 17 Character Traits
+    ; Active Character Traits (show ONLY traits the player actually has)
+    Int activeTraitCount = 0
+    Message slot0 = SD_Tok_NoTraits
+    Message slot1 = SD_Tok_EmptyLine
+    Message slot2 = SD_Tok_EmptyLine
     If TraitPerks != None
         Int ti = 0
         While ti < TraitPerks.Length
             If TraitPerks[ti] != None && p.HasPerk(TraitPerks[ti])
-                If SD_Tok_Active != None
-                    t.AddTextReplacementData("Trait" + ti, SD_Tok_Active)
+                Message descTok = SD_Tok_Active
+                If TraitDescTokens != None && ti < TraitDescTokens.Length && TraitDescTokens[ti] != None
+                    descTok = TraitDescTokens[ti]
                 EndIf
-            ElseIf SD_Tok_Inactive != None
-                t.AddTextReplacementData("Trait" + ti, SD_Tok_Inactive)
+                If activeTraitCount == 0
+                    slot0 = descTok
+                ElseIf activeTraitCount == 1
+                    slot1 = descTok
+                ElseIf activeTraitCount == 2
+                    slot2 = descTok
+                EndIf
+                activeTraitCount += 1
             EndIf
             ti += 1
         EndWhile
     EndIf
+    t.AddTextReplacementValue("ActiveTraitCount", activeTraitCount)
+    If slot0 != None
+        t.AddTextReplacementData("MyTrait0", slot0)
+    EndIf
+    If slot1 != None
+        t.AddTextReplacementData("MyTrait1", slot1)
+    EndIf
+    If slot2 != None
+        t.AddTextReplacementData("MyTrait2", slot2)
+    EndIf
 
-    ; 16 Single-FormID Skill Magazine Series
+    ; 16 Stacking Skill Magazine Series (plain-English UNLOCKED / Not found)
     If SingleMagPerks != None
         Int mi = 0
         While mi < SingleMagPerks.Length
             If SingleMagPerks[mi] != None && p.HasPerk(SingleMagPerks[mi])
-                If SD_Tok_Active != None
+                If SD_Tok_Unlocked != None
+                    t.AddTextReplacementData("SMag" + mi, SD_Tok_Unlocked)
+                ElseIf SD_Tok_Active != None
                     t.AddTextReplacementData("SMag" + mi, SD_Tok_Active)
                 EndIf
+            ElseIf SD_Tok_NotFound != None
+                t.AddTextReplacementData("SMag" + mi, SD_Tok_NotFound)
             ElseIf SD_Tok_Inactive != None
                 t.AddTextReplacementData("SMag" + mi, SD_Tok_Inactive)
             EndIf
@@ -771,10 +815,10 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("ShipCrewCount", crewCount)
     t.AddTextReplacementValue("ShipCrewSlots", crewSlots)
     t.AddTextReplacementValue("CrewOtherCount", crewOther)
-    SetBoolToken(t, "CrewSarah", bSarahCrew, SD_Tok_Assigned, SD_Tok_Inactive)
-    SetBoolToken(t, "CrewSam", bSamCrew, SD_Tok_Assigned, SD_Tok_Inactive)
-    SetBoolToken(t, "CrewBarrett", bBarrettCrew, SD_Tok_Assigned, SD_Tok_Inactive)
-    SetBoolToken(t, "CrewAndreja", bAndrejaCrew, SD_Tok_Assigned, SD_Tok_Inactive)
+    SetBoolToken(t, "CrewSarah", bSarahCrew, SD_Tok_OnCrew, SD_Tok_NotCrew)
+    SetBoolToken(t, "CrewSam", bSamCrew, SD_Tok_OnCrew, SD_Tok_NotCrew)
+    SetBoolToken(t, "CrewBarrett", bBarrettCrew, SD_Tok_OnCrew, SD_Tok_NotCrew)
+    SetBoolToken(t, "CrewAndreja", bAndrejaCrew, SD_Tok_OnCrew, SD_Tok_NotCrew)
 
     ; Career Stats
     t.AddTextReplacementValue("StatSystems", Game.QueryStat("Systems Visited"))

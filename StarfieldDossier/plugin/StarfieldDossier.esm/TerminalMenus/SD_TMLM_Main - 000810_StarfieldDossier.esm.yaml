@@ -3,87 +3,90 @@ EditorID: SD_TMLM_Main
 FormVersion: 582
 Name:
   TargetLanguage: English
-  Value: PERSONAL DOSSIER OS
-ShowBodyText: Folder
-Style: Windows
+  Value: PERSONAL DOSSIER
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: STARFIELD PERSONAL DOSSIER
 BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Theme: <Token.Name=ThemeName>  |  Affinity Alerts: <Token.Name=AlertsState>
       Level <Token.Name=Level>  |  NG+ <Token.Name=NGPlus>  |  <Token.Name=Credits> cr  |  <Token.Name=TotalMags> Magazines Found
+      Theme: <Token.Name=ThemeName>  |  Companion Affinity Alerts: <Token.Name=AlertsState>
 
-      Open any file on the desktop to inspect live stats, permanent buffs, factions, companions, ship telemetry, career totals, or switch OS themes.
+      Choose a section below to view your live stats, traits, magazine bonuses, factions, companions, ship telemetry, or change your OS color theme.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Core Stats
+    Value: Character Stats & Resistances
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 1
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000811:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Traits & Perks
+    Value: My Character Traits
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 2
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000812:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Skill Magazines
+    Value: Skill Magazines & Bonuses
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 3
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000813:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Factions
+    Value: Faction Standing & Bounties
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 4
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000814:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Companions
+    Value: Companion Affinity & Mood
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 5
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000815:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Ship & Crew
+    Value: Home Ship & Crew
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 6
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000816:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Career Stats
+    Value: Career Totals
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 7
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000817:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Settings & Theme
+    Value: Theme & Alert Settings
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 8
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

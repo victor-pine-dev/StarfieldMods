@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: GALACTIC COMMODITY EXCHANGE
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: GALACTIC COMMODITY EXCHANGE
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -25,7 +28,7 @@ MenuItems:
     TargetLanguage: English
     Value: Trade Desk
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 1
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -34,7 +37,7 @@ MenuItems:
     TargetLanguage: English
     Value: Best Routes
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 2
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -43,7 +46,7 @@ MenuItems:
     TargetLanguage: English
     Value: All Markets
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 3
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -52,7 +55,7 @@ MenuItems:
     TargetLanguage: English
     Value: Haul Contracts
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 4
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -61,7 +64,7 @@ MenuItems:
     TargetLanguage: English
     Value: Cargo & Career
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 5
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -70,7 +73,7 @@ MenuItems:
     TargetLanguage: English
     Value: Guide & Theme
   Flags:
-  - CreatesNewWindow
+  - OverrideItemText
   ID: 6
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

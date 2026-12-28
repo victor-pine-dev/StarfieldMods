@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: CONFIRM SITE DISMANTLE
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: CONFIRM SITE DISMANTLE
 BodyTexts:
 - Text:
     TargetLanguage: English

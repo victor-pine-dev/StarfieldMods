@@ -3,30 +3,41 @@ EditorID: SD_TMLM_Magazines
 FormVersion: 582
 Name:
   TargetLanguage: English
-  Value: SKILL MAGAZINE SERIES
+  Value: SKILL MAGAZINES & BONUSES
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: SKILL MAGAZINES & PERMANENT BONUSES
 BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Total Magazines Found: <Token.Name=TotalMags> (Single-perk series stack per issue)
+      Total Magazines Found: <Token.Name=TotalMags>
+      Every magazine you collect adds a permanent passive bonus that stays on your character.
 
-      [ SKILL MAGAZINE SERIES ]
-      - <Token.Name=SMag0> Peak Performance (+5 kg Carry Wt/issue)
-      - <Token.Name=SMag1> CombaTech Catalog (+5% Range/Accuracy)
-      - <Token.Name=SMag2> Constellation Guide (-5% Fall damage)
-      - <Token.Name=SMag3> Cyber Runner's Cipher (+Stealth/Hacking)
-      - <Token.Name=SMag4> Freestar Captain's Log (Ship cargo/fuel)
-      - <Token.Name=SMag5> Gunslinger's Guide (+5% Draw/Reload)
-      - <Token.Name=SMag6> GRUNT (+5% Ballistic dmg & crit)
-      - <Token.Name=SMag7> Kryx's Journal (Vendor prices/damage)
-      - <Token.Name=SMag8> Mining Monthly (+5% Tool/Cutter dmg)
-      - <Token.Name=SMag9> Nova Galactic Manual (-1% Grav fuel)
-      - <Token.Name=SMag10> Va'ruun Scripture (+1% Sneak dmg)
-      - <Token.Name=SMag11> Solomon's Adventures (+5% Night dmg)
-      - <Token.Name=SMag12> Tracker's Primer (+5% EM damage)
-      - <Token.Name=SMag13> UC Defense Manual (+5% Mag/Reload)
-      - <Token.Name=SMag14> UC Navigator Chart (-1% Jump fuel)
-      - <Token.Name=SMag15> Vanguard Space Tactics (+5% Shield/Wpn)
+      [ TRACKED SETS (EXACT PROGRESS) ]
+      - Enhance Your Life: <Token.Name=MagEnhance> / 5  (Stronger healing & food)
+      - Neon Nights: <Token.Name=MagNeon> / 5  (Better chems, prices & resist)
+      - The New Atlantian: <Token.Name=MagAtlantis> / 5  (Food buffs & O2 bonus)
+      - NASA Colonization Guide: <Token.Name=MagNasa> / 10  (Ship & outpost perks)
+      - Exp. Starship Schematics: <Token.Name=MagStarship> / 10  (Ship system upgrades)
+
+      [ STACKING SERIES (UNLOCKED IF YOU FOUND AT LEAST 1 ISSUE) ]
+      - Peak Performance (+5 kg Carry Weight/issue): <Token.Name=SMag0>
+      - CombaTech Catalog (+5% Range/Accuracy): <Token.Name=SMag1>
+      - Constellation Guide (-5% Fall damage): <Token.Name=SMag2>
+      - Cyber Runner's Cipher (+Stealth/Hacking): <Token.Name=SMag3>
+      - Freestar Captain's Log (Ship cargo/fuel): <Token.Name=SMag4>
+      - Gunslinger's Guide (+5% Draw/Reload): <Token.Name=SMag5>
+      - GRUNT (+5% Ballistic dmg & crit): <Token.Name=SMag6>
+      - Kryx's Journal (Better prices & damage): <Token.Name=SMag7>
+      - Mining Monthly (+5% Tool/Cutter dmg): <Token.Name=SMag8>
+      - Nova Galactic Manual (-1% Grav fuel): <Token.Name=SMag9>
+      - Va'ruun Scripture (+1% Sneak dmg): <Token.Name=SMag10>
+      - Solomon's Adventures (+5% Night dmg): <Token.Name=SMag11>
+      - Tracker's Primer (+5% EM damage): <Token.Name=SMag12>
+      - UC Defense Manual (+5% Mag/Reload): <Token.Name=SMag13>
+      - UC Navigator Chart (-1% Jump fuel): <Token.Name=SMag14>
+      - Vanguard Space Tactics (+5% Shield/Weapon): <Token.Name=SMag15>
   UseTemplatedText: False

@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: FIELD BUILD (AT YOUR FEET)
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: FIELD BUILD (AT YOUR FEET)
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -21,6 +24,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Build / Pack Up Module Bundles (Instant, Stage 2+)
+  Flags:
+  - OverrideItemText
   ID: 301
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -28,6 +33,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Order Construction Beacon Here (48h Crew Build, Stage 3)
+  Flags:
+  - OverrideItemText
   ID: 302
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

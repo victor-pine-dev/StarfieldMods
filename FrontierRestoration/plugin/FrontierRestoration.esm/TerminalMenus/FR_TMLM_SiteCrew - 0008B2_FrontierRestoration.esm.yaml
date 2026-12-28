@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: CREW GROWTH & WORK ORDERS
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: CREW GROWTH & WORK ORDERS
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -23,6 +26,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Order Construction Beacon at My Location
+  Flags:
+  - OverrideItemText
   ID: 511
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

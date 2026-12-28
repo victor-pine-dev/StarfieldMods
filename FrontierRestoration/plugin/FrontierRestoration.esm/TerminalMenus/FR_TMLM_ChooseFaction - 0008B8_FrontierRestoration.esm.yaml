@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: 'STEP 3: HIRE CREW & GUARDS'
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: 'STEP 3: HIRE CREW & GUARDS'
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -23,6 +26,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Independent Colonists (Constellation Theme)
+  Flags:
+  - OverrideItemText
   ID: 621
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -30,6 +35,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: UC Security (United Colonies Theme)
+  Flags:
+  - OverrideItemText
   ID: 622
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -37,6 +44,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Freestar Deputies (Freestar Collective Theme)
+  Flags:
+  - OverrideItemText
   ID: 623
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -44,6 +53,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Homestead Farmers / L.I.S.T. (NASA Theme)
+  Flags:
+  - OverrideItemText
   ID: 624
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

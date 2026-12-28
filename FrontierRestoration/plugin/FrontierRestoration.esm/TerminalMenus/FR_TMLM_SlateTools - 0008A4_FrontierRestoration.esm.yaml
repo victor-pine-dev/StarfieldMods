@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: FIELD TOOLS & RELAYS
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: FIELD TOOLS & RELAYS
 BodyTexts:
 - Text:
     TargetLanguage: English

@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: GALACTIC MARKET DIRECTORY
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: GALACTIC MARKET DIRECTORY
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -26,6 +29,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Alpha Centauri (New Atlantis)
+  Flags:
+  - OverrideItemText
   ID: 410
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -33,6 +38,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Sol (Cydonia)
+  Flags:
+  - OverrideItemText
   ID: 411
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -40,6 +47,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Cheyenne (Akila City)
+  Flags:
+  - OverrideItemText
   ID: 412
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -47,6 +56,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Volii (Neon)
+  Flags:
+  - OverrideItemText
   ID: 413
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -54,6 +65,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Valo (Hopetown)
+  Flags:
+  - OverrideItemText
   ID: 414
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -61,6 +74,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Porrima (Paradiso / Red Mile)
+  Flags:
+  - OverrideItemText
   ID: 415
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -68,6 +83,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Kryx (The Key)
+  Flags:
+  - OverrideItemText
   ID: 416
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -75,6 +92,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Narion (Stroud-Eklund Staryard)
+  Flags:
+  - OverrideItemText
   ID: 417
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

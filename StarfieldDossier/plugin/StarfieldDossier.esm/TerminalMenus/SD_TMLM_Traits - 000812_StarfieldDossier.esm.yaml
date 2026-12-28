@@ -3,38 +3,23 @@ EditorID: SD_TMLM_Traits
 FormVersion: 582
 Name:
   TargetLanguage: English
-  Value: TRAITS & MULTI-ISSUE MAGAZINES
+  Value: MY CHARACTER TRAITS
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: ACTIVE CHARACTER TRAITS
 BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Total Magazines Found: <Token.Name=TotalMags>
+      Active Traits: <Token.Name=ActiveTraitCount> / 3
 
-      [ MULTI-ISSUE MAGAZINES ]
-      - Enhance Your Life: <Token.Name=MagEnhance> / 5 (HP & Heal bonus)
-      - Neon Nights: <Token.Name=MagNeon> / 5 (Chem/Vendor/Resist)
-      - The New Atlantian: <Token.Name=MagAtlantis> / 5 (Food & O2 bonus)
-      - NASA Colonization Guide: <Token.Name=MagNasa> / 10 (Ship/Outpost/Fuel)
-      - Exp. Starship Schematics: <Token.Name=MagStarship> / 10 (Ship system bonus)
+      Traits are permanent background choices picked during character creation. Only traits active on your character are listed below:
 
-      [ CHARACTER TRAITS ]
-      - <Token.Name=Trait0> Serpent's Embrace (Grav jump +25 HP/O2)
-      - <Token.Name=Trait1> Raised Universal
-      - <Token.Name=Trait2> Raised Enlightened
-      - <Token.Name=Trait3> Neon Street Rat
-      - <Token.Name=Trait4> UC Native
-      - <Token.Name=Trait5> Freestar Collective Settler
-      - <Token.Name=Trait6> Empath (Companion mood buff/debuff)
-      - <Token.Name=Trait7> Extrovert (Less O2 w/ companions)
-      - <Token.Name=Trait8> Introvert (Less O2 solo)
-      - <Token.Name=Trait9> Hero Worshipped (Adoring Fan)
-      - <Token.Name=Trait10> Alien DNA (+50 HP/O2, weaker meds/food)
-      - <Token.Name=Trait11> Wanted (Low-HP dmg boost, bounty hunters)
-      - <Token.Name=Trait12> Kid Stuff (Parents, 2% credits/week)
-      - <Token.Name=Trait13> Dream Home (Nesoi house & mortgage)
-      - <Token.Name=Trait14> Taskmaster (Self-repairing crewed ship)
-      - <Token.Name=Trait15> Terra Firma (+50 HP/O2 on ground)
-      - <Token.Name=Trait16> Spaced (+50 HP/O2 in space)
+      - <Token.Name=MyTrait0>
+      - <Token.Name=MyTrait1>
+      - <Token.Name=MyTrait2>
+
+      (Note: Looking for permanent magazine buffs? Open 'Skill Magazines & Bonuses' from the main menu.)
   UseTemplatedText: False

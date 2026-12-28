@@ -5,7 +5,10 @@ Name:
   TargetLanguage: English
   Value: CAREER & ECONOMY SNAPSHOT
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: CAREER & ECONOMY SNAPSHOT
 BodyTexts:
 - Text:
     TargetLanguage: English

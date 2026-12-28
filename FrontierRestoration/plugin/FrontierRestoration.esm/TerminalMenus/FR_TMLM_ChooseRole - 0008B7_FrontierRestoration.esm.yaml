@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: 'STEP 2: CHOOSE FACILITY ROLE'
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: 'STEP 2: CHOOSE FACILITY ROLE'
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -23,6 +26,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Mining Operation (1,200 cr/day + Ore)
+  Flags:
+  - OverrideItemText
   ID: 611
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -30,6 +35,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Salvage & Trade Depot (1,800 cr/day + Meds/Ammo)
+  Flags:
+  - OverrideItemText
   ID: 612
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -37,6 +44,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Research Outpost (1,400 cr/day + Components)
+  Flags:
+  - OverrideItemText
   ID: 613
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -44,6 +53,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Agri-Farm (1,300 cr/day + Organics/Food)
+  Flags:
+  - OverrideItemText
   ID: 614
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

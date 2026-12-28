@@ -33,6 +33,18 @@ VirtualMachineAdapter:
       Name: SE_Term_NASA
       Object: 00080A:StarfieldExchange.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_CrimsonFleet
+      Object: 00080B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Slayton
+      Object: 00080C:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_ThemeCrimson
+      Object: 00088D:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_ThemeSlayton
+      Object: 00088E:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: SE_Tok_ThemeConst
       Object: 000830:StarfieldExchange.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -347,6 +359,8 @@ VirtualMachineAdapter:
       - Object: 000832:StarfieldExchange.esm
       - Object: 000833:StarfieldExchange.esm
       - Object: 000834:StarfieldExchange.esm
+      - Object: 00088D:StarfieldExchange.esm
+      - Object: 00088E:StarfieldExchange.esm
     - MutagenObjectType: ScriptObjectListProperty
       Name: HubTokens
       Objects:

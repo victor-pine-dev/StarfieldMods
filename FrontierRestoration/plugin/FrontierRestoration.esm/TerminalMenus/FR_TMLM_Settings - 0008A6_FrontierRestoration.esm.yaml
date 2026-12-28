@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: OS SETTINGS & THEMES
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: FRONTIER OS SETTINGS & THEMES
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -43,7 +46,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Freestar Collective (Amber)'
+    Value: 'Theme: Freestar Collective (Warm Amber)'
   ID: 914
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
@@ -51,6 +54,18 @@ MenuItems:
     TargetLanguage: English
     Value: 'Theme: NASA (Classic Aerospace)'
   ID: 915
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Crimson Fleet (Dark Red & Black)'
+  ID: 916
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Slayton Aerospace (Corporate Teal)'
+  ID: 917
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:

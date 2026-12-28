@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: FIELD GUIDE & OS SETTINGS
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: EXCHANGE GUIDE & COLOR THEMES
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -13,7 +16,7 @@ BodyTexts:
       Current Theme: <Token.Name=ThemeTok>
 
       [ QUICK FIELD GUIDE ]
-      - View prices & Best Routes anywhere in the galaxy.
+      - View prices and Best Routes from anywhere in the galaxy.
       - Fly into any of the 8 hub systems (orbit or landed) to buy/sell directly with your Home Ship Cargo Hold.
       - Buying drains stock & raises prices; selling floods supply & drops prices. Markets recover 35% every 24h in-game.
       - Galactic News shifts every 48h, creating +40% surges and -30% gluts.
@@ -41,7 +44,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Freestar Collective (Amber)'
+    Value: 'Theme: Freestar Collective (Warm Amber)'
   ID: 904
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
@@ -49,6 +52,18 @@ MenuItems:
     TargetLanguage: English
     Value: 'Theme: NASA (Classic Aerospace)'
   ID: 905
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Crimson Fleet (Dark Red & Black)'
+  ID: 906
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Slayton Aerospace (Corporate Teal)'
+  ID: 907
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:

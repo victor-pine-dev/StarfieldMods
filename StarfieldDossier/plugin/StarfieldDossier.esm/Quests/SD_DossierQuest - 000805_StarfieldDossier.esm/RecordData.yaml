@@ -30,6 +30,56 @@ VirtualMachineAdapter:
       Name: SD_Term_NASA
       Object: 00080A:StarfieldDossier.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Term_CrimsonFleet
+      Object: 00080B:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Term_Slayton
+      Object: 00080C:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_CrimsonFleet
+      Object: 000833:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Slayton
+      Object: 000834:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_NoTraits
+      Object: 000846:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_EmptyLine
+      Object: 000847:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Unlocked
+      Object: 000848:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_NotFound
+      Object: 000849:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_OnCrew
+      Object: 00084A:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_NotCrew
+      Object: 00084B:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: TraitDescTokens
+      Objects:
+      - Object: 000835:StarfieldDossier.esm
+      - Object: 000836:StarfieldDossier.esm
+      - Object: 000837:StarfieldDossier.esm
+      - Object: 000838:StarfieldDossier.esm
+      - Object: 000839:StarfieldDossier.esm
+      - Object: 00083A:StarfieldDossier.esm
+      - Object: 00083B:StarfieldDossier.esm
+      - Object: 00083C:StarfieldDossier.esm
+      - Object: 00083D:StarfieldDossier.esm
+      - Object: 00083E:StarfieldDossier.esm
+      - Object: 00083F:StarfieldDossier.esm
+      - Object: 000840:StarfieldDossier.esm
+      - Object: 000841:StarfieldDossier.esm
+      - Object: 000842:StarfieldDossier.esm
+      - Object: 000843:StarfieldDossier.esm
+      - Object: 000844:StarfieldDossier.esm
+      - Object: 000845:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: SD_Tok_Active
       Object: 000820:StarfieldDossier.esm
     - MutagenObjectType: ScriptObjectProperty

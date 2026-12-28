@@ -5,7 +5,10 @@ Name:
   TargetLanguage: English
   Value: FACTION STANDING & BOUNTIES
 ShowBodyText: Document
-Style: Windows
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: FACTION STANDING & BOUNTIES
 BodyTexts:
 - Text:
     TargetLanguage: English

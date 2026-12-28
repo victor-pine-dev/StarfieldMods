@@ -46,6 +46,10 @@ Group TerminalUI
     Form Property FR_Term_Site_Ryujin Auto Const
     Form Property FR_Term_Site_Freestar Auto Const
     Form Property FR_Term_Site_NASA Auto Const
+    Form Property FR_Term_Slate_CrimsonFleet Auto Const
+    Form Property FR_Term_Slate_Slayton Auto Const
+    Form Property FR_Term_Site_CrimsonFleet Auto Const
+    Form Property FR_Term_Site_Slayton Auto Const
 EndGroup
 
 Group StatusTokens
@@ -117,6 +121,8 @@ Group StatusTokens
     Message Property FR_Tok_ChkNoMats Auto Const
     Message Property FR_Tok_ChkDismantled Auto Const
     Message Property FR_Tok_ChkWaiting Auto Const
+    Message Property FR_Tok_ThemeCrimson Auto Const
+    Message Property FR_Tok_ThemeSlayton Auto Const
 EndGroup
 
 Bool bStarterKitGranted = false
@@ -799,6 +805,10 @@ Form Function GetSlateTerminalForm(Int aiTheme)
         Return FR_Term_Slate_Freestar
     ElseIf aiTheme == 4 && FR_Term_Slate_NASA != None
         Return FR_Term_Slate_NASA
+    ElseIf aiTheme == 5 && FR_Term_Slate_CrimsonFleet != None
+        Return FR_Term_Slate_CrimsonFleet
+    ElseIf aiTheme == 6 && FR_Term_Slate_Slayton != None
+        Return FR_Term_Slate_Slayton
     EndIf
     Return FR_Term_Slate_Constellation
 EndFunction
@@ -812,6 +822,10 @@ Form Function GetSiteTerminalForm(Int aiTheme)
         Return FR_Term_Site_Freestar
     ElseIf aiTheme == 4 && FR_Term_Site_NASA != None
         Return FR_Term_Site_NASA
+    ElseIf aiTheme == 5 && FR_Term_Site_CrimsonFleet != None
+        Return FR_Term_Site_CrimsonFleet
+    ElseIf aiTheme == 6 && FR_Term_Site_Slayton != None
+        Return FR_Term_Site_Slayton
     EndIf
     Return FR_Term_Site_Constellation
 EndFunction
@@ -825,6 +839,10 @@ Message Function GetThemeToken(Int aiTheme)
         Return FR_Tok_ThemeFS
     ElseIf aiTheme == 4 && FR_Tok_ThemeNASA != None
         Return FR_Tok_ThemeNASA
+    ElseIf aiTheme == 5 && FR_Tok_ThemeCrimson != None
+        Return FR_Tok_ThemeCrimson
+    ElseIf aiTheme == 6 && FR_Tok_ThemeSlayton != None
+        Return FR_Tok_ThemeSlayton
     EndIf
     Return FR_Tok_ThemeConst
 EndFunction
@@ -1753,7 +1771,7 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
             Debug.Notification("Auto-Match Site Console Theme: OFF (using your selected global theme).")
         EndIf
         PopulateAllTerminalTokens(tRef, p)
-    ElseIf auiMenuItemID >= 911 && auiMenuItemID <= 915
+    ElseIf auiMenuItemID >= 911 && auiMenuItemID <= 917
         SlateThemeIndex = auiMenuItemID - 911
         SetTokenDataSafe(tRef, "ThemeTok", GetThemeToken(SlateThemeIndex))
         Debug.Notification("Theme updated! Reopen the slate or console to apply.")

@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: REGIONAL BULK TRADE CRATES
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: REGIONAL BULK TRADE CRATES
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -30,6 +33,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Bio-MedTech Pallet (12 kg)
+  Flags:
+  - OverrideItemText
   ID: 200
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -37,6 +42,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Luxury Consumer Crate (10 kg)
+  Flags:
+  - OverrideItemText
   ID: 201
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -44,6 +51,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Refined Ore Pallet (25 kg)
+  Flags:
+  - OverrideItemText
   ID: 202
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -51,6 +60,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Heavy Mining Alloys (22 kg)
+  Flags:
+  - OverrideItemText
   ID: 203
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -58,6 +69,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Agri-Provisions Crate (15 kg)
+  Flags:
+  - OverrideItemText
   ID: 204
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -65,6 +78,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Frontier Munitions (16 kg)
+  Flags:
+  - OverrideItemText
   ID: 205
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -72,6 +87,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Neon Cybernetics (8 kg)
+  Flags:
+  - OverrideItemText
   ID: 206
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -79,6 +96,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Synthetic Compounds (10 kg)
+  Flags:
+  - OverrideItemText
   ID: 207
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -86,6 +105,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Starship Hull Alloys (24 kg)
+  Flags:
+  - OverrideItemText
   ID: 208
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -93,6 +114,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Exotic Resort Spirits (12 kg)
+  Flags:
+  - OverrideItemText
   ID: 209
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -100,6 +123,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Black-Market Tech (14 kg)
+  Flags:
+  - OverrideItemText
   ID: 210
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -107,6 +132,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Staryard Optics (9 kg)
+  Flags:
+  - OverrideItemText
   ID: 211
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

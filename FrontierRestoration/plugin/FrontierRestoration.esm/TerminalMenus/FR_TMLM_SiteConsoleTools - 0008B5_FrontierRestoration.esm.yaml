@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: CONSOLE, MAP & DISMANTLE
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: CONSOLE, MAP & DISMANTLE
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -46,6 +49,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Dismantle & Pack Up Entire Site
+  Flags:
+  - OverrideItemText
   ID: 535
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

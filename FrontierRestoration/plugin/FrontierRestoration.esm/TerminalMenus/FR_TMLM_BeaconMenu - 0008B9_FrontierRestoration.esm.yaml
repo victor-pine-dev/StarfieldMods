@@ -4,8 +4,11 @@ FormVersion: 582
 Name:
   TargetLanguage: English
   Value: ORDER CONSTRUCTION BEACON
-ShowBodyText: Folder
-Style: Windows
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: ORDER CONSTRUCTION BEACON
 BodyTexts:
 - Text:
     TargetLanguage: English
@@ -24,6 +27,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Defense Turret Post (1,500 cr or discount + mats)
+  Flags:
+  - OverrideItemText
   ID: 631
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -31,6 +36,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Greenhouse & Crop Plot (2,000 cr or discount + mats)
+  Flags:
+  - OverrideItemText
   ID: 632
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -38,6 +45,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Settler Lounge & Diner (1,800 cr or discount + mats)
+  Flags:
+  - OverrideItemText
   ID: 633
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -45,6 +54,8 @@ MenuItems:
 - Text:
     TargetLanguage: English
     Value: Field Workshop & Depot (2,200 cr or discount + mats)
+  Flags:
+  - OverrideItemText
   ID: 634
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
