@@ -14,12 +14,8 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Site #<Token.Name=SiteNum>  |  <Token.Name=SiteRoleTok>
-
-      <b><font color='#D97706'>[ POSITIONING TIPS ]</font></b>
-      - Move Console Here: Places the console and Yield Locker cleanly in front of you.
-      - Snap to Ground: Drops the console to the nearest navmesh floor height.
-      - Fine-Tune Height in 3D: Arms a transparent height popup (+0.25m / -0.25m / -0.05m / rotate) that opens right after you press TAB to exit this terminal.
-      - Shortcut: Hold Sneak and Activate any physical console to jump straight to 3D height controls!
+      Move/snap right here, or pick Fine-Tune Height in 3D (opens right after TAB).
+      Tip: Hold Sneak and Activate any physical console for instant 3D height controls.
   UseTemplatedText: False
 MenuItems:
 - Text:

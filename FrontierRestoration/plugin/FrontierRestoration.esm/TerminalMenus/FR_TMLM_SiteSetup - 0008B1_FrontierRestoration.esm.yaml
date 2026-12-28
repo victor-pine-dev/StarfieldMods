@@ -13,16 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Site #<Token.Name=SiteNum>  |  <Token.Name=SiteStageTok>
-      Daily Payout: <Token.Name=SiteDailyCr> cr/day  |  Pending: <Token.Name=SitePendCr> cr, <Token.Name=SitePendSup> supply shipment(s)
-      Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
-
-      <b><font color='#D97706'>[ 3-STEP RESTORATION CHECKLIST ]</font></b>
-      - Step 1 (Clean & Secure): Removes corpses & flips hostile turrets/bots to allied. (2,500 cr, or 1,000 cr + mats)
-      - Step 2 (Choose Role): Sets daily payout & loot type, spawns Yield Locker, unlocks Modules. (5,000 cr, or 2,000 cr + mats)
-      - Step 3 (Hire Crew): Recruits 2 Workers & 2 Guards and starts 24h production. (7,500 cr, or 3,000 cr + mats)
-
-      Supply shipments are placed inside the Yield Locker right next to this console.
+      Site #<Token.Name=SiteNum>  |  <Token.Name=SiteStageTok>  |  Pending: <Token.Name=SitePendCr> cr, <Token.Name=SitePendSup> crate(s)
+      Wallet: <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>
+      1. Clean & Secure (2,500 cr / 1,000+mats)  |  2. Role & Locker (5,000 / 2,000+mats)
+      3. Hire 2 Workers & 2 Guards (7,500 / 3,000+mats) - starts 24h income!
   UseTemplatedText: False
 MenuItems:
 - Text:

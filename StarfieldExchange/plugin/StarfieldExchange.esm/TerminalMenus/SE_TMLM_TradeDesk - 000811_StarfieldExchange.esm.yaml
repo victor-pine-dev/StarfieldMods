@@ -13,14 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Location: <Token.Name=CurHubTok>
-      Status: <Token.Name=DockTok>
-      Credits: <Token.Name=PlayCr> cr  |  Free Ship Cargo: <Token.Name=ShipFree> kg
-
-      <b><font color='#D97706'>[ RESULT ]</font></b>
-      <Token.Name=FeedbackTok>
-
-      Browse 12 regional bulk Trade Crates (high margin freight) or 8 vanilla resources & manufactured parts. Or quick-sell all Trade Crates in your Home Ship Hold right here.
+      <Token.Name=CurHubTok>  |  <Token.Name=DockTok>
+      Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
+      <b><font color='#D97706'>[ RESULT ]</font></b> <Token.Name=FeedbackTok>
+      Pick Bulk Trade Crates, Vanilla Resources, or quick-sell all crates in your hold.
   UseTemplatedText: False
 MenuItems:
 - Text:

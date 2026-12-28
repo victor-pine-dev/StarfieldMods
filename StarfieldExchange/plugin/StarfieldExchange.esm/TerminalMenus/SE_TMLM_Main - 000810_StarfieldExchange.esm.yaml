@@ -13,15 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Location: <Token.Name=CurHubTok>
-      Status: <Token.Name=DockTok>
-      Credits: <Token.Name=PlayCr> cr  |  Ship Cargo: <Token.Name=ShipUsed> / <Token.Name=ShipMax> kg (<Token.Name=ShipFree> kg free)
-      Trader Rank: <Token.Name=RankTok>  |  Net Profit: <Token.Name=NetProfit> cr
-
-      <b><font color='#D97706'>[ GALACTIC NEWS ]</font></b>
-      - <b><font color='#0284C7'><Token.Name=NewsTitleTok></font></b>: <Token.Name=NewsDescTok>
-
-      Check prices and Best Routes from anywhere. Fly into any of the 8 hub systems (orbit or landed) to buy and sell directly with your Home Ship Cargo Hold.
+      <Token.Name=CurHubTok>  |  <Token.Name=DockTok>
+      Credits: <Token.Name=PlayCr> cr  |  Cargo: <Token.Name=ShipUsed>/<Token.Name=ShipMax> kg (<Token.Name=ShipFree> free)
+      Rank: <Token.Name=RankTok>  |  Profit: <Token.Name=NetProfit> cr
+      <b><font color='#D97706'>NEWS:</font></b> <b><font color='#0284C7'><Token.Name=NewsTitleTok></font></b> - <Token.Name=NewsDescTok>
   UseTemplatedText: False
 MenuItems:
 - Text:

@@ -13,13 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Nearest Restored Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
-      Wallet: <Token.Name=PlayCr> cr
-
-      <b><font color='#D97706'>[ TOOL GUIDE ]</font></b>
-      - Move Nearest Console Here: Teleports the console and Yield Locker to a flat spot right in front of you (within 100m).
-      - Assign Staff Work Zone: Stand inside any building or yard (works past airlocks and doors) to station workers or your entire crew there.
-      - Order Restoration Relay: Buy an extra relay to claim another abandoned mine, outpost, or POI.
+      Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)  |  Credits: <Token.Name=PlayCr> cr
+      - Move Console Here: Places console + Yield Locker in front of you (100m range).
+      - Assign Staff Zone: Stand inside any building/yard to station crew there.
+      - Restoration Relay: Claim another cleared abandoned outpost or mine (1,500 cr).
   UseTemplatedText: False
 MenuItems:
 - Text:

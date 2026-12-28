@@ -13,16 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Target Site: #<Token.Name=SiteNum>  |  Requires Stage 2+
-      Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
-
-      <b><font color='#D97706'>[ MODULE BUNDLES (BUY ONCE, MOVE FREE FOREVER) ]</font></b>
-      - Workshop Bay: <Token.Name=Mod1Tok> - Weapon, Spacesuit & Industrial Benches + crate (3,500 cr)
-      - Trade & Yield Hub: <Token.Name=Mod2Tok> - Trade Authority Kiosk + Supply Crate (3,000 cr)
-      - Crew Quarters: <Token.Name=Mod3Tok> - Beds, table, chairs & camp seating (2,500 cr)
-      - Research & Med Bay: <Token.Name=Mod4Tok> - Research Lab, Pharma Lab & Med Crate (3,500 cr)
-      - Hydroponics Bay (Indoor): <Token.Name=Mod5Tok> - Grow towers, planters, cooking station & cooler (3,000 cr)
-      - Outdoor Farm Plots: <Token.Name=Mod6Tok> - Greenhouse dome, pods, crop planters, water tank & bot (3,500 cr)
+      Site #<Token.Name=SiteNum> (Stage 2+)  |  Wallet: <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>
+      1. Workshop: <Token.Name=Mod1Tok>  |  2. Trade Hub: <Token.Name=Mod2Tok>
+      3. Crew Quarters: <Token.Name=Mod3Tok>  |  4. Research/Med: <Token.Name=Mod4Tok>
+      5. Hydroponics: <Token.Name=Mod5Tok>  |  6. Outdoor Farm: <Token.Name=Mod6Tok>
   UseTemplatedText: False
 MenuItems:
 - Text:

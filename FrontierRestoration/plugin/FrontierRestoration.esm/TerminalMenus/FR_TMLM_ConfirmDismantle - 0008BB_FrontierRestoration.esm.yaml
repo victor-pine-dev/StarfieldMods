@@ -13,13 +13,8 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Warning: This packs up ALL modules, beacons, staff, and the Yield Locker at Site #<Token.Name=SiteNum>.
-
-      <b><font color='#D97706'>[ WHAT YOU GET BACK ]</font></b>
-      - All pending Credits and supply shipments are collected automatically.
-      - Your Restoration Relay is refunded to your Aid inventory so you can reclaim another location.
-
-      <b><font color='#D97706'>[ RESULT ]</font></b>
+      Packs up ALL modules, beacons, staff & Yield Locker at Site #<Token.Name=SiteNum>.
+      Pending Credits/supplies are collected and your Restoration Relay is refunded.
       <Token.Name=ChkMsgTok>
   UseTemplatedText: False
 MenuItems:

@@ -13,19 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Location: <Token.Name=CurHubTok>
-
-      <b><font color='#D97706'>[ ACTIVE CONTRACT ]</font></b>
-      - Status: <Token.Name=ActConStateTok>
-      - Deliver: <Token.Name=ActConQty>x <Token.Name=ActConGood> -> <Token.Name=ActConDest>
-      - Bonus Payout: <b><font color='#16A34A'>+<Token.Name=ActConBonus> cr</font></b>  |  Time Left: <Token.Name=ActConHours>h in-game
-
-      <b><font color='#D97706'>[ AVAILABLE CONTRACTS ]</font></b>
-      - #1: Haul <Token.Name=C0Qty>x <Token.Name=C0Good> -> <Token.Name=C0Dest> | Bonus <b><font color='#16A34A'>+<Token.Name=C0Bonus> cr</font></b> (72h)
-      - #2: Haul <Token.Name=C1Qty>x <Token.Name=C1Good> -> <Token.Name=C1Dest> | Bonus <b><font color='#16A34A'>+<Token.Name=C1Bonus> cr</font></b> (72h)
-      - #3: Haul <Token.Name=C2Qty>x <Token.Name=C2Good> -> <Token.Name=C2Dest> | Bonus <b><font color='#16A34A'>+<Token.Name=C2Bonus> cr</font></b> (72h)
-
-      <b><font color='#D97706'>[ RESULT ]</font></b>
+      Hub: <Token.Name=CurHubTok>  |  Active: <Token.Name=ActConStateTok> (<Token.Name=ActConQty>x <Token.Name=ActConGood> -> <Token.Name=ActConDest>, <b><font color='#16A34A'>+<Token.Name=ActConBonus> cr</font></b>, <Token.Name=ActConHours>h)
+      1. Haul <Token.Name=C0Qty>x <Token.Name=C0Good> -> <Token.Name=C0Dest> | <b><font color='#16A34A'>+<Token.Name=C0Bonus> cr</font></b> (72h)
+      2. Haul <Token.Name=C1Qty>x <Token.Name=C1Good> -> <Token.Name=C1Dest> | <b><font color='#16A34A'>+<Token.Name=C1Bonus> cr</font></b> (72h)
+      3. Haul <Token.Name=C2Qty>x <Token.Name=C2Good> -> <Token.Name=C2Dest> | <b><font color='#16A34A'>+<Token.Name=C2Bonus> cr</font></b> (72h)
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:

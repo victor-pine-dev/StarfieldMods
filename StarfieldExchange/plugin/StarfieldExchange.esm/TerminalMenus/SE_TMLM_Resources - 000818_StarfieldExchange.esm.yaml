@@ -13,18 +13,9 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Hub: <Token.Name=CurHubTok>  |  Free Cargo: <Token.Name=ShipFree> kg  |  Credits: <Token.Name=PlayCr> cr
-      Reads both your Home Ship Cargo Hold and personal inventory when selling.
-
-      <b><font color='#D97706'>[ LIVE RESOURCE QUOTES ]</font></b>
-      - Iron: Buy <Token.Name=G12Buy> / Sell <Token.Name=G12Sell> | Stk <Token.Name=G12Stk> | Own <Token.Name=G12Own> <Token.Name=G12Tag>
-      - Aluminum: Buy <Token.Name=G13Buy> / Sell <Token.Name=G13Sell> | Stk <Token.Name=G13Stk> | Own <Token.Name=G13Own> <Token.Name=G13Tag>
-      - Titanium: Buy <Token.Name=G14Buy> / Sell <Token.Name=G14Sell> | Stk <Token.Name=G14Stk> | Own <Token.Name=G14Own> <Token.Name=G14Tag>
-      - Uranium: Buy <Token.Name=G15Buy> / Sell <Token.Name=G15Sell> | Stk <Token.Name=G15Stk> | Own <Token.Name=G15Own> <Token.Name=G15Tag>
-      - Helium-3: Buy <Token.Name=G16Buy> / Sell <Token.Name=G16Sell> | Stk <Token.Name=G16Stk> | Own <Token.Name=G16Own> <Token.Name=G16Tag>
-      - Zero Wire: Buy <Token.Name=G17Buy> / Sell <Token.Name=G17Sell> | Stk <Token.Name=G17Stk> | Own <Token.Name=G17Own> <Token.Name=G17Tag>
-      - Tau Grade Rheostat: Buy <Token.Name=G18Buy> / Sell <Token.Name=G18Sell> | Stk <Token.Name=G18Stk> | Own <Token.Name=G18Own> <Token.Name=G18Tag>
-      - Vytinium Fuel Rod: Buy <Token.Name=G19Buy> / Sell <Token.Name=G19Sell> | Stk <Token.Name=G19Stk> | Own <Token.Name=G19Own> <Token.Name=G19Tag>
+      Hub: <Token.Name=CurHubTok>  |  Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
+      <b><font color='#16A34A'>UP = High Demand (Sell Here)</font></b>  |  <b><font color='#DC2626'>DOWN = Cheap Export (Buy Here)</font></b>
+      Select any resource below to view live prices and trade from your Ship Hold or inventory.
   UseTemplatedText: False
 MenuItems:
 - Text:

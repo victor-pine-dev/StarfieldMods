@@ -13,14 +13,9 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Cost: 7,500 cr (Supply Drop) OR 3,000 cr + 20 Iron, 20 Aluminum, 10 Zero Wire.
-      Hires 2 Workers and 2 Guards with unique names and starts 24h credit & supply generation.
-
-      <b><font color='#D97706'>[ CHOOSE YOUR CREW FLAVOR ]</font></b>
-      - Independent Colonists: Frontier settlers & militia (Auto-theme: Constellation)
-      - UC Security: United Colonies engineers & armored guards (Auto-theme: UC)
-      - Freestar Deputies: Akila technicians & lawmen (Auto-theme: Freestar)
-      - Homestead Farmers (L.I.S.T.): Ag-workers & watchmen (Auto-theme: NASA)
+      Cost: 7,500 cr OR 3,000 cr + 20 Iron, 20 Aluminum, 10 Zero Wire (2 Workers + 2 Guards)
+      - Independent (Constellation OS)  |  UC Security (UC OS)
+      - Freestar Deputies (Freestar OS)  |  Homestead Farmers / L.I.S.T. (NASA OS)
   UseTemplatedText: False
 MenuItems:
 - Text:

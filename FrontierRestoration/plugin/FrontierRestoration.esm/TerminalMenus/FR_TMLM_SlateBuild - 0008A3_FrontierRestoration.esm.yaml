@@ -13,12 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Nearest Restored Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
-      Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
-
-      <b><font color='#D97706'>[ HOW FIELD BUILDING WORKS ]</font></b>
-      - Module Bundles (Instant, Stage 2+): Walk to any open spot within 60m of your console. Bundles spawn immediately facing you. Pack up and move them anytime for free.
-      - Construction Beacons (48h Build, Stage 3): Place a work order anywhere near your site. Up to 2 workers walk over, put up scaffolding, and finish in 48 in-game hours (or pay 1,500 cr Overtime Rush at the console).
+      Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
+      <b><font color='#D97706'>[ WALLET ]</font></b> Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Alum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+      - Module Bundles (Stage 2+): Spawn instantly at your feet; move free forever.
+      - Construction Beacons (Stage 3): Workers walk over & build in 48h in-game.
   UseTemplatedText: False
 MenuItems:
 - Text:

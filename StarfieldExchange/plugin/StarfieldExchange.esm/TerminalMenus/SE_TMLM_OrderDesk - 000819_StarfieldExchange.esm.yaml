@@ -13,16 +13,11 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Commodity: <Token.Name=SelGoodTok> (<Token.Name=SelWt> kg each)
-      Hub: <Token.Name=CurHubTok>  |  Tag: <Token.Name=SelTagTok>
-
-      <b><font color='#D97706'>[ LIVE QUOTE ]</font></b>
-      - Buy Price (Ask): <Token.Name=SelBuy> cr  |  Hub Stock: <Token.Name=SelStk>
-      - Sell Price (Bid): <Token.Name=SelSell> cr  |  Owned (Hold/Inv): <Token.Name=SelOwn>
-      - Your Avg Buy Cost: <Token.Name=SelAvgCost> cr  |  Est. Profit Here: <Token.Name=SelUnitProf> cr/unit
-      - Wallet: <Token.Name=PlayCr> cr  |  Free Ship Cargo: <Token.Name=ShipFree> kg
-
-      <b><font color='#D97706'>[ RESULT ]</font></b>
+      <b><font color='#0284C7'><Token.Name=SelGoodTok></font></b> (<Token.Name=SelWt> kg)  |  <Token.Name=SelTagTok>
+      Hub: <Token.Name=CurHubTok>  |  Stock: <Token.Name=SelStk>
+      Buy: <Token.Name=SelBuy> cr  |  Sell: <Token.Name=SelSell> cr  |  Owned: <Token.Name=SelOwn>
+      Avg Cost: <Token.Name=SelAvgCost> cr  |  Est. Profit: <Token.Name=SelUnitProf> cr/u
+      Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:

@@ -13,15 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Current Theme: <Token.Name=ThemeTok>
-
-      <b><font color='#D97706'>[ QUICK FIELD GUIDE ]</font></b>
-      - View prices and Best Routes from anywhere in the galaxy.
-      - Fly into any of the 8 hub systems (orbit or landed) to buy/sell directly with your Home Ship Cargo Hold.
-      - Buying drains stock & raises prices; selling floods supply & drops prices. Markets recover 35% every 24h in-game.
-      - Galactic News shifts every 48h, creating +40% surges and -30% gluts.
-      - Rank up with net profit to cut brokerage fees from 6% down to 0% and boost hub stock.
-      - Tip: Bind Galactic Exchange Slate to Favorites for instant 0ms opening!
+      Theme: <b><font color='#0284C7'><Token.Name=ThemeTok></font></b>  |  Reopen slate to apply a new theme.
+      - Check quotes anywhere; fly into any hub system (orbit or landed) to trade.
+      - Stock recovers 35% every 24h; Galactic News shifts every 48h.
+      - Earn profit to cut fees 6% -> 0%. Favorite the slate for instant open.
   UseTemplatedText: False
 MenuItems:
 - Text:

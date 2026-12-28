@@ -13,15 +13,9 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Target Site: #<Token.Name=SiteNum>  |  Requires Stage 3 (1 active project at a time)
-      Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
-
-      <b><font color='#D97706'>[ HOW BEACONS WORK ]</font></b>
-      Places a Construction Beacon right where you stand. Up to 2 workers walk over with scaffolding and complete it in 48 in-game hours (or pay 1,500 cr Overtime Rush).
-      - Defense Turret Post: Allied turret + cover barricade (1,500 cr)
-      - Greenhouse & Crop Plot: Dome, planters & water tank (2,000 cr)
-      - Settler Lounge & Diner: Cooking station, table & seating (1,800 cr)
-      - Field Workshop & Depot: Workbenches & storage crates (2,200 cr)
+      Site #<Token.Name=SiteNum> (Stage 3)  |  Wallet: <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>
+      Places a Construction Beacon here (workers finish in 48h, or 1,500 cr Overtime Rush).
+      Turret Post (1,500) | Greenhouse (2,000) | Lounge (1,800) | Workshop (2,200)
   UseTemplatedText: False
 MenuItems:
 - Text:

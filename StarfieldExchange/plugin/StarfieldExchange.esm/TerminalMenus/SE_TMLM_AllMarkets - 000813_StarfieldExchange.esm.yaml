@@ -13,17 +13,11 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Select any star system below to inspect its live buy/sell prices and stock levels remotely.
-
-      <b><font color='#D97706'>[ HUB SPECIALTIES ]</font></b>
-      - Alpha Centauri: Exports Bio-MedTech, Luxury Goods  |  Buys Ore, Spirits
-      - Sol (Cydonia): Exports Refined Ore, Mining Alloys, Iron, He-3  |  Buys Provisions, Arms
-      - Cheyenne (Akila): Exports Provisions, Frontier Arms  |  Buys Bio-MedTech, Cybernetics
-      - Volii (Neon): Exports Cybernetics, Chem Synth  |  Buys Spirits, Zero Wire, Optics
-      - Valo (Hopetown): Exports Hull Alloys  |  Buys Mining Alloys, Titanium, Aluminum
-      - Porrima (Paradiso): Exports Resort Spirits  |  Buys Luxury Goods, Provisions
-      - Kryx (The Key): Exports Black-Market Tech  |  Buys Munitions, Cybernetics, Rheostats
-      - Narion (Stroud-Eklund): Exports Staryard Optics  |  Buys Hull Alloys, Titanium, Vytinium
+      Pick any star system below to inspect its live buy/sell prices remotely:
+      - Alpha Centauri: MedTech, Luxury  |  Sol: Ore, Alloys, Iron, He-3
+      - Cheyenne: Provisions, Arms  |  Volii: Cybernetics, Chem Synth
+      - Valo: Hull Alloys  |  Porrima: Resort Spirits
+      - Kryx: Black-Market Tech  |  Narion: Staryard Optics
   UseTemplatedText: False
 MenuItems:
 - Text:
