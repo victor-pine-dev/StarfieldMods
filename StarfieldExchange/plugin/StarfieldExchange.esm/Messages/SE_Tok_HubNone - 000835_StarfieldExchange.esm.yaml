@@ -3,9 +3,9 @@ EditorID: SE_Tok_HubNone
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Deep Space (Not in Hub System)
+  Value: '<font color="#64748B">Deep Space (Not in Hub System)</font>'
 Name:
   TargetLanguage: English
-  Value: Deep Space (Not in Hub System)
+  Value: '<font color="#64748B">Deep Space (Not in Hub System)</font>'
 Flags: []
 BNAM: 4294967295

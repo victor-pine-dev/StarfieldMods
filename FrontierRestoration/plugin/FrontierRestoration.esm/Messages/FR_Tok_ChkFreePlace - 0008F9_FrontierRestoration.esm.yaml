@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkFreePlace
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Already owned - click Option 1 to place here for FREE.'
+  Value: '<b><font color="#16A34A">Already owned - click Option 1 to place here for FREE.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Already owned - click Option 1 to place here for FREE.'
+  Value: '<b><font color="#16A34A">Already owned - click Option 1 to place here for FREE.</font></b>'
 Flags: []
 BNAM: 4294967295

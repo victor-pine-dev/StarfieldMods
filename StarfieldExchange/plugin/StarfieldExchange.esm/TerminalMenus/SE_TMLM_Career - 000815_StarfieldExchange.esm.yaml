@@ -16,13 +16,13 @@ BodyTexts:
       Trader Rank: <Token.Name=RankTok>
       Frontier Charter: <Token.Name=CharterTok>
 
-      [ LIFETIME PERFORMANCE ]
+      <b><font color="#D97706">[ LIFETIME PERFORMANCE ]</font></b>
       - Net Trading Profit: <Token.Name=NetProfit> cr
       - Total Revenue: <Token.Name=TotalRev> cr
       - Trades Executed: <Token.Name=TotalTrades>
       - Contracts Completed: <Token.Name=ConDone>
 
-      [ HOME SHIP CARGO HOLD ]
+      <b><font color="#D97706">[ HOME SHIP CARGO HOLD ]</font></b>
       - Capacity: <Token.Name=ShipUsed> / <Token.Name=ShipMax> kg (<Token.Name=ShipFree> kg free)
       - Bio-MedTech Pallet: <Token.Name=G0Own> crate(s)
       - Luxury Consumer Crate: <Token.Name=G1Own> crate(s)

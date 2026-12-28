@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgNoCrates
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'No bulk Trade Crates found in your Home Ship Hold.'
+  Value: '<b><font color="#DC2626">No bulk Trade Crates found in your Home Ship Hold.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'No bulk Trade Crates found in your Home Ship Hold.'
+  Value: '<b><font color="#DC2626">No bulk Trade Crates found in your Home Ship Hold.</font></b>'
 Flags: []
 BNAM: 4294967295

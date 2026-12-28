@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkNoSite
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'No restored site nearby - stand within 60m to 100m.'
+  Value: '<b><font color="#DC2626">No restored site nearby - stand within 60m to 100m.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'No restored site nearby - stand within 60m to 100m.'
+  Value: '<b><font color="#DC2626">No restored site nearby - stand within 60m to 100m.</font></b>'
 Flags: []
 BNAM: 4294967295

@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkAlreadyDone
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Already completed at this site.
+  Value: '<b><font color="#0284C7">Already completed at this site.</font></b>'
 Name:
   TargetLanguage: English
-  Value: Already completed at this site.
+  Value: '<b><font color="#0284C7">Already completed at this site.</font></b>'
 Flags: []
 BNAM: 4294967295

@@ -155,6 +155,8 @@ ObjectReference HiddenSlateTermRef
 Int HiddenSlateTheme = -1
 ObjectReference HiddenSiteTermRef
 Int HiddenSiteTheme = -1
+Bool bSlateTokensPrimed = false
+Bool bSiteTokensPrimed = false
 
 Bool Function IsClassicPopupMode()
     Return bUseClassicPopup
@@ -199,6 +201,8 @@ Event OnQuestInit()
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
+    bSlateTokensPrimed = false
+    bSiteTokensPrimed = false
     EnsureInitialized()
     EnsureStarterKit()
     SyncMapTracking()
@@ -947,6 +951,7 @@ Function LaunchHiddenTerminal(Actor akPlayer, Int aiMode, Int aiTheme, Form akTe
             HiddenSlateTermRef.DisableNoWait(false)
             HiddenSlateTermRef.Delete()
             HiddenSlateTermRef = None
+            bSlateTokensPrimed = false
         EndIf
         If HiddenSlateTermRef == None
             HiddenSlateTermRef = akPlayer.PlaceAtMe(akTermForm, 1, true, false, false)
@@ -963,6 +968,7 @@ Function LaunchHiddenTerminal(Actor akPlayer, Int aiMode, Int aiTheme, Form akTe
             HiddenSiteTermRef.DisableNoWait(false)
             HiddenSiteTermRef.Delete()
             HiddenSiteTermRef = None
+            bSiteTokensPrimed = false
         EndIf
         If HiddenSiteTermRef == None
             HiddenSiteTermRef = akPlayer.PlaceAtMe(akTermForm, 1, true, false, false)
@@ -981,17 +987,36 @@ Function LaunchHiddenTerminal(Actor akPlayer, Int aiMode, Int aiTheme, Form akTe
         Return
     EndIf
 
-    If needsWarmup || termRef.IsDisabled() || !termRef.Is3DLoaded() || termRef.GetDistance(akPlayer) > 40.0
+    If needsWarmup || termRef.IsDisabled() || !termRef.Is3DLoaded() || termRef.GetParentCell() != akPlayer.GetParentCell() || termRef.GetDistance(akPlayer) > 150.0
         termRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
         termRef.SetScale(0.001)
         termRef.EnableNoWait(false)
         termRef.WaitFor3DLoad()
     EndIf
 
-    PopulateAllTerminalTokens(termRef, akPlayer)
-    SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
+    Bool isPrimed = bSiteTokensPrimed
+    If aiMode == 1
+        isPrimed = bSlateTokensPrimed
+    EndIf
 
-    Bool ok = termRef.Activate(akPlayer, true)
+    Bool ok = false
+    If !isPrimed
+        PopulateAllTerminalTokens(termRef, akPlayer)
+        SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
+        If aiMode == 1
+            bSlateTokensPrimed = true
+        Else
+            bSiteTokensPrimed = true
+        EndIf
+        ok = termRef.Activate(akPlayer, true)
+    Else
+        PopulateDesktopTokens(termRef, akPlayer, aiMode)
+        SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
+        ok = termRef.Activate(akPlayer, true)
+        If ok
+            PopulateSubpageTokens(termRef, akPlayer)
+        EndIf
+    EndIf
 
     If !ok
         Debug.Notification("Terminal OS blocked here (seated/menu) - opening Classic menu.")
@@ -1051,10 +1076,7 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p, Int aiMode)
         t.AddTextReplacementValue("TotalSites", ActiveSites.Length)
         t.AddTextReplacementValue("TotalPendCr", totalPend)
 
-        FR_SiteConsoleScript nearSite = FindNearestSite(p, 100.0)
-        If nearSite == None
-            nearSite = ActiveTerminalSite
-        EndIf
+        FR_SiteConsoleScript nearSite = ActiveTerminalSite
         If nearSite != None
             t.AddTextReplacementValue("NearSiteNum", nearSite.GetSiteNumber())
             SetTokenDataSafe(t, "NearRoleTok", GetRoleToken(nearSite.GetSiteRole()))
@@ -1157,10 +1179,7 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("TotalPendCr", totalPend)
 
     ; Nearest site info (for subpages opened from Slate)
-    FR_SiteConsoleScript nearSite = FindNearestSite(p, 100.0)
-    If nearSite == None
-        nearSite = ActiveTerminalSite
-    EndIf
+    FR_SiteConsoleScript nearSite = ActiveTerminalSite
     If nearSite != None
         t.AddTextReplacementValue("NearSiteNum", nearSite.GetSiteNumber())
         SetTokenDataSafe(t, "NearRoleTok", GetRoleToken(nearSite.GetSiteRole()))

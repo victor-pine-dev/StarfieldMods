@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkSuccess
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Order complete! Press TAB to view in the world.'
+  Value: '<b><font color="#16A34A">Order complete! Press TAB to view in the world.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Order complete! Press TAB to view in the world.'
+  Value: '<b><font color="#16A34A">Order complete! Press TAB to view in the world.</font></b>'
 Flags: []
 BNAM: 4294967295

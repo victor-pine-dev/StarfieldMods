@@ -3,9 +3,9 @@ EditorID: SD_Tok_Inactive
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '[  --  ]'
+  Value: '<font color="#64748B">[  --  ]</font>'
 Name:
   TargetLanguage: English
-  Value: '[  --  ]'
+  Value: '<font color="#64748B">[  --  ]</font>'
 Flags: []
 BNAM: 4294967295

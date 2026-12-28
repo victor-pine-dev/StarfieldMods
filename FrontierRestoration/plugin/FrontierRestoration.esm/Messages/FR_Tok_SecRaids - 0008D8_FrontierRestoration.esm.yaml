@@ -3,9 +3,9 @@ EditorID: FR_Tok_SecRaids
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Allow Raids (Guard Defense)'
+  Value: '<b><font color="#DC2626">Allow Raids (Guard Defense)</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Allow Raids (Guard Defense)'
+  Value: '<b><font color="#DC2626">Allow Raids (Guard Defense)</font></b>'
 Flags: []
 BNAM: 4294967295

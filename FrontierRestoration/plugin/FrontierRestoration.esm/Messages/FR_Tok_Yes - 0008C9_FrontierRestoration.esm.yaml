@@ -3,9 +3,9 @@ EditorID: FR_Tok_Yes
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Active
+  Value: '<b><font color="#16A34A">Active</font></b>'
 Name:
   TargetLanguage: English
-  Value: Active
+  Value: '<b><font color="#16A34A">Active</font></b>'
 Flags: []
 BNAM: 4294967295

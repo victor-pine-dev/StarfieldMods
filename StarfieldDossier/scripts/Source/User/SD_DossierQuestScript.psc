@@ -129,6 +129,9 @@ Bool bUseClassicPopup = false
 ObjectReference HiddenTerminalRef
 Int HiddenTerminalTheme = -1
 Int HiddenTerminalVersion = 0
+Bool bTokensPrimed = false
+Int LastMagCount = -1
+Int LastNGCount = -1
 
 ; ============================================================================
 ; Init, Save Reload & Live Affinity Event Hook
@@ -141,6 +144,9 @@ Event OnQuestInit()
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
+    bTokensPrimed = false
+    LastMagCount = -1
+    LastNGCount = -1
     EnsureInitialized()
     EnsureStarterSlate()
     RegisterHooks()
@@ -433,6 +439,9 @@ Function OpenTerminalOS(Actor akPlayer)
         HiddenTerminalRef.DisableNoWait(false)
         HiddenTerminalRef.Delete()
         HiddenTerminalRef = None
+        bTokensPrimed = false
+        LastMagCount = -1
+        LastNGCount = -1
     EndIf
 
     Bool needsWarmup = false
@@ -452,16 +461,25 @@ Function OpenTerminalOS(Actor akPlayer)
         Return
     EndIf
 
-    If needsWarmup || HiddenTerminalRef.IsDisabled() || !HiddenTerminalRef.Is3DLoaded() || HiddenTerminalRef.GetDistance(akPlayer) > 40.0
+    If needsWarmup || HiddenTerminalRef.IsDisabled() || !HiddenTerminalRef.Is3DLoaded() || HiddenTerminalRef.GetParentCell() != akPlayer.GetParentCell() || HiddenTerminalRef.GetDistance(akPlayer) > 150.0
         HiddenTerminalRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
         HiddenTerminalRef.SetScale(0.001)
         HiddenTerminalRef.EnableNoWait(false)
         HiddenTerminalRef.WaitFor3DLoad()
     EndIf
 
-    PopulateTerminalTokens(HiddenTerminalRef, akPlayer)
-
-    Bool ok = HiddenTerminalRef.Activate(akPlayer, true)
+    Bool ok = false
+    If !bTokensPrimed
+        PopulateTerminalTokens(HiddenTerminalRef, akPlayer)
+        bTokensPrimed = true
+        ok = HiddenTerminalRef.Activate(akPlayer, true)
+    Else
+        PopulateDesktopTokens(HiddenTerminalRef, akPlayer)
+        ok = HiddenTerminalRef.Activate(akPlayer, true)
+        If ok
+            PopulateSubpageTokens(HiddenTerminalRef, akPlayer)
+        EndIf
+    EndIf
 
     If !ok
         Debug.Notification("Terminal OS blocked here (e.g. seated/menu) - opening Classic Dossier view.")
@@ -598,66 +616,77 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
         t.AddTextReplacementValue("O2DrainPct", (p.GetValue(AV_OxygenUseMult) * 100.0) as Int)
     EndIf
 
-    ; Multi-Issue Magazines
-    t.AddTextReplacementValue("MagEnhance", AppendMultiMagLine(p, MagEnhancePerks, "", 5, ""))
-    t.AddTextReplacementValue("MagNeon", AppendMultiMagLine(p, MagNeonPerks, "", 5, ""))
-    t.AddTextReplacementValue("MagAtlantis", AppendMultiMagLine(p, MagNewAtlantisPerks, "", 5, ""))
-    t.AddTextReplacementValue("MagNasa", AppendMultiMagLine(p, MagNasaPerks, "", 10, ""))
-    t.AddTextReplacementValue("MagStarship", AppendMultiMagLine(p, MagStarshipPerks, "", 10, ""))
+    ; Multi-Issue & Stacking Skill Magazines (skip 51 HasPerk calls unless total changed)
+    Int curMags = Game.QueryStat("Magazines Found")
+    If curMags != LastMagCount
+        t.AddTextReplacementValue("MagEnhance", AppendMultiMagLine(p, MagEnhancePerks, "", 5, ""))
+        t.AddTextReplacementValue("MagNeon", AppendMultiMagLine(p, MagNeonPerks, "", 5, ""))
+        t.AddTextReplacementValue("MagAtlantis", AppendMultiMagLine(p, MagNewAtlantisPerks, "", 5, ""))
+        t.AddTextReplacementValue("MagNasa", AppendMultiMagLine(p, MagNasaPerks, "", 10, ""))
+        t.AddTextReplacementValue("MagStarship", AppendMultiMagLine(p, MagStarshipPerks, "", 10, ""))
 
-    ; Active Character Traits (show ONLY traits the player actually has)
-    Int activeTraitCount = 0
-    Message slot0 = SD_Tok_NoTraits
-    Message slot1 = SD_Tok_EmptyLine
-    Message slot2 = SD_Tok_EmptyLine
-    If TraitPerks != None
-        Int ti = 0
-        While ti < TraitPerks.Length
-            If TraitPerks[ti] != None && p.HasPerk(TraitPerks[ti])
-                Message descTok = SD_Tok_Active
-                If TraitDescTokens != None && ti < TraitDescTokens.Length && TraitDescTokens[ti] != None
-                    descTok = TraitDescTokens[ti]
+        ; 16 Stacking Skill Magazine Series (plain-English UNLOCKED / Not found)
+        If SingleMagPerks != None
+            Int mi = 0
+            While mi < SingleMagPerks.Length
+                If SingleMagPerks[mi] != None && p.HasPerk(SingleMagPerks[mi])
+                    If SD_Tok_Unlocked != None
+                        t.AddTextReplacementData("SMag" + mi, SD_Tok_Unlocked)
+                    ElseIf SD_Tok_Active != None
+                        t.AddTextReplacementData("SMag" + mi, SD_Tok_Active)
+                    EndIf
+                ElseIf SD_Tok_NotFound != None
+                    t.AddTextReplacementData("SMag" + mi, SD_Tok_NotFound)
+                ElseIf SD_Tok_Inactive != None
+                    t.AddTextReplacementData("SMag" + mi, SD_Tok_Inactive)
                 EndIf
-                If activeTraitCount == 0
-                    slot0 = descTok
-                ElseIf activeTraitCount == 1
-                    slot1 = descTok
-                ElseIf activeTraitCount == 2
-                    slot2 = descTok
-                EndIf
-                activeTraitCount += 1
-            EndIf
-            ti += 1
-        EndWhile
-    EndIf
-    t.AddTextReplacementValue("ActiveTraitCount", activeTraitCount)
-    If slot0 != None
-        t.AddTextReplacementData("MyTrait0", slot0)
-    EndIf
-    If slot1 != None
-        t.AddTextReplacementData("MyTrait1", slot1)
-    EndIf
-    If slot2 != None
-        t.AddTextReplacementData("MyTrait2", slot2)
+                mi += 1
+            EndWhile
+        EndIf
+        LastMagCount = curMags
     EndIf
 
-    ; 16 Stacking Skill Magazine Series (plain-English UNLOCKED / Not found)
-    If SingleMagPerks != None
-        Int mi = 0
-        While mi < SingleMagPerks.Length
-            If SingleMagPerks[mi] != None && p.HasPerk(SingleMagPerks[mi])
-                If SD_Tok_Unlocked != None
-                    t.AddTextReplacementData("SMag" + mi, SD_Tok_Unlocked)
-                ElseIf SD_Tok_Active != None
-                    t.AddTextReplacementData("SMag" + mi, SD_Tok_Active)
+    ; Active Character Traits (skip 17 HasPerk calls unless NG+ changed)
+    Int curNG = 0
+    If AV_UnityCount != None
+        curNG = p.GetValue(AV_UnityCount) as Int
+    EndIf
+    If curNG != LastNGCount
+        Int activeTraitCount = 0
+        Message slot0 = SD_Tok_NoTraits
+        Message slot1 = SD_Tok_EmptyLine
+        Message slot2 = SD_Tok_EmptyLine
+        If TraitPerks != None
+            Int ti = 0
+            While ti < TraitPerks.Length
+                If TraitPerks[ti] != None && p.HasPerk(TraitPerks[ti])
+                    Message descTok = SD_Tok_Active
+                    If TraitDescTokens != None && ti < TraitDescTokens.Length && TraitDescTokens[ti] != None
+                        descTok = TraitDescTokens[ti]
+                    EndIf
+                    If activeTraitCount == 0
+                        slot0 = descTok
+                    ElseIf activeTraitCount == 1
+                        slot1 = descTok
+                    ElseIf activeTraitCount == 2
+                        slot2 = descTok
+                    EndIf
+                    activeTraitCount += 1
                 EndIf
-            ElseIf SD_Tok_NotFound != None
-                t.AddTextReplacementData("SMag" + mi, SD_Tok_NotFound)
-            ElseIf SD_Tok_Inactive != None
-                t.AddTextReplacementData("SMag" + mi, SD_Tok_Inactive)
-            EndIf
-            mi += 1
-        EndWhile
+                ti += 1
+            EndWhile
+        EndIf
+        t.AddTextReplacementValue("ActiveTraitCount", activeTraitCount)
+        If slot0 != None
+            t.AddTextReplacementData("MyTrait0", slot0)
+        EndIf
+        If slot1 != None
+            t.AddTextReplacementData("MyTrait1", slot1)
+        EndIf
+        If slot2 != None
+            t.AddTextReplacementData("MyTrait2", slot2)
+        EndIf
+        LastNGCount = curNG
     EndIf
 
     ; Factions & Bounties

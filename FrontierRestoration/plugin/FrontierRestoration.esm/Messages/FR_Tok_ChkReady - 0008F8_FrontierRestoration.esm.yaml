@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkReady
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Ready to order - choose a payment option below.'
+  Value: '<b><font color="#16A34A">Ready to order - choose a payment option below.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Ready to order - choose a payment option below.'
+  Value: '<b><font color="#16A34A">Ready to order - choose a payment option below.</font></b>'
 Flags: []
 BNAM: 4294967295

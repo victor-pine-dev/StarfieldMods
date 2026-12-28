@@ -3,9 +3,9 @@ EditorID: FR_Tok_RoleNone
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Unassigned
+  Value: '<font color="#64748B">Unassigned</font>'
 Name:
   TargetLanguage: English
-  Value: Unassigned
+  Value: '<font color="#64748B">Unassigned</font>'
 Flags: []
 BNAM: 4294967295

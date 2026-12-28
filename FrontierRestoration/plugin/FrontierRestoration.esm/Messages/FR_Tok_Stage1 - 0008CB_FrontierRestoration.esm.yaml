@@ -3,9 +3,9 @@ EditorID: FR_Tok_Stage1
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Step 2 of 3 - Choose Role
+  Value: '<b><font color="#D97706">Step 2 of 3 - Choose Role</font></b>'
 Name:
   TargetLanguage: English
-  Value: Step 2 of 3 - Choose Role
+  Value: '<b><font color="#D97706">Step 2 of 3 - Choose Role</font></b>'
 Flags: []
 BNAM: 4294967295

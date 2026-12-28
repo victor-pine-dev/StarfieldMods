@@ -15,18 +15,18 @@ BodyTexts:
     Value: |-
       Level <Token.Name=Level>  |  NG+ <Token.Name=NGPlus>  |  <Token.Name=Credits> cr
 
-      [ EXPLORATION ]
+      <b><font color="#D97706">[ EXPLORATION ]</font></b>
       - Systems Visited: <Token.Name=StatSystems>
       - Planets Landed On: <Token.Name=StatPlanets>
       - Magazines Found: <Token.Name=TotalMags>
 
-      [ QUESTS & SKILLS ]
+      <b><font color="#D97706">[ QUESTS & SKILLS ]</font></b>
       - Side Quests Completed: <Token.Name=StatSideQuests>
       - Activities Completed: <Token.Name=StatActivities>
       - Locks Picked: <Token.Name=StatLocks>
       - Weapons Improved: <Token.Name=StatWeapons>
 
-      [ COMBAT & GATHERING ]
+      <b><font color="#D97706">[ COMBAT & GATHERING ]</font></b>
       - People Killed: <Token.Name=StatPeople>
       - Creatures Killed: <Token.Name=StatCreatures>
       - Inorganic Gathered: <Token.Name=StatInorg>

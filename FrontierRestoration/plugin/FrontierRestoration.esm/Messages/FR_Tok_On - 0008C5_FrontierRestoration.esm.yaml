@@ -3,9 +3,9 @@ EditorID: FR_Tok_On
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'ON'
+  Value: '<b><font color="#16A34A">ON</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'ON'
+  Value: '<b><font color="#16A34A">ON</font></b>'
 Flags: []
 BNAM: 4294967295

@@ -14,7 +14,7 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
-      [ WALLET ] Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Alum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+      <b><font color="#D97706">[ WALLET ]</font></b> Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Alum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
       - Module Bundles (Stage 2+): Spawn instantly at your feet; move free forever.
       - Construction Beacons (Stage 3): Workers walk over & build in 48h in-game.
   UseTemplatedText: False

@@ -3,9 +3,9 @@ EditorID: FR_Tok_RoleFarm
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Agri-Farm
+  Value: '<b><font color="#0284C7">Agri-Farm</font></b>'
 Name:
   TargetLanguage: English
-  Value: Agri-Farm
+  Value: '<b><font color="#0284C7">Agri-Farm</font></b>'
 Flags: []
 BNAM: 4294967295

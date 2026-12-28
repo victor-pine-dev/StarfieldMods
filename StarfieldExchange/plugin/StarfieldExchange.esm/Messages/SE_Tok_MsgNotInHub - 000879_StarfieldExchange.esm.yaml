@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgNotInHub
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Fly into one of the 8 hub star systems (orbit or landed) to trade.'
+  Value: '<b><font color="#DC2626">Fly into one of the 8 hub star systems (orbit or landed) to trade.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Fly into one of the 8 hub star systems (orbit or landed) to trade.'
+  Value: '<b><font color="#DC2626">Fly into one of the 8 hub star systems (orbit or landed) to trade.</font></b>'
 Flags: []
 BNAM: 4294967295

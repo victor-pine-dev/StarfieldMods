@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkWaiting
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Waiting for your selection...
+  Value: '<b><font color="#D97706">Waiting for your selection...</font></b>'
 Name:
   TargetLanguage: English
-  Value: Waiting for your selection...
+  Value: '<b><font color="#D97706">Waiting for your selection...</font></b>'
 Flags: []
 BNAM: 4294967295

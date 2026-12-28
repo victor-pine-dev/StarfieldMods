@@ -16,8 +16,8 @@ BodyTexts:
       Site #<Token.Name=SiteNum>  |  <Token.Name=SiteStageTok>  |  Security: <Token.Name=SiteSecTok>
       Role: <Token.Name=SiteRoleTok>  |  Crew: <Token.Name=SiteFacTok> (<Token.Name=SiteStaff> on duty)
       Growth: Lv <Token.Name=SiteGrowth>/3 (<Token.Name=SiteGrowthDays>/<Token.Name=SiteGrowthReq>d)  |  Income: <Token.Name=SiteDailyCr> cr/day  |  Pending: <Token.Name=SitePendCr> cr, <Token.Name=SitePendSup> crate(s)
-      [ WALLET ] <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>
-      [ NEXT ] <Token.Name=NextHintTok>
+      <b><font color="#D97706">[ WALLET ]</font></b> <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>
+      <b><font color="#D97706">[ NEXT ]</font></b> <Token.Name=NextHintTok>
   UseTemplatedText: False
 MenuItems:
 - Text:

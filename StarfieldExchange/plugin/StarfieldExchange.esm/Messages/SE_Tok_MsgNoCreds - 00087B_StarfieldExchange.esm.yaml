@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgNoCreds
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Not enough Credits to complete this purchase.'
+  Value: '<b><font color="#DC2626">Not enough Credits to complete this purchase.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Not enough Credits to complete this purchase.'
+  Value: '<b><font color="#DC2626">Not enough Credits to complete this purchase.</font></b>'
 Flags: []
 BNAM: 4294967295

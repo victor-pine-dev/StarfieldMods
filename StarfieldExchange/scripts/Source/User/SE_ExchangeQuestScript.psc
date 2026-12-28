@@ -104,6 +104,14 @@ Int[] ConDest          ; 3
 Int[] ConQty           ; 3
 Int[] ConBonus         ; 3
 
+Bool bTokensPrimed = false
+Bool bCharterChecked = false
+Bool bHasCharterCached = false
+Int MarketStateVersion = 1
+Int LastRoutesVersion = 0
+Int LastHubSheetVersion = 0
+Int LastHubSheetIdx = -1
+
 ; ============================================================================
 ; Init, Save Reload & 24h Dynamic Market Simulation
 ; ============================================================================
@@ -116,6 +124,11 @@ Event OnQuestInit()
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
+    bTokensPrimed = false
+    bCharterChecked = false
+    LastRoutesVersion = 0
+    LastHubSheetVersion = 0
+    LastHubSheetIdx = -1
     EnsureInitialized()
     EnsureStarterSlate()
     RegisterHooks()
@@ -449,7 +462,11 @@ Int Function ComputeTargetStock(Int aiGood, Int aiHub)
 EndFunction
 
 Bool Function HasFrontierCharter()
-    Return Game.IsPluginInstalled("FrontierRestoration.esm")
+    If !bCharterChecked
+        bHasCharterCached = Game.IsPluginInstalled("FrontierRestoration.esm")
+        bCharterChecked = true
+    EndIf
+    Return bHasCharterCached
 EndFunction
 
 Int Function GetNewsDeltaPct(Int aiGood, Int aiHub)
@@ -553,6 +570,7 @@ EndEvent
 Function AdvanceMarketCycle()
     EnsureInitialized()
     CycleCount += 1
+    MarketStateVersion += 1
 
     Int g = 0
     While g < 20
@@ -630,7 +648,7 @@ Int Function DetectCurrentHubIndex(Actor akPlayer)
     Return -1
 EndFunction
 
-Int Function GetOwnedCount(Int aiGood, Actor akPlayer)
+Int Function GetOwnedCountFast(Int aiGood, Actor akPlayer, SpaceshipReference akHome)
     If CommodityForms == None || aiGood < 0 || aiGood >= CommodityForms.Length
         Return 0
     EndIf
@@ -639,14 +657,17 @@ Int Function GetOwnedCount(Int aiGood, Actor akPlayer)
         Return 0
     EndIf
     Int cnt = 0
-    SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
-    If home != None
-        cnt += home.GetItemCount(f)
+    If akHome != None
+        cnt += akHome.GetItemCount(f)
     EndIf
     If akPlayer != None
         cnt += akPlayer.GetItemCount(f)
     EndIf
     Return cnt
+EndFunction
+
+Int Function GetOwnedCount(Int aiGood, Actor akPlayer)
+    Return GetOwnedCountFast(aiGood, akPlayer, Game.GetPlayerHomeSpaceShip())
 EndFunction
 
 Int Function GetShipCrateCount(Int aiGood)
@@ -743,6 +764,7 @@ Function BuyCommodity(Int aiGood, Int aiQty, Actor akPlayer)
         AvgCost[aiGood] = ((prevOwn * AvgCost[aiGood]) + totalCost) / newOwn
     EndIf
     TotalTrades += 1
+    MarketStateVersion += 1
     LastFeedbackCode = 6 ; Bought
     Debug.Notification("Bought " + qty + "x unit(s) for " + totalCost + " cr (loaded to Home Ship Hold).")
 EndFunction
@@ -799,6 +821,7 @@ Function SellCommodity(Int aiGood, Int aiQty, Actor akPlayer)
     NetProfit += profit
     TotalRevenue += payout
     TotalTrades += 1
+    MarketStateVersion += 1
     If (totalOwn - qty) <= 0
         AvgCost[aiGood] = 0
     EndIf
@@ -843,6 +866,7 @@ Function QuickSellAllCrates(Actor akPlayer)
         akPlayer.AddItem(Credits001, totalPayout, false)
         TotalRevenue += totalPayout
         TotalTrades += 1
+        MarketStateVersion += 1
         LastFeedbackCode = 9 ; QuickSold
         Debug.Notification("Quick-sold " + totalCrates + " Trade Crate(s) for " + totalPayout + " cr!")
     Else
@@ -931,6 +955,7 @@ Function DeliverActiveContract(Actor akPlayer)
     NetProfit += ActiveConBonus + (saleVal - (ActiveConQty * AvgCost[ActiveConGood]))
     TotalRevenue += totalPay
     ContractsDone += 1
+    MarketStateVersion += 1
     ActiveConGood = -1
     ActiveConHours = 0
     LastFeedbackCode = 12 ; ConDelivered
@@ -996,6 +1021,10 @@ Function OpenTerminalOS(Actor akPlayer)
         HiddenTerminalRef.DisableNoWait(false)
         HiddenTerminalRef.Delete()
         HiddenTerminalRef = None
+        bTokensPrimed = false
+        LastRoutesVersion = 0
+        LastHubSheetVersion = 0
+        LastHubSheetIdx = -1
     EndIf
 
     Bool needsWarmup = false
@@ -1013,16 +1042,29 @@ Function OpenTerminalOS(Actor akPlayer)
         Return
     EndIf
 
-    If needsWarmup || HiddenTerminalRef.IsDisabled() || !HiddenTerminalRef.Is3DLoaded() || HiddenTerminalRef.GetDistance(akPlayer) > 40.0
+    If needsWarmup || HiddenTerminalRef.IsDisabled() || !HiddenTerminalRef.Is3DLoaded() || HiddenTerminalRef.GetParentCell() != akPlayer.GetParentCell() || HiddenTerminalRef.GetDistance(akPlayer) > 150.0
         HiddenTerminalRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
         HiddenTerminalRef.SetScale(0.001)
         HiddenTerminalRef.EnableNoWait(false)
         HiddenTerminalRef.WaitFor3DLoad()
     EndIf
 
+    Int hub = DetectCurrentHubIndex(akPlayer)
+    SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
     LastFeedbackCode = 0
-    PopulateSubpageTokens(HiddenTerminalRef, akPlayer)
-    Bool ok = HiddenTerminalRef.Activate(akPlayer, true)
+
+    Bool ok = false
+    If !bTokensPrimed
+        PopulateAllTokensFast(HiddenTerminalRef, akPlayer, hub, home)
+        bTokensPrimed = true
+        ok = HiddenTerminalRef.Activate(akPlayer, true)
+    Else
+        PopulateDesktopTokensFast(HiddenTerminalRef, akPlayer, hub, home)
+        ok = HiddenTerminalRef.Activate(akPlayer, true)
+        If ok
+            PopulateSubpageOnlyFast(HiddenTerminalRef, akPlayer, hub, home)
+        EndIf
+    EndIf
 
     If !ok
         Debug.Notification("Exchange Terminal blocked here - opening Classic view.")
@@ -1097,9 +1139,15 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p)
     If t == None || p == None
         Return
     EndIf
-    Int hub = DetectCurrentHubIndex(p)
-    If hub >= 0 && HubTokens != None && hub < HubTokens.Length
-        SetTok(t, "CurHubTok", HubTokens[hub])
+    PopulateDesktopTokensFast(t, p, DetectCurrentHubIndex(p), Game.GetPlayerHomeSpaceShip())
+EndFunction
+
+Function PopulateDesktopTokensFast(ObjectReference t, Actor p, Int aiHub, SpaceshipReference akHome)
+    If t == None || p == None
+        Return
+    EndIf
+    If aiHub >= 0 && HubTokens != None && aiHub < HubTokens.Length
+        SetTok(t, "CurHubTok", HubTokens[aiHub])
         SetTok(t, "DockTok", SE_Tok_DockReady)
     Else
         SetTok(t, "CurHubTok", SE_Tok_HubNone)
@@ -1112,10 +1160,9 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p)
     EndIf
     Int shipUsed = 0
     Int shipMax = 0
-    SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
-    If home != None
-        shipUsed = home.GetWeightInContainer() as Int
-        shipMax = home.GetShipMaxCargoWeight() as Int
+    If akHome != None
+        shipUsed = akHome.GetWeightInContainer() as Int
+        shipMax = akHome.GetShipMaxCargoWeight() as Int
     EndIf
     Int shipFree = shipMax - shipUsed
     If shipFree < 0
@@ -1140,11 +1187,22 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p)
     EndIf
 EndFunction
 
+Function PopulateAllTokensFast(ObjectReference t, Actor p, Int aiHub, SpaceshipReference akHome)
+    PopulateDesktopTokensFast(t, p, aiHub, akHome)
+    PopulateSubpageOnlyFast(t, p, aiHub, akHome)
+EndFunction
+
 Function PopulateSubpageTokens(ObjectReference t, Actor p)
     If t == None || p == None
         Return
     EndIf
-    PopulateDesktopTokens(t, p)
+    PopulateAllTokensFast(t, p, DetectCurrentHubIndex(p), Game.GetPlayerHomeSpaceShip())
+EndFunction
+
+Function PopulateSubpageOnlyFast(ObjectReference t, Actor p, Int aiHub, SpaceshipReference akHome)
+    If t == None || p == None
+        Return
+    EndIf
     SetTok(t, "FeedbackTok", GetFeedbackMessage())
     If ThemeTokens != None && ThemeIndex < ThemeTokens.Length
         SetTok(t, "ThemeTok", ThemeTokens[ThemeIndex])
@@ -1159,17 +1217,32 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("TotalTrades", TotalTrades)
     t.AddTextReplacementValue("ConDone", ContractsDone)
 
-    Int refHub = DetectCurrentHubIndex(p)
+    Int refHub = aiHub
     If refHub < 0
         refHub = 0
     EndIf
 
+    Int fee = GetBrokerFeePct()
+    Int charterBonus = 0
+    If HasFrontierCharter()
+        charterBonus = 5
+    EndIf
+
     Int g = 0
     While g < 20
-        t.AddTextReplacementValue("G" + g + "Buy", GetBuyPrice(g, refHub))
-        t.AddTextReplacementValue("G" + g + "Sell", GetSellPrice(g, refHub))
+        Int mid = GetMidPrice(g, refHub)
+        Int bp = (mid * (100 + fee)) / 100
+        If bp < 5
+            bp = 5
+        EndIf
+        Int sp = (mid * (100 - fee + charterBonus)) / 100
+        If sp < 4
+            sp = 4
+        EndIf
+        t.AddTextReplacementValue("G" + g + "Buy", bp)
+        t.AddTextReplacementValue("G" + g + "Sell", sp)
         t.AddTextReplacementValue("G" + g + "Stk", GetStock(g, refHub))
-        t.AddTextReplacementValue("G" + g + "Own", GetOwnedCount(g, p))
+        t.AddTextReplacementValue("G" + g + "Own", GetOwnedCountFast(g, p, akHome))
         SetTok(t, "G" + g + "Tag", GetPriceTag(g, refHub))
         g += 1
     EndWhile
@@ -1197,6 +1270,16 @@ Function PopulateOrderDeskTokens(ObjectReference t, Actor p, Int aiHub)
 EndFunction
 
 Function PopulateBestRoutes(ObjectReference t)
+    If LastRoutesVersion == MarketStateVersion
+        Return
+    EndIf
+
+    Int fee = GetBrokerFeePct()
+    Int charterBonus = 0
+    If HasFrontierCharter()
+        charterBonus = 5
+    EndIf
+
     Int[] topProf = new Int[5]
     Int[] topGood = new Int[5]
     Int[] topBuyH = new Int[5]
@@ -1212,8 +1295,15 @@ Function PopulateBestRoutes(ObjectReference t)
         Int bestSP = 0
         Int h = 0
         While h < 8
-            Int bp = GetBuyPrice(g, h)
-            Int sp = GetSellPrice(g, h)
+            Int mid = GetMidPrice(g, h)
+            Int bp = (mid * (100 + fee)) / 100
+            If bp < 5
+                bp = 5
+            EndIf
+            Int sp = (mid * (100 - fee + charterBonus)) / 100
+            If sp < 4
+                sp = 4
+            EndIf
             If bp < bestBP && GetStock(g, h) > 0
                 bestBP = bp
                 bestBH = h
@@ -1274,19 +1364,39 @@ Function PopulateBestRoutes(ObjectReference t)
         EndIf
         r += 1
     EndWhile
+    LastRoutesVersion = MarketStateVersion
 EndFunction
 
 Function PopulateHubSheet(ObjectReference t, Int aiHub)
+    If LastHubSheetVersion == MarketStateVersion && LastHubSheetIdx == aiHub
+        Return
+    EndIf
     If HubTokens != None && aiHub >= 0 && aiHub < HubTokens.Length
         SetTok(t, "ViewHubTok", HubTokens[aiHub])
     EndIf
+    Int fee = GetBrokerFeePct()
+    Int charterBonus = 0
+    If HasFrontierCharter()
+        charterBonus = 5
+    EndIf
     Int g = 0
     While g < 20
-        t.AddTextReplacementValue("H" + g + "Buy", GetBuyPrice(g, aiHub))
-        t.AddTextReplacementValue("H" + g + "Sell", GetSellPrice(g, aiHub))
+        Int mid = GetMidPrice(g, aiHub)
+        Int bp = (mid * (100 + fee)) / 100
+        If bp < 5
+            bp = 5
+        EndIf
+        Int sp = (mid * (100 - fee + charterBonus)) / 100
+        If sp < 4
+            sp = 4
+        EndIf
+        t.AddTextReplacementValue("H" + g + "Buy", bp)
+        t.AddTextReplacementValue("H" + g + "Sell", sp)
         t.AddTextReplacementValue("H" + g + "Stk", GetStock(g, aiHub))
         g += 1
     EndWhile
+    LastHubSheetVersion = MarketStateVersion
+    LastHubSheetIdx = aiHub
 EndFunction
 
 Function PopulateContractTokens(ObjectReference t)
@@ -1335,7 +1445,12 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
     ElseIf auiMenuItemID >= 200 && auiMenuItemID <= 219
         SelectedGood = auiMenuItemID - 200
         LastFeedbackCode = 0
-        PopulateSubpageTokens(tRef, p)
+        Int refHub = DetectCurrentHubIndex(p)
+        If refHub < 0
+            refHub = 0
+        EndIf
+        PopulateOrderDeskTokens(tRef, p, refHub)
+        SetTok(tRef, "FeedbackTok", GetFeedbackMessage())
     ElseIf auiMenuItemID == 301
         BuyCommodity(SelectedGood, 1, p)
         PopulateSubpageTokens(tRef, p)
@@ -1368,16 +1483,19 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
         PopulateSubpageTokens(tRef, p)
     ElseIf auiMenuItemID >= 502 && auiMenuItemID <= 504
         AcceptContract(auiMenuItemID - 502)
-        PopulateSubpageTokens(tRef, p)
+        PopulateContractTokens(tRef)
+        SetTok(tRef, "FeedbackTok", GetFeedbackMessage())
     ElseIf auiMenuItemID == 505
         RollContracts()
         LastFeedbackCode = 16
-        PopulateSubpageTokens(tRef, p)
+        PopulateContractTokens(tRef)
+        SetTok(tRef, "FeedbackTok", GetFeedbackMessage())
     ElseIf auiMenuItemID == 506
         ActiveConGood = -1
         ActiveConHours = 0
         LastFeedbackCode = 15
-        PopulateSubpageTokens(tRef, p)
+        PopulateContractTokens(tRef)
+        SetTok(tRef, "FeedbackTok", GetFeedbackMessage())
     ElseIf auiMenuItemID >= 901 && auiMenuItemID <= 907
         ThemeIndex = auiMenuItemID - 901
         If ThemeTokens != None && ThemeIndex < ThemeTokens.Length

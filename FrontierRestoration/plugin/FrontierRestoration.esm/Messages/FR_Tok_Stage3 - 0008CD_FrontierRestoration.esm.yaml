@@ -3,9 +3,9 @@ EditorID: FR_Tok_Stage3
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Operational (Stage 3)'
+  Value: '<b><font color="#16A34A">Operational (Stage 3)</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Operational (Stage 3)'
+  Value: '<b><font color="#16A34A">Operational (Stage 3)</font></b>'
 Flags: []
 BNAM: 4294967295

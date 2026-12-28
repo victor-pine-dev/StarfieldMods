@@ -3,9 +3,9 @@ EditorID: FR_Tok_ProjIdle
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Idle (Ready for Work Order)
+  Value: '<font color="#64748B">Idle (Ready for Work Order)</font>'
 Name:
   TargetLanguage: English
-  Value: Idle (Ready for Work Order)
+  Value: '<font color="#64748B">Idle (Ready for Work Order)</font>'
 Flags: []
 BNAM: 4294967295

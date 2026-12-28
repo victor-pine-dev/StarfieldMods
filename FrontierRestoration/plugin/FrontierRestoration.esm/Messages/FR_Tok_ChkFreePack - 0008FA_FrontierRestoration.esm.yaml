@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkFreePack
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Currently deployed - click Option 1 to pack up for FREE.'
+  Value: '<b><font color="#D97706">Currently deployed - click Option 1 to pack up for FREE.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Currently deployed - click Option 1 to pack up for FREE.'
+  Value: '<b><font color="#D97706">Currently deployed - click Option 1 to pack up for FREE.</font></b>'
 Flags: []
 BNAM: 4294967295

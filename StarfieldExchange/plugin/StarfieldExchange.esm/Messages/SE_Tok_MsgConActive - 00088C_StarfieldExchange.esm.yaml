@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConActive
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'ACTIVE CONTRACT'
+  Value: '<b><font color="#0284C7">ACTIVE CONTRACT</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'ACTIVE CONTRACT'
+  Value: '<b><font color="#0284C7">ACTIVE CONTRACT</font></b>'
 Flags: []
 BNAM: 4294967295

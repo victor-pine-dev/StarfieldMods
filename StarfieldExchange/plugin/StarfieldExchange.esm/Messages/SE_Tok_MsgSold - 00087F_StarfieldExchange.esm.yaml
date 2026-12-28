@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgSold
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Sale complete! Credits wired and net profit recorded.'
+  Value: '<font color="#16A34A">Sale complete! Credits wired and net profit recorded.</font>'
 Name:
   TargetLanguage: English
-  Value: 'Sale complete! Credits wired and net profit recorded.'
+  Value: '<font color="#16A34A">Sale complete! Credits wired and net profit recorded.</font>'
 Flags: []
 BNAM: 4294967295

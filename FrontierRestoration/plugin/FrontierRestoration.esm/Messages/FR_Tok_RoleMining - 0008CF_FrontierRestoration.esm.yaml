@@ -3,9 +3,9 @@ EditorID: FR_Tok_RoleMining
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Mining Operation
+  Value: '<b><font color="#0284C7">Mining Operation</font></b>'
 Name:
   TargetLanguage: English
-  Value: Mining Operation
+  Value: '<b><font color="#0284C7">Mining Operation</font></b>'
 Flags: []
 BNAM: 4294967295

@@ -3,9 +3,9 @@ EditorID: SE_Tok_TagFair
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '[= STEADY]'
+  Value: '<font color="#64748B">[= STEADY]</font>'
 Name:
   TargetLanguage: English
-  Value: '[= STEADY]'
+  Value: '<font color="#64748B">[= STEADY]</font>'
 Flags: []
 BNAM: 4294967295

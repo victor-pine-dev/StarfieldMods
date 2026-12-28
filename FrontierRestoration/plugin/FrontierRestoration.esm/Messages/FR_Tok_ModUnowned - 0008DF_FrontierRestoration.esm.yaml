@@ -3,9 +3,9 @@ EditorID: FR_Tok_ModUnowned
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '[NOT OWNED]'
+  Value: '<font color="#64748B">[NOT OWNED]</font>'
 Name:
   TargetLanguage: English
-  Value: '[NOT OWNED]'
+  Value: '<font color="#64748B">[NOT OWNED]</font>'
 Flags: []
 BNAM: 4294967295

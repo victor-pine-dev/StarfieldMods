@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConWrongHub
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Wrong star system! Fly to the contract''s destination hub to deliver.'
+  Value: '<b><font color="#DC2626">Wrong star system! Fly to the contract''s destination hub to deliver.</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'Wrong star system! Fly to the contract''s destination hub to deliver.'
+  Value: '<b><font color="#DC2626">Wrong star system! Fly to the contract''s destination hub to deliver.</font></b>'
 Flags: []
 BNAM: 4294967295

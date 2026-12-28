@@ -16,7 +16,7 @@ BodyTexts:
       Hub: <Token.Name=ViewHubTok>
       Active News: <Token.Name=NewsTitleTok>
 
-      [ LIVE MARKET QUOTES ]
+      <b><font color="#D97706">[ LIVE MARKET QUOTES ]</font></b>
       - Bio-MedTech Pallet: Buy <Token.Name=H0Buy> / Sell <Token.Name=H0Sell> | Stk <Token.Name=H0Stk>
       - Luxury Consumer Crate: Buy <Token.Name=H1Buy> / Sell <Token.Name=H1Sell> | Stk <Token.Name=H1Stk>
       - Refined Ore Pallet: Buy <Token.Name=H2Buy> / Sell <Token.Name=H2Sell> | Stk <Token.Name=H2Stk>

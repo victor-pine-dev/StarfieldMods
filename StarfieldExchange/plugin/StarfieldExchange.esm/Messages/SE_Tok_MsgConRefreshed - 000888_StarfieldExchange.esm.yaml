@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConRefreshed
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'New Haul Contracts posted to the board!'
+  Value: '<font color="#16A34A">New Haul Contracts posted to the board!</font>'
 Name:
   TargetLanguage: English
-  Value: 'New Haul Contracts posted to the board!'
+  Value: '<font color="#16A34A">New Haul Contracts posted to the board!</font>'
 Flags: []
 BNAM: 4294967295

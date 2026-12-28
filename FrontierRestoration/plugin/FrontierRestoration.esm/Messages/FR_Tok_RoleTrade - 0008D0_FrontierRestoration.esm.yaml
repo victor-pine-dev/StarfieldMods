@@ -3,9 +3,9 @@ EditorID: FR_Tok_RoleTrade
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Salvage & Trade Depot
+  Value: '<b><font color="#0284C7">Salvage & Trade Depot</font></b>'
 Name:
   TargetLanguage: English
-  Value: Salvage & Trade Depot
+  Value: '<b><font color="#0284C7">Salvage & Trade Depot</font></b>'
 Flags: []
 BNAM: 4294967295

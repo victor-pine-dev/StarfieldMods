@@ -3,9 +3,9 @@ EditorID: FR_Tok_Stage0
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Step 1 of 3 - Needs Cleanup
+  Value: '<font color="#64748B">Step 1 of 3 - Needs Cleanup</font>'
 Name:
   TargetLanguage: English
-  Value: Step 1 of 3 - Needs Cleanup
+  Value: '<font color="#64748B">Step 1 of 3 - Needs Cleanup</font>'
 Flags: []
 BNAM: 4294967295

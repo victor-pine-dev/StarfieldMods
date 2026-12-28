@@ -3,9 +3,9 @@ EditorID: SE_Tok_DockRemote
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'IN TRANSIT - Fly to a Hub System to Trade'
+  Value: '<b><font color="#DC2626">IN TRANSIT - Fly to a Hub System to Trade</font></b>'
 Name:
   TargetLanguage: English
-  Value: 'IN TRANSIT - Fly to a Hub System to Trade'
+  Value: '<b><font color="#DC2626">IN TRANSIT - Fly to a Hub System to Trade</font></b>'
 Flags: []
 BNAM: 4294967295

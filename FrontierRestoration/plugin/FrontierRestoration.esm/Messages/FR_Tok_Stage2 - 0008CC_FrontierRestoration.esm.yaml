@@ -3,9 +3,9 @@ EditorID: FR_Tok_Stage2
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Step 3 of 3 - Hire Crew
+  Value: '<b><font color="#D97706">Step 3 of 3 - Hire Crew</font></b>'
 Name:
   TargetLanguage: English
-  Value: Step 3 of 3 - Hire Crew
+  Value: '<b><font color="#D97706">Step 3 of 3 - Hire Crew</font></b>'
 Flags: []
 BNAM: 4294967295

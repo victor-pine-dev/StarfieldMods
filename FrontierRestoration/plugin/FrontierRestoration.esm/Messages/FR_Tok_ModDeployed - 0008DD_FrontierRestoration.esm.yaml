@@ -3,9 +3,9 @@ EditorID: FR_Tok_ModDeployed
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '[DEPLOYED - Free Pack Up]'
+  Value: '<b><font color="#16A34A">[DEPLOYED - Free Pack Up]</font></b>'
 Name:
   TargetLanguage: English
-  Value: '[DEPLOYED - Free Pack Up]'
+  Value: '<b><font color="#16A34A">[DEPLOYED - Free Pack Up]</font></b>'
 Flags: []
 BNAM: 4294967295

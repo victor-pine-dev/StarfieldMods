@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgQuickSold
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: 'Sold all bulk Trade Crates from your Home Ship Hold!'
+  Value: '<font color="#16A34A">Sold all bulk Trade Crates from your Home Ship Hold!</font>'
 Name:
   TargetLanguage: English
-  Value: 'Sold all bulk Trade Crates from your Home Ship Hold!'
+  Value: '<font color="#16A34A">Sold all bulk Trade Crates from your Home Ship Hold!</font>'
 Flags: []
 BNAM: 4294967295

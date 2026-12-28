@@ -16,7 +16,7 @@ BodyTexts:
       <Token.Name=CurHubTok>  |  <Token.Name=DockTok>
       Credits: <Token.Name=PlayCr> cr  |  Cargo: <Token.Name=ShipUsed>/<Token.Name=ShipMax> kg (<Token.Name=ShipFree> free)
       Rank: <Token.Name=RankTok>  |  Profit: <Token.Name=NetProfit> cr
-      NEWS: <Token.Name=NewsTitleTok> - <Token.Name=NewsDescTok>
+      <b><font color="#D97706">NEWS:</font></b> <b><font color="#0284C7"><Token.Name=NewsTitleTok></font></b> - <Token.Name=NewsDescTok>
   UseTemplatedText: False
 MenuItems:
 - Text:

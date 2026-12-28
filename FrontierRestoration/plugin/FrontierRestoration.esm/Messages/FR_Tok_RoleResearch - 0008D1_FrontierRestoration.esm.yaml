@@ -3,9 +3,9 @@ EditorID: FR_Tok_RoleResearch
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Research Outpost
+  Value: '<b><font color="#0284C7">Research Outpost</font></b>'
 Name:
   TargetLanguage: English
-  Value: Research Outpost
+  Value: '<b><font color="#0284C7">Research Outpost</font></b>'
 Flags: []
 BNAM: 4294967295
