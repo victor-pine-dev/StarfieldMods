@@ -13,7 +13,7 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Slate Theme: <b><font color='#0284C7'><Token.Name=ThemeTok></font></b>  |  Auto-Match Site Faction: <Token.Name=AutoMatchTok>
+      Slate Theme: <Token.Name=ThemeTok>  |  Auto-Match Site Faction: <Token.Name=AutoMatchTok>
       When Auto-Match is ON, each console uses its crew's faction theme automatically.
       Reopen the slate or console to apply a new color theme.
   UseTemplatedText: False

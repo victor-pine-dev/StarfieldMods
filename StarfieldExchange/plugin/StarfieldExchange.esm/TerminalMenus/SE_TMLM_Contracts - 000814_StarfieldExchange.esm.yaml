@@ -13,10 +13,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Hub: <Token.Name=CurHubTok>  |  Active: <Token.Name=ActConStateTok> (<Token.Name=ActConQty>x <Token.Name=ActConGood> -> <Token.Name=ActConDest>, <b><font color='#16A34A'>+<Token.Name=ActConBonus> cr</font></b>, <Token.Name=ActConHours>h)
-      1. Haul <Token.Name=C0Qty>x <Token.Name=C0Good> -> <Token.Name=C0Dest> | <b><font color='#16A34A'>+<Token.Name=C0Bonus> cr</font></b> (72h)
-      2. Haul <Token.Name=C1Qty>x <Token.Name=C1Good> -> <Token.Name=C1Dest> | <b><font color='#16A34A'>+<Token.Name=C1Bonus> cr</font></b> (72h)
-      3. Haul <Token.Name=C2Qty>x <Token.Name=C2Good> -> <Token.Name=C2Dest> | <b><font color='#16A34A'>+<Token.Name=C2Bonus> cr</font></b> (72h)
+      Hub: <Token.Name=CurHubTok>  |  Active: <Token.Name=ActConStateTok> (<Token.Name=ActConQty>x <Token.Name=ActConGood> -> <Token.Name=ActConDest>, +<Token.Name=ActConBonus> cr, <Token.Name=ActConHours>h)
+      1. Haul <Token.Name=C0Qty>x <Token.Name=C0Good> -> <Token.Name=C0Dest> | +<Token.Name=C0Bonus> cr (72h)
+      2. Haul <Token.Name=C1Qty>x <Token.Name=C1Good> -> <Token.Name=C1Dest> | +<Token.Name=C1Bonus> cr (72h)
+      3. Haul <Token.Name=C2Qty>x <Token.Name=C2Good> -> <Token.Name=C2Dest> | +<Token.Name=C2Bonus> cr (72h)
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:

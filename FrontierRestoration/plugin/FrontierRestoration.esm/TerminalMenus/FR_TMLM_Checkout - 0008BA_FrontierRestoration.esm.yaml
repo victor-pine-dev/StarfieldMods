@@ -13,7 +13,7 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Order: <b><font color='#0284C7'><Token.Name=ChkItemTok></font></b>  |  Status: <Token.Name=ChkStatusTok>
+      Order: <Token.Name=ChkItemTok>  |  Status: <Token.Name=ChkStatusTok>
       - Option 1 (Credits / Free if Owned): <Token.Name=ChkFullCr> cr
       - Option 2 (Discount + Mats): <Token.Name=ChkDiscCr> cr + <Token.Name=ChkIron> Fe, <Token.Name=ChkAlum> Al, <Token.Name=ChkWire> ZW
       Wallet: <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>

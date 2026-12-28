@@ -319,13 +319,10 @@ Function RequestOpenDossier(Actor akPlayer)
         Return
     EndIf
 
-    If !Utility.IsGameMenuPaused()
-        OpenTerminalOS(akPlayer)
-        Return
+    If Utility.IsGameMenuPaused()
+        Debug.Notification("Personal Dossier ready - close Inventory to open! (Tip: Favorite it for 1-key instant open.)")
     EndIf
-
-    Debug.Notification("Personal Dossier ready - close Inventory to open! (Tip: Favorite it for 1-key instant open.)")
-    StartTimer(0.01, 1)
+    StartTimer(0.05, 1)
 EndFunction
 
 Event OnTimer(Int aiTimerID)

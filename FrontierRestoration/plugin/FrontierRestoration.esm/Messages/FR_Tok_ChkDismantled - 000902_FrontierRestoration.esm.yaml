@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkDismantled
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Site dismantled and Restoration Relay refunded! Press TAB.</font></b>'
+  Value: 'Site dismantled and Restoration Relay refunded! Press TAB.'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Site dismantled and Restoration Relay refunded! Press TAB.</font></b>'
+  Value: 'Site dismantled and Restoration Relay refunded! Press TAB.'
 Flags: []
 BNAM: 4294967295

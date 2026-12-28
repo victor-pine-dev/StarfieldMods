@@ -14,7 +14,7 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Hub: <Token.Name=CurHubTok>  |  Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
-      <b><font color='#16A34A'>UP = High Demand (Sell Here)</font></b>  |  <b><font color='#DC2626'>DOWN = Cheap Export (Buy Here)</font></b>
+      UP = High Demand (Sell Here)  |  DOWN = Cheap Export (Buy Here)
       Select any resource below to view live prices and trade from your Ship Hold or inventory.
   UseTemplatedText: False
 MenuItems:

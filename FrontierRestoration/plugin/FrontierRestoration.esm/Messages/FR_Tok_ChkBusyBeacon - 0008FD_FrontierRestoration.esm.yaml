@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkBusyBeacon
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Workers are already busy on a Construction Beacon.</font></b>'
+  Value: 'Workers are already busy on a Construction Beacon.'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Workers are already busy on a Construction Beacon.</font></b>'
+  Value: 'Workers are already busy on a Construction Beacon.'
 Flags: []
 BNAM: 4294967295

@@ -14,7 +14,7 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Hub: <Token.Name=CurHubTok>  |  Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
-      <b><font color='#16A34A'>UP = High Demand (Sell Here)</font></b>  |  <b><font color='#DC2626'>DOWN = Cheap Export (Buy Here)</font></b>
+      UP = High Demand (Sell Here)  |  DOWN = Cheap Export (Buy Here)
       Select any bulk crate below to open its live quote, stock count, and Buy / Sell order desk.
   UseTemplatedText: False
 MenuItems:

@@ -3,9 +3,9 @@ EditorID: SD_Tok_Friend
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#0284C7''>Friend</font></b>'
+  Value: 'Friend'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#0284C7''>Friend</font></b>'
+  Value: 'Friend'
 Flags: []
 BNAM: 4294967295

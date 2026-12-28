@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc1
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#0284C7''>Raised Universal</font></b> (Sanctum Universum faith & chest at New Atlantis)'
+  Value: 'Raised Universal (Sanctum Universum faith & chest at New Atlantis)'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#0284C7''>Raised Universal</font></b> (Sanctum Universum faith & chest at New Atlantis)'
+  Value: 'Raised Universal (Sanctum Universum faith & chest at New Atlantis)'
 Flags: []
 BNAM: 4294967295

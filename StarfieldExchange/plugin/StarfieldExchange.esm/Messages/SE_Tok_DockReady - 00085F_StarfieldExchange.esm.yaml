@@ -3,9 +3,9 @@ EditorID: SE_Tok_DockReady
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>DOCKED IN HUB - Live Trading Enabled</font></b>'
+  Value: 'DOCKED IN HUB - Live Trading Enabled'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>DOCKED IN HUB - Live Trading Enabled</font></b>'
+  Value: 'DOCKED IN HUB - Live Trading Enabled'
 Flags: []
 BNAM: 4294967295

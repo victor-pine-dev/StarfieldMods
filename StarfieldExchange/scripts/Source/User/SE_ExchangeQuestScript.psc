@@ -952,13 +952,10 @@ Function RequestOpenExchange(Actor akPlayer)
         Return
     EndIf
 
-    If !Utility.IsGameMenuPaused()
-        OpenTerminalOS(akPlayer)
-        Return
+    If Utility.IsGameMenuPaused()
+        Debug.Notification("Galactic Exchange ready - close Inventory to open! (Tip: Favorite it for instant open.)")
     EndIf
-
-    Debug.Notification("Galactic Exchange ready - close Inventory to open! (Tip: Favorite it for instant open.)")
-    StartTimer(0.01, 1)
+    StartTimer(0.05, 1)
 EndFunction
 
 Event OnTimer(Int aiTimerID)

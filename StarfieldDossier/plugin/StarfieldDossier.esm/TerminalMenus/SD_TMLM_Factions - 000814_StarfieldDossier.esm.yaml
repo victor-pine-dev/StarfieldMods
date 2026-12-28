@@ -13,7 +13,7 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      <b><font color='#D97706'>[ MAJOR FACTIONS ]</font></b>
+      [ MAJOR FACTIONS ]
       - Constellation: <Token.Name=Fac0>
       - United Colonies: <Token.Name=Fac1>  |  Bounty: <Token.Name=BountyUC> cr
       - UC Vanguard: <Token.Name=Fac2>

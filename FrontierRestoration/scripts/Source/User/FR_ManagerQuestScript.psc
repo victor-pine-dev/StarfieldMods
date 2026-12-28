@@ -749,13 +749,10 @@ Function RequestOpenCommandSlate(Actor akPlayer)
         Return
     EndIf
 
-    If !Utility.IsGameMenuPaused()
-        OpenSlateTerminalOS(akPlayer)
-        Return
+    If Utility.IsGameMenuPaused()
+        Debug.Notification("Frontier Command OS ready - close Inventory to open! (Tip: Favorite the slate for 1-key open.)")
     EndIf
-
-    Debug.Notification("Frontier Command OS ready - close Inventory to open! (Tip: Favorite the slate for 1-key open.)")
-    StartTimer(0.01, 1)
+    StartTimer(0.05, 1)
 EndFunction
 
 Event OnTimer(Int aiTimerID)

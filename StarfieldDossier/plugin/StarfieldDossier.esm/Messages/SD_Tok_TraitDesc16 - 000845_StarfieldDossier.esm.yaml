@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc16
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#0284C7''>Spaced</font></b> (+50 Health & O2 in space; lower on planet surfaces)'
+  Value: 'Spaced (+50 Health & O2 in space; lower on planet surfaces)'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#0284C7''>Spaced</font></b> (+50 Health & O2 in space; lower on planet surfaces)'
+  Value: 'Spaced (+50 Health & O2 in space; lower on planet surfaces)'
 Flags: []
 BNAM: 4294967295

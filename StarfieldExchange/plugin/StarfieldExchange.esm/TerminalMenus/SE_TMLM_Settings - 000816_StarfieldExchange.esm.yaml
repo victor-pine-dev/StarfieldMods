@@ -13,7 +13,7 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Theme: <b><font color='#0284C7'><Token.Name=ThemeTok></font></b>  |  Reopen slate to apply a new theme.
+      Theme: <Token.Name=ThemeTok>  |  Reopen slate to apply a new theme.
       - Check quotes anywhere; fly into any hub system (orbit or landed) to trade.
       - Stock recovers 35% every 24h; Galactic News shifts every 48h.
       - Earn profit to cut fees 6% -> 0%. Favorite the slate for instant open.

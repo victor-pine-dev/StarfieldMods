@@ -3,9 +3,9 @@ EditorID: SE_Tok_CharterOn
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>ACTIVE (+5% Sell Bonus from Frontier Restoration)</font></b>'
+  Value: 'ACTIVE (+5% Sell Bonus from Frontier Restoration)'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>ACTIVE (+5% Sell Bonus from Frontier Restoration)</font></b>'
+  Value: 'ACTIVE (+5% Sell Bonus from Frontier Restoration)'
 Flags: []
 BNAM: 4294967295

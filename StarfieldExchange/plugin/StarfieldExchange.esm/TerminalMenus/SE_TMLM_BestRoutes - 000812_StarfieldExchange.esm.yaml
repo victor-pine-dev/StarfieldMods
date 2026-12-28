@@ -13,12 +13,12 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      <b><font color='#D97706'>NEWS:</font></b> <b><font color='#0284C7'><Token.Name=NewsTitleTok></font></b> - <Token.Name=NewsDescTok>
-      1. <Token.Name=R0Good>: <Token.Name=R0BuyHub> (<Token.Name=R0BuyPr>) -> <Token.Name=R0SellHub> (<Token.Name=R0SellPr>) | <b><font color='#16A34A'>+<Token.Name=R0Prof> cr/u</font></b>
-      2. <Token.Name=R1Good>: <Token.Name=R1BuyHub> (<Token.Name=R1BuyPr>) -> <Token.Name=R1SellHub> (<Token.Name=R1SellPr>) | <b><font color='#16A34A'>+<Token.Name=R1Prof> cr/u</font></b>
-      3. <Token.Name=R2Good>: <Token.Name=R2BuyHub> (<Token.Name=R2BuyPr>) -> <Token.Name=R2SellHub> (<Token.Name=R2SellPr>) | <b><font color='#16A34A'>+<Token.Name=R2Prof> cr/u</font></b>
-      4. <Token.Name=R3Good>: <Token.Name=R3BuyHub> (<Token.Name=R3BuyPr>) -> <Token.Name=R3SellHub> (<Token.Name=R3SellPr>) | <b><font color='#16A34A'>+<Token.Name=R3Prof> cr/u</font></b>
-      5. <Token.Name=R4Good>: <Token.Name=R4BuyHub> (<Token.Name=R4BuyPr>) -> <Token.Name=R4SellHub> (<Token.Name=R4SellPr>) | <b><font color='#16A34A'>+<Token.Name=R4Prof> cr/u</font></b>
+      NEWS: <Token.Name=NewsTitleTok> - <Token.Name=NewsDescTok>
+      1. <Token.Name=R0Good>: <Token.Name=R0BuyHub> (<Token.Name=R0BuyPr>) -> <Token.Name=R0SellHub> (<Token.Name=R0SellPr>) | +<Token.Name=R0Prof> cr/u
+      2. <Token.Name=R1Good>: <Token.Name=R1BuyHub> (<Token.Name=R1BuyPr>) -> <Token.Name=R1SellHub> (<Token.Name=R1SellPr>) | +<Token.Name=R1Prof> cr/u
+      3. <Token.Name=R2Good>: <Token.Name=R2BuyHub> (<Token.Name=R2BuyPr>) -> <Token.Name=R2SellHub> (<Token.Name=R2SellPr>) | +<Token.Name=R2Prof> cr/u
+      4. <Token.Name=R3Good>: <Token.Name=R3BuyHub> (<Token.Name=R3BuyPr>) -> <Token.Name=R3SellHub> (<Token.Name=R3SellPr>) | +<Token.Name=R3Prof> cr/u
+      5. <Token.Name=R4Good>: <Token.Name=R4BuyHub> (<Token.Name=R4BuyPr>) -> <Token.Name=R4SellHub> (<Token.Name=R4SellPr>) | +<Token.Name=R4Prof> cr/u
   UseTemplatedText: False
 MenuItems:
 - Text:

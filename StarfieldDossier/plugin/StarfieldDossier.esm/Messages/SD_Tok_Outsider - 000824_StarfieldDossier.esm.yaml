@@ -3,9 +3,9 @@ EditorID: SD_Tok_Outsider
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<font color=''#64748B''>Outsider</font>'
+  Value: 'Outsider'
 Name:
   TargetLanguage: English
-  Value: '<font color=''#64748B''>Outsider</font>'
+  Value: 'Outsider'
 Flags: []
 BNAM: 4294967295

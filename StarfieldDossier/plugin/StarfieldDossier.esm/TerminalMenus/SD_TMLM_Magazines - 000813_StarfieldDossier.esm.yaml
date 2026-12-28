@@ -16,14 +16,14 @@ BodyTexts:
       Total Magazines Found: <Token.Name=TotalMags>
       Every magazine you collect adds a permanent passive bonus that stays on your character.
 
-      <b><font color='#D97706'>[ TRACKED SETS (EXACT PROGRESS) ]</font></b>
+      [ TRACKED SETS (EXACT PROGRESS) ]
       - Enhance Your Life: <Token.Name=MagEnhance> / 5  (Stronger healing & food)
       - Neon Nights: <Token.Name=MagNeon> / 5  (Better chems, prices & resist)
       - The New Atlantian: <Token.Name=MagAtlantis> / 5  (Food buffs & O2 bonus)
       - NASA Colonization Guide: <Token.Name=MagNasa> / 10  (Ship & outpost perks)
       - Exp. Starship Schematics: <Token.Name=MagStarship> / 10  (Ship system upgrades)
 
-      <b><font color='#D97706'>[ STACKING SERIES (UNLOCKED IF YOU FOUND AT LEAST 1 ISSUE) ]</font></b>
+      [ STACKING SERIES (UNLOCKED IF YOU FOUND AT LEAST 1 ISSUE) ]
       - Peak Performance (+5 kg Carry Weight/issue): <Token.Name=SMag0>
       - CombaTech Catalog (+5% Range/Accuracy): <Token.Name=SMag1>
       - Constellation Guide (-5% Fall damage): <Token.Name=SMag2>

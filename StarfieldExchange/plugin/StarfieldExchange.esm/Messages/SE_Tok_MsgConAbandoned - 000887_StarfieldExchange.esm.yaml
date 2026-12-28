@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConAbandoned
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Active contract abandoned.</font></b>'
+  Value: 'Active contract abandoned.'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Active contract abandoned.</font></b>'
+  Value: 'Active contract abandoned.'
 Flags: []
 BNAM: 4294967295

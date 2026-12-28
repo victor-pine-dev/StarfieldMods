@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgNoCargo
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Not enough free Cargo space in your Home Ship Hold.</font></b>'
+  Value: 'Not enough free Cargo space in your Home Ship Hold.'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Not enough free Cargo space in your Home Ship Hold.</font></b>'
+  Value: 'Not enough free Cargo space in your Home Ship Hold.'
 Flags: []
 BNAM: 4294967295

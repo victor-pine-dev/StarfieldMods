@@ -13,7 +13,7 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      <b><font color='#0284C7'><Token.Name=SelGoodTok></font></b> (<Token.Name=SelWt> kg)  |  <Token.Name=SelTagTok>
+      <Token.Name=SelGoodTok> (<Token.Name=SelWt> kg)  |  <Token.Name=SelTagTok>
       Hub: <Token.Name=CurHubTok>  |  Stock: <Token.Name=SelStk>
       Buy: <Token.Name=SelBuy> cr  |  Sell: <Token.Name=SelSell> cr  |  Owned: <Token.Name=SelOwn>
       Avg Cost: <Token.Name=SelAvgCost> cr  |  Est. Profit: <Token.Name=SelUnitProf> cr/u

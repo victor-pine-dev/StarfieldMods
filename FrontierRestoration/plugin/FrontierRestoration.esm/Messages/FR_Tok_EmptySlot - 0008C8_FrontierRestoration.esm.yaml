@@ -3,9 +3,9 @@ EditorID: FR_Tok_EmptySlot
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<font color=''#64748B''>Empty Slot</font>'
+  Value: Empty
 Name:
   TargetLanguage: English
-  Value: '<font color=''#64748B''>Empty Slot</font>'
+  Value: Empty
 Flags: []
 BNAM: 4294967295

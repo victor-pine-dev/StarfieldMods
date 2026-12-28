@@ -3,9 +3,9 @@ EditorID: FR_Tok_None
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<font color=''#64748B''>None</font>'
+  Value: 'None'
 Name:
   TargetLanguage: English
-  Value: '<font color=''#64748B''>None</font>'
+  Value: 'None'
 Flags: []
 BNAM: 4294967295

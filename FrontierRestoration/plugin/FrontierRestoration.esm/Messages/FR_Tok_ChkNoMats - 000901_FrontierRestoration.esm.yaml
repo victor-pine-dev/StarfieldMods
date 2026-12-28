@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkNoMats
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Missing Credits or Materials for Discounted Build.</font></b>'
+  Value: 'Missing Credits or Materials for Discounted Build.'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Missing Credits or Materials for Discounted Build.</font></b>'
+  Value: 'Missing Credits or Materials for Discounted Build.'
 Flags: []
 BNAM: 4294967295

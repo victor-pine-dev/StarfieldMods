@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgBought
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>Purchase complete! Cargo loaded straight into your Home Ship Hold.</font></b>'
+  Value: 'Purchase complete! Cargo loaded straight into your Home Ship Hold.'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>Purchase complete! Cargo loaded straight into your Home Ship Hold.</font></b>'
+  Value: 'Purchase complete! Cargo loaded straight into your Home Ship Hold.'
 Flags: []
 BNAM: 4294967295

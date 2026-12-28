@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       <Token.Name=CurHubTok>  |  <Token.Name=DockTok>
       Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
-      <b><font color='#D97706'>[ RESULT ]</font></b> <Token.Name=FeedbackTok>
+      [ RESULT ] <Token.Name=FeedbackTok>
       Pick Bulk Trade Crates, Vanilla Resources, or quick-sell all crates in your hold.
   UseTemplatedText: False
 MenuItems:

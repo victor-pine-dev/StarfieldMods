@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       Active Sites: <Token.Name=TotalSites>  |  Pending Income: <Token.Name=TotalPendCr> cr
       Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
-      <b><font color='#D97706'>[ WALLET ]</font></b> Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Alum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
+      [ WALLET ] Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Alum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
       Manage sites, fast travel, build modules at your feet, or open the Field Guide.
   UseTemplatedText: False
 MenuItems:

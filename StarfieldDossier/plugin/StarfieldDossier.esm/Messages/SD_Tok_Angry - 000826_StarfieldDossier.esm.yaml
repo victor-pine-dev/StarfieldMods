@@ -3,9 +3,9 @@ EditorID: SD_Tok_Angry
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Angry</font></b>'
+  Value: 'Angry'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>Angry</font></b>'
+  Value: 'Angry'
 Flags: []
 BNAM: 4294967295

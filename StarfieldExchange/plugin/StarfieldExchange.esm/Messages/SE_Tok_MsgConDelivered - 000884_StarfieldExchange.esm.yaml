@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConDelivered
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>Contract delivered! Full payout + bonus Credits wired to your account.</font></b>'
+  Value: 'Contract delivered! Full payout + bonus Credits wired to your account.'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#16A34A''>Contract delivered! Full payout + bonus Credits wired to your account.</font></b>'
+  Value: 'Contract delivered! Full payout + bonus Credits wired to your account.'
 Flags: []
 BNAM: 4294967295

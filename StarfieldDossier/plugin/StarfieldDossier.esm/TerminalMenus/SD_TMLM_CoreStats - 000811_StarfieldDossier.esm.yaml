@@ -15,24 +15,24 @@ BodyTexts:
     Value: |-
       Level <Token.Name=Level>  |  NG+ <Token.Name=NGPlus>  |  <Token.Name=Credits> cr
 
-      <b><font color='#D97706'>[ VITALS & MOBILITY ]</font></b>
+      [ VITALS & MOBILITY ]
       - Health: <Token.Name=Health> / <Token.Name=HealthBase> base
       - Oxygen: <Token.Name=Oxygen> / <Token.Name=OxygenBase> base
       - Carry Weight: <Token.Name=CarryUsed> / <Token.Name=CarryMax> kg (base <Token.Name=CarryBase>)
       - Move Speed: <Token.Name=SpeedPct>%
 
-      <b><font color='#D97706'>[ COMBAT RESISTANCES ]</font></b>
+      [ COMBAT RESISTANCES ]
       - Physical: <Token.Name=ResPhys>
       - Energy: <Token.Name=ResEng>
       - EM: <Token.Name=ResEM>
 
-      <b><font color='#D97706'>[ ENVIRONMENTAL RESISTANCES ]</font></b>
+      [ ENVIRONMENTAL RESISTANCES ]
       - Thermal: <Token.Name=EnvTherm>
       - Corrosive: <Token.Name=EnvCorr>
       - Airborne: <Token.Name=EnvAir>
       - Radiation: <Token.Name=EnvRad>
 
-      <b><font color='#D97706'>[ MODIFIERS ]</font></b>
+      [ MODIFIERS ]
       - Persuasion: <Token.Name=PersuasionPct>%
       - XP Bonus: <Token.Name=XPPct>%
       - Sneak Attack: <Token.Name=SneakPct>%

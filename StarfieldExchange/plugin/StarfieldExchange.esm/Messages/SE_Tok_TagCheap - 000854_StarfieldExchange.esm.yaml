@@ -3,9 +3,9 @@ EditorID: SE_Tok_TagCheap
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>[DOWN - CHEAP]</font></b>'
+  Value: '[- DOWN: CHEAP]'
 Name:
   TargetLanguage: English
-  Value: '<b><font color=''#DC2626''>[DOWN - CHEAP]</font></b>'
+  Value: '[- DOWN: CHEAP]'
 Flags: []
 BNAM: 4294967295
