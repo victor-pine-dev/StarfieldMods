@@ -28,6 +28,7 @@ $SpriggitDir    = Join-Path $ToolsDir "spriggit"
 $LocalDotnetDir = Join-Path $ToolsDir "dotnet"
 $PluginYaml     = Join-Path $RepoRoot "plugin\FrontierRestoration.esm"
 $BuildOut       = Join-Path $ToolsDir "build\FrontierRestoration.esm"
+$LegacyToolsDir = "C:\Users\Stargazer\.gemini\antigravity\scratch\FrontierRestoration\.tools"
 
 # Resolve Starfield root & Data directory
 $StarfieldData = ""
@@ -74,17 +75,13 @@ function Test-Dotnet10Sdk {
     }
 }
 
-function Find-SpriggitExe {
-    $direct = Join-Path $SpriggitDir "Spriggit.CLI.exe"
-    if (Test-Path $direct) {
-        return $direct
-    }
-    if (Test-Path $SpriggitDir) {
-        $found = Get-ChildItem -Path $SpriggitDir -Filter "Spriggit.CLI.exe" -File -Recurse | Select-Object -First 1
-        if ($found) {
-            return $found.FullName
-        }
-    }
+function Find-SpriggitExeIn {
+    param([string]$Dir)
+    if (-not (Test-Path $Dir)) { return $null }
+    $direct = Join-Path $Dir "Spriggit.CLI.exe"
+    if (Test-Path $direct) { return $direct }
+    $found = Get-ChildItem -Path $Dir -Filter "Spriggit.CLI.exe" -File -Recurse | Select-Object -First 1
+    if ($found) { return $found.FullName }
     return $null
 }
 
@@ -100,6 +97,8 @@ function Ensure-Deps {
         $dotnetCandidates += $env:DOTNET_ROOT
     }
     $dotnetCandidates += $LocalDotnetDir
+    $dotnetCandidates += (Join-Path (Split-Path -Parent $RepoRoot) ".tools\dotnet")
+    $dotnetCandidates += (Join-Path $LegacyToolsDir "dotnet")
     if (-not [string]::IsNullOrWhiteSpace($env:USERPROFILE)) {
         $dotnetCandidates += (Join-Path $env:USERPROFILE ".dotnet")
     }
@@ -131,7 +130,13 @@ function Ensure-Deps {
         $env:PATH = "$dotnetDir;$env:PATH"
     }
 
-    $exePath = Find-SpriggitExe
+    $exePath = Find-SpriggitExeIn -Dir $SpriggitDir
+    if (-not $exePath) {
+        $exePath = Find-SpriggitExeIn -Dir (Join-Path (Split-Path -Parent $RepoRoot) ".tools\spriggit")
+    }
+    if (-not $exePath) {
+        $exePath = Find-SpriggitExeIn -Dir (Join-Path $LegacyToolsDir "spriggit")
+    }
     if (-not $exePath) {
         Write-Host "Downloading Spriggit Windows CLI v$SpriggitVer..."
         New-Item -ItemType Directory -Path $SpriggitDir -Force | Out-Null
@@ -140,7 +145,7 @@ function Ensure-Deps {
         Invoke-WebRequest -Uri $url -OutFile $tmpZip -UseBasicParsing
         Expand-Archive -Path $tmpZip -DestinationPath $SpriggitDir -Force
         Remove-Item -Path $tmpZip -Force
-        $exePath = Find-SpriggitExe
+        $exePath = Find-SpriggitExeIn -Dir $SpriggitDir
         if (-not $exePath) {
             throw "Spriggit.CLI.exe not found inside $SpriggitDir after extracting $url."
         }

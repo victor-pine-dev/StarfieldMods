@@ -29,6 +29,8 @@ $PluginYaml     = Join-Path $RepoRoot "plugin\StarfieldDossier.esm"
 $BuildOut       = Join-Path $ToolsDir "build\StarfieldDossier.esm"
 
 $SiblingToolsDir = Join-Path (Split-Path -Parent $RepoRoot) "FrontierRestoration\.tools"
+$RootToolsDir    = Join-Path (Split-Path -Parent $RepoRoot) ".tools"
+$LegacyToolsDir  = "C:\Users\Stargazer\.gemini\antigravity\scratch\FrontierRestoration\.tools"
 
 $StarfieldData = ""
 if (-not [string]::IsNullOrWhiteSpace($StarfieldPath)) {
@@ -95,7 +97,9 @@ function Ensure-Deps {
         $dotnetCandidates += $env:DOTNET_ROOT
     }
     $dotnetCandidates += $LocalDotnetDir
+    $dotnetCandidates += (Join-Path $RootToolsDir "dotnet")
     $dotnetCandidates += (Join-Path $SiblingToolsDir "dotnet")
+    $dotnetCandidates += (Join-Path $LegacyToolsDir "dotnet")
     if (-not [string]::IsNullOrWhiteSpace($env:USERPROFILE)) {
         $dotnetCandidates += (Join-Path $env:USERPROFILE ".dotnet")
     }
@@ -129,7 +133,13 @@ function Ensure-Deps {
 
     $exePath = Find-SpriggitExeIn -Dir $SpriggitDir
     if (-not $exePath) {
+        $exePath = Find-SpriggitExeIn -Dir (Join-Path $RootToolsDir "spriggit")
+    }
+    if (-not $exePath) {
         $exePath = Find-SpriggitExeIn -Dir (Join-Path $SiblingToolsDir "spriggit")
+    }
+    if (-not $exePath) {
+        $exePath = Find-SpriggitExeIn -Dir (Join-Path $LegacyToolsDir "spriggit")
     }
     if (-not $exePath) {
         Write-Host "Downloading Spriggit Windows CLI v$SpriggitVer..."
