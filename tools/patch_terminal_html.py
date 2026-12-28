@@ -1,9 +1,9 @@
-"""Patch Starfield's Genesis terminal SWFs to enable Scaleform HTML tags (<b>, <font color='#...'>).
+"""Patch Starfield's Genesis terminal & kiosk SWFs to enable Scaleform HTML tags (<b>, <font color='#...'>).
 
-Extracts interface/genesisterminalmenu.swf and interface/genesisterminalmenu_lrg.swf from
-Starfield - Interface.ba2, replaces the single 5-byte `if (!abHTMLText) jump` check inside
-GlobalFunc.SetText with 5 NOP bytes (0x02), recompresses as valid CWS, and writes loose
-overrides into Data\\Interface\\.
+Extracts interface/genesisterminalmenu.swf, interface/genesisterminalmenu_lrg.swf, and
+interface/genesisterminalkiosk_assetlibrary.swf from Starfield - Interface.ba2, replaces the
+single 5-byte `if (!abHTMLText) jump` check inside each SWF's GlobalFunc.SetText with 5 NOP
+bytes (0x02), recompresses as valid CWS, and writes loose overrides into Data\\Interface\\.
 
 No proprietary Bethesda binaries are stored in this repository. Re-run this script after
 Starfield game updates if Bethesda updates Starfield - Interface.ba2.
@@ -16,20 +16,27 @@ STARFIELD_DATA = Path(r"D:\SteamLibrary\steamapps\common\Starfield\Data")
 BA2_PATH = STARFIELD_DATA / "Starfield - Interface.ba2"
 OUT_DIR = STARFIELD_DATA / "Interface"
 
-TARGETS = {
-    "interface/genesisterminalmenu.swf",
-    "interface/genesisterminalmenu_lrg.swf",
-}
-
-# Verified unique sequence inside GlobalFunc.SetText:
-#   d1 46 ec 09 00 80 17 63 0b   (set local_11 = textField.defaultTextFormat)
-#   d3 12 62 00 00               (if (!abHTMLText) jump +0x62)
-#   5d 0b 62 0b 66 e0 09         (enter HTML branch)
-UNIQUE_PREFIX = bytes.fromhex("d146ec09008017630b")
-BRANCH_BYTES  = bytes.fromhex("d312620000")
-UNIQUE_SUFFIX = bytes.fromhex("5d0b620b66e009")
-PATTERN = UNIQUE_PREFIX + BRANCH_BYTES + UNIQUE_SUFFIX
+# Verified unique sequences inside each SWF's GlobalFunc.SetText:
+#   getlocal_1; callproperty defaultTextFormat; coerce TextFormat; setlocal 11
+#   d3 12 62 00 00   (if (!abHTMLText) jump +0x62)
+#   enter HTML branch
+BRANCH_BYTES = bytes.fromhex("d312620000")
 NOP5 = b"\x02\x02\x02\x02\x02"
+
+TARGETS = {
+    "interface/genesisterminalmenu.swf": (
+        bytes.fromhex("d146ec09008017630b"),
+        bytes.fromhex("5d0b620b66e009"),
+    ),
+    "interface/genesisterminalmenu_lrg.swf": (
+        bytes.fromhex("d146ec09008017630b"),
+        bytes.fromhex("5d0b620b66e009"),
+    ),
+    "interface/genesisterminalkiosk_assetlibrary.swf": (
+        bytes.fromhex("d6d146f108008011630b"),
+        bytes.fromhex("5d05620b66e6084605"),
+    ),
+}
 
 
 def patch_swf(name: str, raw: bytes) -> bytes:
@@ -42,15 +49,17 @@ def patch_swf(name: str, raw: bytes) -> bytes:
     else:
         raise ValueError(f"{name}: unexpected SWF signature {raw[:4]!r}")
 
-    count = body.count(PATTERN)
+    prefix, suffix = TARGETS[name.lower()]
+    pattern = prefix + BRANCH_BYTES + suffix
+    count = body.count(pattern)
     if count != 1:
         raise RuntimeError(f"{name}: expected exactly 1 GlobalFunc.SetText pattern match, found {count}")
 
-    idx = body.index(PATTERN)
+    idx = body.index(pattern)
     patched_body = (
-        body[:idx + len(UNIQUE_PREFIX)]
+        body[:idx + len(prefix)]
         + NOP5
-        + body[idx + len(UNIQUE_PREFIX) + len(BRANCH_BYTES):]
+        + body[idx + len(prefix) + len(BRANCH_BYTES):]
     )
     assert len(patched_body) == len(body), "Patch changed decompressed body length!"
 

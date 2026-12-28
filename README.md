@@ -19,7 +19,7 @@ To render real **green (Demand UP / profit / active)**, **red (Demand DOWN / war
 python .\tools\patch_terminal_html.py
 ```
 
-This extracts `genesisterminalmenu.swf` and `genesisterminalmenu_lrg.swf` from your local `Starfield - Interface.ba2`, applies a 5-byte NOP patch to enable `abHTMLText` in `GlobalFunc.SetText`, and writes loose overrides to `Data\Interface\`.
+This extracts `genesisterminalmenu.swf`, `genesisterminalmenu_lrg.swf`, and `genesisterminalkiosk_assetlibrary.swf` from your local `Starfield - Interface.ba2`, applies a 5-byte NOP patch to enable `abHTMLText` in each SWF's `GlobalFunc.SetText`, and writes loose overrides to `Data\Interface\`.
 
 ## Build & Deploy (Windows)
 Each mod includes native PowerShell scripts using **Spriggit CLI v0.41.0 (.NET 10)** and Starfield's `PapyrusCompiler.exe`:
