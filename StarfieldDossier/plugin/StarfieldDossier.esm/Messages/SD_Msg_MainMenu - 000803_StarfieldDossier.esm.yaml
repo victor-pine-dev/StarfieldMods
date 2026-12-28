@@ -1,0 +1,37 @@
+FormKey: 000803:StarfieldDossier.esm
+EditorID: SD_Msg_MainMenu
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Personal Dossier - Level %.0f | NG+ %.0f
+    Inspect live character stats, permanent effects, factions, companions, ship & career metrics.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Core Stats & Resistances
+- Text:
+    TargetLanguage: English
+    Value: Permanent Effects & Skill Magazines
+- Text:
+    TargetLanguage: English
+    Value: Faction Standing & Bounties
+- Text:
+    TargetLanguage: English
+    Value: Companion Affinity & Status
+- Text:
+    TargetLanguage: English
+    Value: Ship & Crew Summary
+- Text:
+    TargetLanguage: English
+    Value: Career & Economy Snapshot
+- Text:
+    TargetLanguage: English
+    Value: Settings (Magazines & Affinity Alerts)
+- Text:
+    TargetLanguage: English
+    Value: Close

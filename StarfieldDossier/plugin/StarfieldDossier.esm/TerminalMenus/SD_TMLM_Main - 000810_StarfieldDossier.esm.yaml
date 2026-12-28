@@ -1,0 +1,90 @@
+FormKey: 000810:StarfieldDossier.esm
+EditorID: SD_TMLM_Main
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: PERSONAL DOSSIER OS
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Theme: <Token.Name=ThemeName>  |  Affinity Alerts: <Token.Name=AlertsState>
+      Level <Token.Name=Level>  |  NG+ <Token.Name=NGPlus>  |  <Token.Name=Credits> cr  |  <Token.Name=TotalMags> Magazines Found
+
+      Open any file on the desktop to inspect live stats, permanent buffs, factions, companions, ship telemetry, career totals, or switch OS themes.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Core Stats
+  Flags:
+  - CreatesNewWindow
+  ID: 1
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000811:StarfieldDossier.esm
+- Text:
+    TargetLanguage: English
+    Value: Traits & Perks
+  Flags:
+  - CreatesNewWindow
+  ID: 2
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000812:StarfieldDossier.esm
+- Text:
+    TargetLanguage: English
+    Value: Skill Magazines
+  Flags:
+  - CreatesNewWindow
+  ID: 3
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000813:StarfieldDossier.esm
+- Text:
+    TargetLanguage: English
+    Value: Factions
+  Flags:
+  - CreatesNewWindow
+  ID: 4
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000814:StarfieldDossier.esm
+- Text:
+    TargetLanguage: English
+    Value: Companions
+  Flags:
+  - CreatesNewWindow
+  ID: 5
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000815:StarfieldDossier.esm
+- Text:
+    TargetLanguage: English
+    Value: Ship & Crew
+  Flags:
+  - CreatesNewWindow
+  ID: 6
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000816:StarfieldDossier.esm
+- Text:
+    TargetLanguage: English
+    Value: Career Stats
+  Flags:
+  - CreatesNewWindow
+  ID: 7
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000817:StarfieldDossier.esm
+- Text:
+    TargetLanguage: English
+    Value: Settings & Theme
+  Flags:
+  - CreatesNewWindow
+  ID: 8
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000818:StarfieldDossier.esm

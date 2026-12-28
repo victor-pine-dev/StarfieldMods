@@ -1,0 +1,20 @@
+FormKey: 000815:StarfieldDossier.esm
+EditorID: SD_TMLM_Companions
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: COMPANION AFFINITY & STATUS
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Live Alerts: <Token.Name=AlertsState>  |  Milestones: Friend <Token.Name=Thresh1>, Affection <Token.Name=Thresh2>, Commit <Token.Name=Thresh3>
+
+      [ CONSTELLATION COMPANIONS ]
+      - Sarah Morgan: <Token.Name=CompAff0>  |  <Token.Name=CompStage0>  |  <Token.Name=CompMood0>
+      - Sam Coe: <Token.Name=CompAff1>  |  <Token.Name=CompStage1>  |  <Token.Name=CompMood1>
+      - Barrett: <Token.Name=CompAff2>  |  <Token.Name=CompStage2>  |  <Token.Name=CompMood2>
+      - Andreja: <Token.Name=CompAff3>  |  <Token.Name=CompStage3>  |  <Token.Name=CompMood3>
+  UseTemplatedText: False

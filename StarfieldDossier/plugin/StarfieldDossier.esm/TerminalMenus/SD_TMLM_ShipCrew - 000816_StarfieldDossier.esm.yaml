@@ -1,0 +1,28 @@
+FormKey: 000816:StarfieldDossier.esm
+EditorID: SD_TMLM_ShipCrew
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: SHIP & CREW TELEMETRY
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Fleet Size: <Token.Name=FleetCount>
+
+      [ ACTIVE HOME SHIP ]
+      - Hull Integrity: <Token.Name=ShipHull> / <Token.Name=ShipHullBase> base
+      - Max Shield: <Token.Name=ShipShield>
+      - Reactor Power: <Token.Name=ShipReactor>
+      - Grav Jump Range: <Token.Name=ShipGrav> ly
+      - Cargo Hold: <Token.Name=ShipCargoUsed> / <Token.Name=ShipCargoMax> kg
+
+      [ ASSIGNED CREW (<Token.Name=ShipCrewCount> / <Token.Name=ShipCrewSlots> slots) ]
+      - Sarah Morgan: <Token.Name=CrewSarah>
+      - Sam Coe: <Token.Name=CrewSam>
+      - Barrett: <Token.Name=CrewBarrett>
+      - Andreja: <Token.Name=CrewAndreja>
+      - Other Crew: <Token.Name=CrewOtherCount> assigned
+  UseTemplatedText: False

@@ -1,0 +1,30 @@
+FormKey: 000802:StarfieldDossier.esm
+EditorID: SD_MGEF_DossierSlate
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SD_DossierSlateEffectScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_DossierQuest
+      Object: 000805:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_PersonalDossierSlate
+      Object: 000801:StarfieldDossier.esm
+Name:
+  TargetLanguage: English
+  Value: Open Personal Dossier
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+Flags:
+- NoHitEvent
+- HideInUI
+Unknown: 0x00000000000000000000000000000000000000000000
+Unknown2: '[]'
+Description:
+  TargetLanguage: English
+  Value: ''
+DATADataTypeState:
+- Break0

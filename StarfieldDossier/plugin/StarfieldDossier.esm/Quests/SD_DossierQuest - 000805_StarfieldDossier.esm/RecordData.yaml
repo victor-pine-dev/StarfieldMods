@@ -1,0 +1,339 @@
+FormKey: 000805:StarfieldDossier.esm
+EditorID: SD_DossierQuest
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SD_DossierQuestScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_PersonalDossierSlate
+      Object: 000801:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Msg_MainMenu
+      Object: 000803:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Msg_Settings
+      Object: 000804:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Term_Constellation
+      Object: 000806:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Term_UC
+      Object: 000807:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Term_Ryujin
+      Object: 000808:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Term_Freestar
+      Object: 000809:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Term_NASA
+      Object: 00080A:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Active
+      Object: 000820:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Inactive
+      Object: 000821:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Member
+      Object: 000822:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Allied
+      Object: 000823:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Outsider
+      Object: 000824:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Calm
+      Object: 000825:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Angry
+      Object: 000826:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Neutral
+      Object: 000827:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Friend
+      Object: 000828:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Affection
+      Object: 000829:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Commit
+      Object: 00082A:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_On
+      Object: 00082B:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Off
+      Object: 00082C:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Assigned
+      Object: 00082D:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Constellation
+      Object: 00082E:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UC
+      Object: 00082F:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Ryujin
+      Object: 000830:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_Freestar
+      Object: 000831:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_NASA
+      Object: 000832:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Credits001
+      Object: 00000F:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_Health
+      Object: 0002D4:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_Oxygen
+      Object: 0002D5:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_SpeedMult
+      Object: 0002DA:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_CarryWeight
+      Object: 0002DC:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_DamageResist
+      Object: 0002E3:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_EnergyResist
+      Object: 0002EB:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_EMResist
+      Object: 000392:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_EnvThermal
+      Object: 248D32:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_EnvCorrosive
+      Object: 248D30:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_EnvAirborne
+      Object: 248D31:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_EnvRadiation
+      Object: 248D2F:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_PersuasionMult
+      Object: 2D873B:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_XPBonusMult
+      Object: 2D873C:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_SneakAttackMult
+      Object: 2EDFE4:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_OxygenUseMult
+      Object: 147E2D:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_UnityCount
+      Object: 219529:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_ShieldMaxHealth
+      Object: 05BFA8:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_ShipReactorPower
+      Object: 198BB8:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_ShipGravMaxDist
+      Object: 008551:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_ShipCrewSlots
+      Object: 2CC9EA:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_COM_Affinity
+      Object: 0A1B80:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_COM_AffinityLevel
+      Object: 2B5EC8:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AV_COM_AngerLevel
+      Object: 02DA12:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GLOB_AffinityFriendship
+      Object: 00D84F:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GLOB_AffinityAffection
+      Object: 00D84E:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GLOB_AffinityCommitment
+      Object: 2B5EC9:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SarahRef
+      Object: 005986:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SamRef
+      Object: 29D488:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BarrettRef
+      Object: 005788:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AndrejaRef
+      Object: 0059A9:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_Constellation
+      Object: 0191DC:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_UCVanguard
+      Object: 0D1850:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_PlayerVanguard
+      Object: 29B969:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_UCSysDef
+      Object: 2733AF:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_Freestar
+      Object: 26FB6D:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_FreestarRangers
+      Object: 29A8EF:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_Ryujin
+      Object: 2C9BF9:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FAC_Varuun
+      Object: 27872A:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CRIME_UC
+      Object: 05BD93:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CRIME_Freestar
+      Object: 0638E5:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CRIME_CrimsonFleet
+      Object: 010B30:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PERK_UC
+      Object: 1C5154:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PERK_UCVanguard
+      Object: 19651A:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PERK_UCSysDef
+      Object: 147DBD:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PERK_Freestar
+      Object: 1C5153:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PERK_CrimsonFleet
+      Object: 1C5151:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PERK_Ryujin
+      Object: 1C5152:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PERK_Starborn
+      Object: 1D7053:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: TraitPerks
+      Objects:
+      - Object: 227FD0:Starfield.esm
+      - Object: 227FD1:Starfield.esm
+      - Object: 227FD2:Starfield.esm
+      - Object: 227FD3:Starfield.esm
+      - Object: 227FD4:Starfield.esm
+      - Object: 227FD5:Starfield.esm
+      - Object: 227FD6:Starfield.esm
+      - Object: 227FD7:Starfield.esm
+      - Object: 227FD8:Starfield.esm
+      - Object: 227FD9:Starfield.esm
+      - Object: 227FDA:Starfield.esm
+      - Object: 227FDD:Starfield.esm
+      - Object: 227FDE:Starfield.esm
+      - Object: 227FDF:Starfield.esm
+      - Object: 227FE0:Starfield.esm
+      - Object: 227FE1:Starfield.esm
+      - Object: 227FE2:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: SingleMagPerks
+      Objects:
+      - Object: 202D9F:Starfield.esm
+      - Object: 21293F:Starfield.esm
+      - Object: 208E92:Starfield.esm
+      - Object: 208D8F:Starfield.esm
+      - Object: 201BD8:Starfield.esm
+      - Object: 20BB31:Starfield.esm
+      - Object: 21D059:Starfield.esm
+      - Object: 209094:Starfield.esm
+      - Object: 20B4B6:Starfield.esm
+      - Object: 2009B7:Starfield.esm
+      - Object: 20A925:Starfield.esm
+      - Object: 208D90:Starfield.esm
+      - Object: 20909C:Starfield.esm
+      - Object: 209FBB:Starfield.esm
+      - Object: 1FF721:Starfield.esm
+      - Object: 2009D9:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: MagEnhancePerks
+      Objects:
+      - Object: 1FF72D:Starfield.esm
+      - Object: 1F26A3:Starfield.esm
+      - Object: 1F26A2:Starfield.esm
+      - Object: 1F26A1:Starfield.esm
+      - Object: 1F26A0:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: MagNeonPerks
+      Objects:
+      - Object: 200A89:Starfield.esm
+      - Object: 1F26AF:Starfield.esm
+      - Object: 1F26AE:Starfield.esm
+      - Object: 1F26AD:Starfield.esm
+      - Object: 1F26AC:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: MagNewAtlantisPerks
+      Objects:
+      - Object: 1FF727:Starfield.esm
+      - Object: 1F0C49:Starfield.esm
+      - Object: 1F0C48:Starfield.esm
+      - Object: 1F0C47:Starfield.esm
+      - Object: 1F0C46:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: MagNasaPerks
+      Objects:
+      - Object: 2009E4:Starfield.esm
+      - Object: 1F26AB:Starfield.esm
+      - Object: 1F26AA:Starfield.esm
+      - Object: 1F26A9:Starfield.esm
+      - Object: 1F26A8:Starfield.esm
+      - Object: 1F26A7:Starfield.esm
+      - Object: 1F26A6:Starfield.esm
+      - Object: 1F26A5:Starfield.esm
+      - Object: 1F26A4:Starfield.esm
+      - Object: 1F254E:Starfield.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: MagStarshipPerks
+      Objects:
+      - Object: 2009C2:Starfield.esm
+      - Object: 1F0C45:Starfield.esm
+      - Object: 1F0C44:Starfield.esm
+      - Object: 1F0C43:Starfield.esm
+      - Object: 1F0C42:Starfield.esm
+      - Object: 1F0C41:Starfield.esm
+      - Object: 1F0C40:Starfield.esm
+      - Object: 1F0C3F:Starfield.esm
+      - Object: 1F0C3E:Starfield.esm
+      - Object: 1F0C3D:Starfield.esm
+  Versioning:
+  - Break0
+  ExtraBindDataVersion: 0
+  Script:
+    Name: ''
+Name:
+  TargetLanguage: English
+  Value: Starfield Dossier
+Data:
+  Flags:
+  - StartGameEnabled
+  - StartsEnabled
+  - RunOnce
+  Unused: 0x000000
+UnusedConditions: []

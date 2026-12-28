@@ -1,0 +1,37 @@
+FormKey: 000811:StarfieldDossier.esm
+EditorID: SD_TMLM_CoreStats
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: CORE STATS & RESISTANCES
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Level <Token.Name=Level>  |  NG+ <Token.Name=NGPlus>  |  <Token.Name=Credits> cr
+
+      [ VITALS & MOBILITY ]
+      - Health: <Token.Name=Health> / <Token.Name=HealthBase> base
+      - Oxygen: <Token.Name=Oxygen> / <Token.Name=OxygenBase> base
+      - Carry Weight: <Token.Name=CarryUsed> / <Token.Name=CarryMax> kg (base <Token.Name=CarryBase>)
+      - Move Speed: <Token.Name=SpeedPct>%
+
+      [ COMBAT RESISTANCES ]
+      - Physical: <Token.Name=ResPhys>
+      - Energy: <Token.Name=ResEng>
+      - EM: <Token.Name=ResEM>
+
+      [ ENVIRONMENTAL RESISTANCES ]
+      - Thermal: <Token.Name=EnvTherm>
+      - Corrosive: <Token.Name=EnvCorr>
+      - Airborne: <Token.Name=EnvAir>
+      - Radiation: <Token.Name=EnvRad>
+
+      [ MODIFIERS ]
+      - Persuasion: <Token.Name=PersuasionPct>%
+      - XP Bonus: <Token.Name=XPPct>%
+      - Sneak Attack: <Token.Name=SneakPct>%
+      - O2 Drain Rate: <Token.Name=O2DrainPct>%
+  UseTemplatedText: False

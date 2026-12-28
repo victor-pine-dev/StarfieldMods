@@ -1,0 +1,25 @@
+FormKey: 000804:StarfieldDossier.esm
+EditorID: SD_Msg_Settings
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Personal Dossier Settings
+    Toggle Skill Magazine view mode or live Companion Affinity HUD notifications.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: 'Toggle Magazines: Active Only / Full Checklist'
+- Text:
+    TargetLanguage: English
+    Value: Toggle Live Companion Affinity Alerts (On / Off)
+- Text:
+    TargetLanguage: English
+    Value: Switch to Full-Screen Terminal OS Mode
+- Text:
+    TargetLanguage: English
+    Value: Back

@@ -1,0 +1,31 @@
+FormKey: 000817:StarfieldDossier.esm
+EditorID: SD_TMLM_Career
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: CAREER & ECONOMY SNAPSHOT
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Level <Token.Name=Level>  |  NG+ <Token.Name=NGPlus>  |  <Token.Name=Credits> cr
+
+      [ EXPLORATION ]
+      - Systems Visited: <Token.Name=StatSystems>
+      - Planets Landed On: <Token.Name=StatPlanets>
+      - Magazines Found: <Token.Name=TotalMags>
+
+      [ QUESTS & SKILLS ]
+      - Side Quests Completed: <Token.Name=StatSideQuests>
+      - Activities Completed: <Token.Name=StatActivities>
+      - Locks Picked: <Token.Name=StatLocks>
+      - Weapons Improved: <Token.Name=StatWeapons>
+
+      [ COMBAT & GATHERING ]
+      - People Killed: <Token.Name=StatPeople>
+      - Creatures Killed: <Token.Name=StatCreatures>
+      - Inorganic Gathered: <Token.Name=StatInorg>
+      - Organic Gathered: <Token.Name=StatOrg>
+  UseTemplatedText: False

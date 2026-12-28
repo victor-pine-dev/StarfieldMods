@@ -1,0 +1,11 @@
+FormKey: 000829:StarfieldDossier.esm
+EditorID: SD_Tok_Affection
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Affection'
+Name:
+  TargetLanguage: English
+  Value: 'Affection'
+Flags: []
+BNAM: 4294967295

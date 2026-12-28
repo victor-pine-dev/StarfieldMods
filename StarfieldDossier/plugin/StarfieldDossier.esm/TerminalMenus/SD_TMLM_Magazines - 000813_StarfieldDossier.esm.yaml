@@ -1,0 +1,32 @@
+FormKey: 000813:StarfieldDossier.esm
+EditorID: SD_TMLM_Magazines
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: SKILL MAGAZINE SERIES
+ShowBodyText: Document
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Total Magazines Found: <Token.Name=TotalMags> (Single-perk series stack per issue)
+
+      [ SKILL MAGAZINE SERIES ]
+      - <Token.Name=SMag0> Peak Performance (+5 kg Carry Wt/issue)
+      - <Token.Name=SMag1> CombaTech Catalog (+5% Range/Accuracy)
+      - <Token.Name=SMag2> Constellation Guide (-5% Fall damage)
+      - <Token.Name=SMag3> Cyber Runner's Cipher (+Stealth/Hacking)
+      - <Token.Name=SMag4> Freestar Captain's Log (Ship cargo/fuel)
+      - <Token.Name=SMag5> Gunslinger's Guide (+5% Draw/Reload)
+      - <Token.Name=SMag6> GRUNT (+5% Ballistic dmg & crit)
+      - <Token.Name=SMag7> Kryx's Journal (Vendor prices/damage)
+      - <Token.Name=SMag8> Mining Monthly (+5% Tool/Cutter dmg)
+      - <Token.Name=SMag9> Nova Galactic Manual (-1% Grav fuel)
+      - <Token.Name=SMag10> Va'ruun Scripture (+1% Sneak dmg)
+      - <Token.Name=SMag11> Solomon's Adventures (+5% Night dmg)
+      - <Token.Name=SMag12> Tracker's Primer (+5% EM damage)
+      - <Token.Name=SMag13> UC Defense Manual (+5% Mag/Reload)
+      - <Token.Name=SMag14> UC Navigator Chart (-1% Jump fuel)
+      - <Token.Name=SMag15> Vanguard Space Tactics (+5% Shield/Wpn)
+  UseTemplatedText: False

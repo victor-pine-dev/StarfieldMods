@@ -1,0 +1,59 @@
+FormKey: 000818:StarfieldDossier.esm
+EditorID: SD_TMLM_Settings
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: SETTINGS & OS COLOR THEMES
+ShowBodyText: Folder
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Current Theme: <Token.Name=ThemeName>  |  Affinity Alerts: <Token.Name=AlertsState>
+
+      Pick a faction OS theme below. Reopen your Personal Dossier Slate from Aid or Favorites to apply the new color and logo theme.
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Toggle Live Companion Affinity Alerts (ON / OFF)
+  ID: 101
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Constellation (Navy & Gold)'
+  ID: 201
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: United Colonies (Blue & Silver)'
+  ID: 202
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Ryujin Industries (Crimson & Dark)'
+  ID: 203
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: Freestar Collective (Amber)'
+  ID: 204
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: 'Theme: NASA (Classic Aerospace)'
+  ID: 205
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: Switch to Classic MessageBox Popup Mode
+  ID: 301
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
