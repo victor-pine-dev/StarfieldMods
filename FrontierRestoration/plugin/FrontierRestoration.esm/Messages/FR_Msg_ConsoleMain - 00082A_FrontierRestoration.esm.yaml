@@ -1,0 +1,38 @@
+FormKey: 00082A:FrontierRestoration.esm
+EditorID: FR_Msg_ConsoleMain
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Restoration Console - OPERATIONAL (Staff: %.0f | Pending: %.0f cr)
+    Your crew is on duty. Credits & supply shipments arrive every 24 in-game hours.
+    Tip: Hold Sneak + Activate this console anytime to jump straight to 3D height controls.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Collect Credits & Supplies
+- Text:
+    TargetLanguage: English
+    Value: Crew Growth & Work Orders
+- Text:
+    TargetLanguage: English
+    Value: Build / Pack Up Modules Here
+- Text:
+    TargetLanguage: English
+    Value: Move / Level Console
+- Text:
+    TargetLanguage: English
+    Value: Security & Cleanup
+- Text:
+    TargetLanguage: English
+    Value: Recall Staff to Console
+- Text:
+    TargetLanguage: English
+    Value: Dismantle & Pack Up Site
+- Text:
+    TargetLanguage: English
+    Value: Close

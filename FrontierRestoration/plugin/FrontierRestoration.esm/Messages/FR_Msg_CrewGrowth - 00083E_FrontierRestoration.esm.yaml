@@ -1,0 +1,28 @@
+FormKey: 00083E:FrontierRestoration.esm
+EditorID: FR_Msg_CrewGrowth
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    Crew Growth & Work Orders - Growth Lv %.0f / 3 | Completed Beacons: %.0f
+    Your crew auto-expands every 5 / 10 / 14 in-game days, or builds Construction Beacons you place in 48h.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Place Construction Beacon Here (Work Order)
+- Text:
+    TargetLanguage: English
+    Value: Rush Active Build / Next Growth (1,500 cr Overtime)
+- Text:
+    TargetLanguage: English
+    Value: Toggle Auto-Expand (On / Off)
+- Text:
+    TargetLanguage: English
+    Value: Pack Up Completed Beacon Projects
+- Text:
+    TargetLanguage: English
+    Value: Back

@@ -1,0 +1,35 @@
+FormKey: 00083C:FrontierRestoration.esm
+EditorID: FR_Msg_MoveConsole
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: |-
+    3D Console Height & Facing Controls
+    Nudge height, snap to the floor, or rotate right in front of you.
+    Tip: Hold Sneak + Activate any console to open this box directly.
+Flags:
+- MessageBox
+- 0x4
+BNAM: 4294967295
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Snap to Ground (Navmesh)
+- Text:
+    TargetLanguage: English
+    Value: Lower Console (-0.25m)
+- Text:
+    TargetLanguage: English
+    Value: Lower Slightly (-0.05m)
+- Text:
+    TargetLanguage: English
+    Value: Raise Console (+0.25m)
+- Text:
+    TargetLanguage: English
+    Value: Rotate to Face Me
+- Text:
+    TargetLanguage: English
+    Value: Move in Front of Me (At My Feet Height)
+- Text:
+    TargetLanguage: English
+    Value: Back
