@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgNoneOwned
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: You have none of this commodity to sell.
+  Value: '<b><font color=''#DC2626''>You have none of this commodity to sell.</font></b>'
 Name:
   TargetLanguage: English
-  Value: You have none of this commodity to sell.
+  Value: '<b><font color=''#DC2626''>You have none of this commodity to sell.</font></b>'
 Flags: []
 BNAM: 4294967295

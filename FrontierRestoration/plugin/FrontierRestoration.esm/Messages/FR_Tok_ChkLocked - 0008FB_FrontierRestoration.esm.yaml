@@ -3,9 +3,9 @@ EditorID: FR_Tok_ChkLocked
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Locked - complete earlier restoration steps first.
+  Value: '<b><font color=''#DC2626''>Locked - complete earlier restoration steps first.</font></b>'
 Name:
   TargetLanguage: English
-  Value: Locked - complete earlier restoration steps first.
+  Value: '<b><font color=''#DC2626''>Locked - complete earlier restoration steps first.</font></b>'
 Flags: []
 BNAM: 4294967295

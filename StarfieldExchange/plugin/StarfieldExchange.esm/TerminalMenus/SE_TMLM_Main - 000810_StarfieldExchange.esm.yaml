@@ -18,8 +18,8 @@ BodyTexts:
       Credits: <Token.Name=PlayCr> cr  |  Ship Cargo: <Token.Name=ShipUsed> / <Token.Name=ShipMax> kg (<Token.Name=ShipFree> kg free)
       Trader Rank: <Token.Name=RankTok>  |  Net Profit: <Token.Name=NetProfit> cr
 
-      [ GALACTIC NEWS ]
-      - <Token.Name=NewsTitleTok>: <Token.Name=NewsDescTok>
+      <b><font color='#D97706'>[ GALACTIC NEWS ]</font></b>
+      - <b><font color='#0284C7'><Token.Name=NewsTitleTok></font></b>: <Token.Name=NewsDescTok>
 
       Check prices and Best Routes from anywhere. Fly into any of the 8 hub systems (orbit or landed) to buy and sell directly with your Home Ship Cargo Hold.
   UseTemplatedText: False

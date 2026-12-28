@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc3
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Neon Street Rat (Special Neon dialogue & better mission payouts there)
+  Value: '<b><font color=''#0284C7''>Neon Street Rat</font></b> (Special Neon dialogue & better mission payouts there)'
 Name:
   TargetLanguage: English
-  Value: Neon Street Rat (Special Neon dialogue & better mission payouts there)
+  Value: '<b><font color=''#0284C7''>Neon Street Rat</font></b> (Special Neon dialogue & better mission payouts there)'
 Flags: []
 BNAM: 4294967295

@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConAccepted
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Contract accepted! Haul the cargo to the destination hub before time runs out.
+  Value: '<b><font color=''#16A34A''>Contract accepted! Haul the cargo to the destination hub before time runs out.</font></b>'
 Name:
   TargetLanguage: English
-  Value: Contract accepted! Haul the cargo to the destination hub before time runs out.
+  Value: '<b><font color=''#16A34A''>Contract accepted! Haul the cargo to the destination hub before time runs out.</font></b>'
 Flags: []
 BNAM: 4294967295

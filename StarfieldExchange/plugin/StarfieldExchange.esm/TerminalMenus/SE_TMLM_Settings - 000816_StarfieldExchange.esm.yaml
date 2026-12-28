@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       Current Theme: <Token.Name=ThemeTok>
 
-      [ QUICK FIELD GUIDE ]
+      <b><font color='#D97706'>[ QUICK FIELD GUIDE ]</font></b>
       - View prices and Best Routes from anywhere in the galaxy.
       - Fly into any of the 8 hub systems (orbit or landed) to buy/sell directly with your Home Ship Cargo Hold.
       - Buying drains stock & raises prices; selling floods supply & drops prices. Markets recover 35% every 24h in-game.

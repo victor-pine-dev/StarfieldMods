@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConBusy
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Finish or abandon your active contract before accepting another.
+  Value: '<b><font color=''#DC2626''>Finish or abandon your active contract before accepting another.</font></b>'
 Name:
   TargetLanguage: English
-  Value: Finish or abandon your active contract before accepting another.
+  Value: '<b><font color=''#DC2626''>Finish or abandon your active contract before accepting another.</font></b>'
 Flags: []
 BNAM: 4294967295

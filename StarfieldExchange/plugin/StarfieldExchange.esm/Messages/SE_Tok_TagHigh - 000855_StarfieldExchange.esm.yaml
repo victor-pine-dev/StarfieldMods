@@ -3,9 +3,9 @@ EditorID: SE_Tok_TagHigh
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '[HIGH]'
+  Value: '<b><font color=''#16A34A''>[UP + HIGH DEMAND]</font></b>'
 Name:
   TargetLanguage: English
-  Value: '[HIGH]'
+  Value: '<b><font color=''#16A34A''>[UP + HIGH DEMAND]</font></b>'
 Flags: []
 BNAM: 4294967295

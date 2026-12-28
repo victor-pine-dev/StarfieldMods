@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       Current Mode: <Token.Name=SiteSecTok>
 
-      [ SECURITY MODES EXPLAINED ]
+      <b><font color='#D97706'>[ SECURITY MODES EXPLAINED ]</font></b>
       - Auto-Secure (Safe Mode): Automatically removes returning hostiles and corpses whenever you return to this site, and keeps turrets and bots friendly.
       - Allow Raids (Guard Defense): Lets returning raiders attack so your hired guards, allied turrets, and bots fight to defend the base.
 

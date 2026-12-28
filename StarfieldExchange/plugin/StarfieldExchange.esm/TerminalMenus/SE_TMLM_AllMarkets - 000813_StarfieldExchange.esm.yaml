@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       Select any star system below to inspect its live buy/sell prices and stock levels remotely.
 
-      [ HUB SPECIALTIES ]
+      <b><font color='#D97706'>[ HUB SPECIALTIES ]</font></b>
       - Alpha Centauri: Exports Bio-MedTech, Luxury Goods  |  Buys Ore, Spirits
       - Sol (Cydonia): Exports Refined Ore, Mining Alloys, Iron, He-3  |  Buys Provisions, Arms
       - Cheyenne (Akila): Exports Provisions, Frontier Arms  |  Buys Bio-MedTech, Cybernetics

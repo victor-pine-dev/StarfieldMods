@@ -16,7 +16,7 @@ BodyTexts:
       Target Site: #<Token.Name=SiteNum>  |  Requires Stage 2+
       Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
 
-      [ MODULE BUNDLES (BUY ONCE, MOVE FREE FOREVER) ]
+      <b><font color='#D97706'>[ MODULE BUNDLES (BUY ONCE, MOVE FREE FOREVER) ]</font></b>
       - Workshop Bay: <Token.Name=Mod1Tok> - Weapon, Spacesuit & Industrial Benches + crate (3,500 cr)
       - Trade & Yield Hub: <Token.Name=Mod2Tok> - Trade Authority Kiosk + Supply Crate (3,000 cr)
       - Crew Quarters: <Token.Name=Mod3Tok> - Beds, table, chairs & camp seating (2,500 cr)

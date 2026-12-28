@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgNoStock
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: This hub is out of stock. Check back after 24h or visit another hub.
+  Value: '<b><font color=''#DC2626''>This hub is out of stock. Check back after 24h or visit another hub.</font></b>'
 Name:
   TargetLanguage: English
-  Value: This hub is out of stock. Check back after 24h or visit another hub.
+  Value: '<b><font color=''#DC2626''>This hub is out of stock. Check back after 24h or visit another hub.</font></b>'
 Flags: []
 BNAM: 4294967295

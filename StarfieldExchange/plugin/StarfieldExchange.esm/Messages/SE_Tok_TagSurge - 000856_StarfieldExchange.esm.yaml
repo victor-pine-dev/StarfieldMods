@@ -3,9 +3,9 @@ EditorID: SE_Tok_TagSurge
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '[SURGE]'
+  Value: '<b><font color=''#16A34A''>[UP +++ SURGE]</font></b>'
 Name:
   TargetLanguage: English
-  Value: '[SURGE]'
+  Value: '<b><font color=''#16A34A''>[UP +++ SURGE]</font></b>'
 Flags: []
 BNAM: 4294967295

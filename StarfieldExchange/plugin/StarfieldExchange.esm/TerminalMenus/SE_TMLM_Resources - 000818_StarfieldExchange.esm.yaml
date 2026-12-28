@@ -16,7 +16,7 @@ BodyTexts:
       Hub: <Token.Name=CurHubTok>  |  Free Cargo: <Token.Name=ShipFree> kg  |  Credits: <Token.Name=PlayCr> cr
       Reads both your Home Ship Cargo Hold and personal inventory when selling.
 
-      [ LIVE RESOURCE QUOTES ]
+      <b><font color='#D97706'>[ LIVE RESOURCE QUOTES ]</font></b>
       - Iron: Buy <Token.Name=G12Buy> / Sell <Token.Name=G12Sell> | Stk <Token.Name=G12Stk> | Own <Token.Name=G12Own> <Token.Name=G12Tag>
       - Aluminum: Buy <Token.Name=G13Buy> / Sell <Token.Name=G13Sell> | Stk <Token.Name=G13Stk> | Own <Token.Name=G13Own> <Token.Name=G13Tag>
       - Titanium: Buy <Token.Name=G14Buy> / Sell <Token.Name=G14Sell> | Stk <Token.Name=G14Stk> | Own <Token.Name=G14Own> <Token.Name=G14Tag>

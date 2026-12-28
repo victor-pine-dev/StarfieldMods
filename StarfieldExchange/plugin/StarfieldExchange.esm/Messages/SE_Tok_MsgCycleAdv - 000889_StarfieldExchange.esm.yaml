@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgCycleAdv
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Market cycle advanced 24h! Stock recovered and news/prices updated.
+  Value: '<b><font color=''#16A34A''>Market cycle advanced 24h! Stock recovered and news/prices updated.</font></b>'
 Name:
   TargetLanguage: English
-  Value: Market cycle advanced 24h! Stock recovered and news/prices updated.
+  Value: '<b><font color=''#16A34A''>Market cycle advanced 24h! Stock recovered and news/prices updated.</font></b>'
 Flags: []
 BNAM: 4294967295

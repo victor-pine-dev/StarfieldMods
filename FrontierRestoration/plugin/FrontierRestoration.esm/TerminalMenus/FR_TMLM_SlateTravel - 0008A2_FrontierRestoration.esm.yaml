@@ -16,7 +16,7 @@ BodyTexts:
       Galaxy & Planet Mission Markers: <Token.Name=MapTrackTok>
       Track 'Frontier Restoration - Restored Sites' in your Missions log to spot every base on the Star Map and Planet Map.
 
-      [ QUICK REFERENCE ]
+      <b><font color='#D97706'>[ QUICK REFERENCE ]</font></b>
       - Slot #1: <Token.Name=S0Role>  |  Slot #2: <Token.Name=S1Role>
       - Slot #3: <Token.Name=S2Role>  |  Slot #4: <Token.Name=S3Role>
       - Slot #5: <Token.Name=S4Role>  |  Slot #6: <Token.Name=S5Role>

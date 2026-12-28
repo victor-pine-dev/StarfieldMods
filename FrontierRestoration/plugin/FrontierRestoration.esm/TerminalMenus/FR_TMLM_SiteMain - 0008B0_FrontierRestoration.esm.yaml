@@ -18,10 +18,10 @@ BodyTexts:
       Growth: Lv <Token.Name=SiteGrowth>/3 (<Token.Name=SiteGrowthDays>/<Token.Name=SiteGrowthReq>d)  |  Security: <Token.Name=SiteSecTok>
       Income: <Token.Name=SiteDailyCr> cr/day  |  Pending: <Token.Name=SitePendCr> cr, <Token.Name=SitePendSup> shipment(s)
 
-      [ YOUR WALLET ]
+      <b><font color='#D97706'>[ YOUR WALLET ]</font></b>
       - Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
 
-      [ NEXT STEP ]
+      <b><font color='#D97706'>[ NEXT STEP ]</font></b>
       <Token.Name=NextHintTok>
   UseTemplatedText: False
 MenuItems:

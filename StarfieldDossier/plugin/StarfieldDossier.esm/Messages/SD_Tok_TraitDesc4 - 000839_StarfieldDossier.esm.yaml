@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc4
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: UC Native (Special UC dialogue & better mission rewards in UC space)
+  Value: '<b><font color=''#0284C7''>UC Native</font></b> (Special UC dialogue & better mission rewards in UC space)'
 Name:
   TargetLanguage: English
-  Value: UC Native (Special UC dialogue & better mission rewards in UC space)
+  Value: '<b><font color=''#0284C7''>UC Native</font></b> (Special UC dialogue & better mission rewards in UC space)'
 Flags: []
 BNAM: 4294967295

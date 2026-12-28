@@ -3,9 +3,9 @@ EditorID: FR_Tok_SecSafe
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Auto-Secure (Safe Mode)
+  Value: '<b><font color=''#16A34A''>Auto-Secure (Safe Mode)</font></b>'
 Name:
   TargetLanguage: English
-  Value: Auto-Secure (Safe Mode)
+  Value: '<b><font color=''#16A34A''>Auto-Secure (Safe Mode)</font></b>'
 Flags: []
 BNAM: 4294967295

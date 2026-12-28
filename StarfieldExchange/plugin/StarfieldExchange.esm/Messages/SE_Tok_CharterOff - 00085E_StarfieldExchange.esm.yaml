@@ -3,9 +3,9 @@ EditorID: SE_Tok_CharterOff
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Inactive (Install FrontierRestoration.esm for +5% bonus)
+  Value: '<font color=''#64748B''>Inactive (Install FrontierRestoration.esm for +5% bonus)</font>'
 Name:
   TargetLanguage: English
-  Value: Inactive (Install FrontierRestoration.esm for +5% bonus)
+  Value: '<font color=''#64748B''>Inactive (Install FrontierRestoration.esm for +5% bonus)</font>'
 Flags: []
 BNAM: 4294967295

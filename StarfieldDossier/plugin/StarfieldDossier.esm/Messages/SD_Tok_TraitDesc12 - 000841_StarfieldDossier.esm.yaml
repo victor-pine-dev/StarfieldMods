@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc12
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Kid Stuff (Parents you can visit; sends 2% of Credits weekly)
+  Value: '<b><font color=''#0284C7''>Kid Stuff</font></b> (Parents you can visit; sends 2% of Credits weekly)'
 Name:
   TargetLanguage: English
-  Value: Kid Stuff (Parents you can visit; sends 2% of Credits weekly)
+  Value: '<b><font color=''#0284C7''>Kid Stuff</font></b> (Parents you can visit; sends 2% of Credits weekly)'
 Flags: []
 BNAM: 4294967295

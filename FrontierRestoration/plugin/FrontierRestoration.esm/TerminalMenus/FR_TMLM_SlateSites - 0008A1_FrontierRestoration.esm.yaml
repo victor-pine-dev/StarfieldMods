@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       Total Active Sites: <Token.Name=TotalSites>  |  Total Pending Credits: <Token.Name=TotalPendCr> cr
 
-      [ SITE LEDGER (SLOTS 1-6) ]
+      <b><font color='#D97706'>[ SITE LEDGER (SLOTS 1-6) ]</font></b>
       - Site #1: <Token.Name=S0Role>  |  <Token.Name=S0Stage>  |  Growth Lv <Token.Name=S0Growth>/3  |  Staff: <Token.Name=S0Staff>  |  Pending: <Token.Name=S0PendCr> cr
       - Site #2: <Token.Name=S1Role>  |  <Token.Name=S1Stage>  |  Growth Lv <Token.Name=S1Growth>/3  |  Staff: <Token.Name=S1Staff>  |  Pending: <Token.Name=S1PendCr> cr
       - Site #3: <Token.Name=S2Role>  |  <Token.Name=S2Stage>  |  Growth Lv <Token.Name=S2Growth>/3  |  Staff: <Token.Name=S2Staff>  |  Pending: <Token.Name=S2PendCr> cr

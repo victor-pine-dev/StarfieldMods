@@ -17,7 +17,7 @@ BodyTexts:
       Autonomous Expansion: <Token.Name=SiteAutoTok>  |  Staff on Duty: <Token.Name=SiteStaff>
       Active Work Order: <Token.Name=SiteProjTok>  |  Completed Beacons: <Token.Name=SiteDoneBcn>
 
-      [ HOW CREW GROWTH WORKS ]
+      <b><font color='#D97706'>[ HOW CREW GROWTH WORKS ]</font></b>
       - Long Campaign Auto-Expand: Crew expands on its own at 5, 10, and 14 in-game days. Each level adds base props/defenses, extra workers or guards, and raises income (+25% / +50% / +75% & 2x supplies at Lv 3).
       - Construction Beacons: Place a custom build order at your feet. Workers walk over with scaffolding and finish in 48 in-game hours.
       - Overtime Rush (1,500 cr): Finishes the active beacon right away, or triggers the next Growth Level if idle.

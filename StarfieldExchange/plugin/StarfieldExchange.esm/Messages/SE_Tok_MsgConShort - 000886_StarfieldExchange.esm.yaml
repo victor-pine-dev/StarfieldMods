@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgConShort
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Missing required cargo units in your Home Ship Hold / inventory.
+  Value: '<b><font color=''#DC2626''>Missing required cargo units in your Home Ship Hold / inventory.</font></b>'
 Name:
   TargetLanguage: English
-  Value: Missing required cargo units in your Home Ship Hold / inventory.
+  Value: '<b><font color=''#DC2626''>Missing required cargo units in your Home Ship Hold / inventory.</font></b>'
 Flags: []
 BNAM: 4294967295

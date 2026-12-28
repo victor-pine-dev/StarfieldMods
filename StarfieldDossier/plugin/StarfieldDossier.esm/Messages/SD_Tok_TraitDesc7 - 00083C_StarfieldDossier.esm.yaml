@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc7
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Extrovert (Uses less O2 when traveling with a human companion)
+  Value: '<b><font color=''#0284C7''>Extrovert</font></b> (Uses less O2 when traveling with a human companion)'
 Name:
   TargetLanguage: English
-  Value: Extrovert (Uses less O2 when traveling with a human companion)
+  Value: '<b><font color=''#0284C7''>Extrovert</font></b> (Uses less O2 when traveling with a human companion)'
 Flags: []
 BNAM: 4294967295

@@ -16,7 +16,7 @@ BodyTexts:
       Command Slate Theme: <Token.Name=ThemeTok>
       Auto-Match Site Console to Hired Faction: <Token.Name=AutoMatchTok>
 
-      [ HOW THEMES WORK ]
+      <b><font color='#D97706'>[ HOW THEMES WORK ]</font></b>
       When Auto-Match is ON, each Site Console automatically uses its crew's look: Independent (Constellation), UC Security (UC), Freestar Deputies (Freestar), and Homestead Farmers (NASA). Turn Auto-Match OFF to apply your chosen theme everywhere. Reopen the console or slate to see the new theme.
   UseTemplatedText: False
 MenuItems:

@@ -16,7 +16,7 @@ BodyTexts:
       Target Site: #<Token.Name=SiteNum>  |  Requires Stage 3 (1 active project at a time)
       Wallet: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
 
-      [ HOW BEACONS WORK ]
+      <b><font color='#D97706'>[ HOW BEACONS WORK ]</font></b>
       Places a Construction Beacon right where you stand. Up to 2 workers walk over with scaffolding and complete it in 48 in-game hours (or pay 1,500 cr Overtime Rush).
       - Defense Turret Post: Allied turret + cover barricade (1,500 cr)
       - Greenhouse & Crop Plot: Dome, planters & water tank (2,000 cr)

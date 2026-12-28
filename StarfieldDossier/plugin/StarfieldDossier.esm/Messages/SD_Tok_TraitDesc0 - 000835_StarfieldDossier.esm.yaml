@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc0
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Serpent's Embrace (+25 Health & O2 after Grav jumping; drops if you wait)
+  Value: '<b><font color=''#0284C7''>Serpent''s Embrace</font></b> (+25 Health & O2 after Grav jumping; drops if you wait)'
 Name:
   TargetLanguage: English
-  Value: Serpent's Embrace (+25 Health & O2 after Grav jumping; drops if you wait)
+  Value: '<b><font color=''#0284C7''>Serpent''s Embrace</font></b> (+25 Health & O2 after Grav jumping; drops if you wait)'
 Flags: []
 BNAM: 4294967295

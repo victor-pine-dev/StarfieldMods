@@ -3,9 +3,9 @@ EditorID: SD_Tok_TraitDesc15
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Terra Firma (+50 Health & O2 on planets; lower in space)
+  Value: '<b><font color=''#0284C7''>Terra Firma</font></b> (+50 Health & O2 on planets; lower in space)'
 Name:
   TargetLanguage: English
-  Value: Terra Firma (+50 Health & O2 on planets; lower in space)
+  Value: '<b><font color=''#0284C7''>Terra Firma</font></b> (+50 Health & O2 on planets; lower in space)'
 Flags: []
 BNAM: 4294967295

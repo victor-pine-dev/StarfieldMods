@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       Hub: <Token.Name=CurHubTok>  |  Free Cargo: <Token.Name=ShipFree> kg  |  Credits: <Token.Name=PlayCr> cr
 
-      [ LIVE CRATE QUOTES ]
+      <b><font color='#D97706'>[ LIVE CRATE QUOTES ]</font></b>
       - Bio-MedTech Pallet: Buy <Token.Name=G0Buy> / Sell <Token.Name=G0Sell> | Stk <Token.Name=G0Stk> | Hold <Token.Name=G0Own> <Token.Name=G0Tag>
       - Luxury Consumer Crate: Buy <Token.Name=G1Buy> / Sell <Token.Name=G1Sell> | Stk <Token.Name=G1Stk> | Hold <Token.Name=G1Own> <Token.Name=G1Tag>
       - Refined Ore Pallet: Buy <Token.Name=G2Buy> / Sell <Token.Name=G2Sell> | Stk <Token.Name=G2Stk> | Hold <Token.Name=G2Own> <Token.Name=G2Tag>

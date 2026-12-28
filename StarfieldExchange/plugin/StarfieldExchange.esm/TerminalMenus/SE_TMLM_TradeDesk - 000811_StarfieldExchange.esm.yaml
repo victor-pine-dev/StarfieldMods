@@ -17,7 +17,7 @@ BodyTexts:
       Status: <Token.Name=DockTok>
       Credits: <Token.Name=PlayCr> cr  |  Free Ship Cargo: <Token.Name=ShipFree> kg
 
-      [ RESULT ]
+      <b><font color='#D97706'>[ RESULT ]</font></b>
       <Token.Name=FeedbackTok>
 
       Browse 12 regional bulk Trade Crates (high margin freight) or 8 vanilla resources & manufactured parts. Or quick-sell all Trade Crates in your Home Ship Hold right here.

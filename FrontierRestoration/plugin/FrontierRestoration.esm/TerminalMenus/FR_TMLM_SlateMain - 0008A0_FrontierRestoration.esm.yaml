@@ -16,7 +16,7 @@ BodyTexts:
       Active Sites: <Token.Name=TotalSites>  |  Pending Income: <Token.Name=TotalPendCr> cr
       Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
 
-      [ YOUR WALLET ]
+      <b><font color='#D97706'>[ YOUR WALLET ]</font></b>
       - Credits: <Token.Name=PlayCr> cr
       - Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
 

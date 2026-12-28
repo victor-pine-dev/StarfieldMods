@@ -3,9 +3,9 @@ EditorID: FR_Tok_ModPacked
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '[PACKED - Free to Place]'
+  Value: '<b><font color=''#0284C7''>[PACKED - Free to Place]</font></b>'
 Name:
   TargetLanguage: English
-  Value: '[PACKED - Free to Place]'
+  Value: '<b><font color=''#0284C7''>[PACKED - Free to Place]</font></b>'
 Flags: []
 BNAM: 4294967295

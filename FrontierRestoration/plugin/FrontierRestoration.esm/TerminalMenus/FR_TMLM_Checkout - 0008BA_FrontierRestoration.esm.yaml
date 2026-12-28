@@ -16,14 +16,14 @@ BodyTexts:
       Order: <Token.Name=ChkItemTok>
       Status: <Token.Name=ChkStatusTok>
 
-      [ PAYMENT OPTIONS ]
+      <b><font color='#D97706'>[ PAYMENT OPTIONS ]</font></b>
       - Option 1 (Full Credits / Free Action): <Token.Name=ChkFullCr> cr
       - Option 2 (Discount + Materials): <Token.Name=ChkDiscCr> cr + <Token.Name=ChkIron> Iron, <Token.Name=ChkAlum> Aluminum, <Token.Name=ChkWire> Zero Wire
 
-      [ YOUR CURRENT WALLET ]
+      <b><font color='#D97706'>[ YOUR CURRENT WALLET ]</font></b>
       - Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Aluminum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
 
-      [ RESULT ]
+      <b><font color='#D97706'>[ RESULT ]</font></b>
       <Token.Name=ChkMsgTok>
   UseTemplatedText: False
 MenuItems:

@@ -15,7 +15,7 @@ BodyTexts:
     Value: |-
       Fleet Size: <Token.Name=FleetCount>
 
-      [ ACTIVE HOME SHIP ]
+      <b><font color='#D97706'>[ ACTIVE HOME SHIP ]</font></b>
       - Hull Integrity: <Token.Name=ShipHull> / <Token.Name=ShipHullBase> base
       - Max Shield: <Token.Name=ShipShield>
       - Reactor Power: <Token.Name=ShipReactor>

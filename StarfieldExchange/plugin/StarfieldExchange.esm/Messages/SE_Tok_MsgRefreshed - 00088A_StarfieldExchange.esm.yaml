@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgRefreshed
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Live market quotes and Best Routes updated.
+  Value: '<b><font color=''#16A34A''>Live market quotes and Best Routes updated.</font></b>'
 Name:
   TargetLanguage: English
-  Value: Live market quotes and Best Routes updated.
+  Value: '<b><font color=''#16A34A''>Live market quotes and Best Routes updated.</font></b>'
 Flags: []
 BNAM: 4294967295
