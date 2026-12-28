@@ -1024,15 +1024,12 @@ Function OpenTerminalOS(Actor akPlayer)
     EndIf
 
     LastFeedbackCode = 0
-    PopulateDesktopTokens(HiddenTerminalRef, akPlayer)
+    PopulateSubpageTokens(HiddenTerminalRef, akPlayer)
     Bool ok = HiddenTerminalRef.Activate(akPlayer, true)
 
     If !ok
         Debug.Notification("Exchange Terminal blocked here - opening Classic view.")
         OpenClassicMenu(akPlayer)
-    Else
-        Utility.WaitMenuPause(0.05)
-        PopulateSubpageTokens(HiddenTerminalRef, akPlayer)
     EndIf
 EndFunction
 

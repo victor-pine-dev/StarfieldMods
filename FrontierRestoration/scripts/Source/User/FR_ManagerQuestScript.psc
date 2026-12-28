@@ -991,7 +991,7 @@ Function LaunchHiddenTerminal(Actor akPlayer, Int aiMode, Int aiTheme, Form akTe
         termRef.WaitFor3DLoad()
     EndIf
 
-    PopulateDesktopTokens(termRef, akPlayer, aiMode)
+    PopulateAllTerminalTokens(termRef, akPlayer)
     SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
 
     Bool ok = termRef.Activate(akPlayer, true)
@@ -999,9 +999,6 @@ Function LaunchHiddenTerminal(Actor akPlayer, Int aiMode, Int aiTheme, Form akTe
     If !ok
         Debug.Notification("Terminal OS blocked here (seated/menu) - opening Classic menu.")
         OpenCommandSlateMenu(akPlayer)
-    Else
-        Utility.WaitMenuPause(0.05)
-        PopulateSubpageTokens(termRef, akPlayer)
     EndIf
 EndFunction
 

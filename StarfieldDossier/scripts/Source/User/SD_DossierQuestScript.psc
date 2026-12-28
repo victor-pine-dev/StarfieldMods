@@ -462,16 +462,13 @@ Function OpenTerminalOS(Actor akPlayer)
         HiddenTerminalRef.WaitFor3DLoad()
     EndIf
 
-    PopulateDesktopTokens(HiddenTerminalRef, akPlayer)
+    PopulateTerminalTokens(HiddenTerminalRef, akPlayer)
 
     Bool ok = HiddenTerminalRef.Activate(akPlayer, true)
 
     If !ok
         Debug.Notification("Terminal OS blocked here (e.g. seated/menu) - opening Classic Dossier view.")
         OpenClassicDossierMenu(akPlayer)
-    Else
-        Utility.WaitMenuPause(0.05)
-        PopulateSubpageTokens(HiddenTerminalRef, akPlayer)
     EndIf
 EndFunction
 
