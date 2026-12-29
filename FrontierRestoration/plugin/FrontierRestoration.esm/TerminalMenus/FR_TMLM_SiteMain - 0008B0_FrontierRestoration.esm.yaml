@@ -25,6 +25,7 @@ MenuItems:
     Value: Setup & Income
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 1
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -34,6 +35,7 @@ MenuItems:
     Value: Crew & Growth
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 2
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -43,6 +45,7 @@ MenuItems:
     Value: Build Modules
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 3
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -52,6 +55,7 @@ MenuItems:
     Value: Security
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 4
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -61,6 +65,7 @@ MenuItems:
     Value: Console & Pack
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 5
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -70,6 +75,7 @@ MenuItems:
     Value: OS Settings
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 6
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

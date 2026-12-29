@@ -23,6 +23,7 @@ MenuItems:
     Value: Mining Operation (1,200 cr/day + Ore)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 611
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -32,6 +33,7 @@ MenuItems:
     Value: Salvage & Trade Depot (1,800 cr/day + Meds/Ammo)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 612
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -41,6 +43,7 @@ MenuItems:
     Value: Research Outpost (1,400 cr/day + Components)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 613
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -50,6 +53,7 @@ MenuItems:
     Value: Agri-Farm (1,300 cr/day + Organics/Food)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 614
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

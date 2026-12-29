@@ -47,6 +47,7 @@ MenuItems:
     Value: Dismantle & Pack Up Entire Site
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 535
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

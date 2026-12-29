@@ -24,6 +24,7 @@ MenuItems:
     Value: Build / Pack Up Module Bundles (Instant, Stage 2+)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 301
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -33,6 +34,7 @@ MenuItems:
     Value: Order Construction Beacon Here (48h Crew Build, Stage 3)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 302
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

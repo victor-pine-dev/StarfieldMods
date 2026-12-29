@@ -14,114 +14,125 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Hub: <Token.Name=CurHubTok>  |  Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
-      UP = High Demand (Sell Here)  |  DOWN = Cheap Export (Buy Here)
-      Select any bulk crate below to open its live quote, stock count, and Buy / Sell order desk.
+      Click any Trade Crate row below to open its Buy / Sell Order Desk  (Tap TAB = Back).
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Bio-MedTech Pallet (12 kg)
+    Value: '<b>Bio-MedTech Pallet</b> <font color="#CBD5E1">(12kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G0Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G0Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G0Stk></font>  |  Own: <Token.Name=G0Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 200
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Luxury Consumer Crate (10 kg)
+    Value: '<b>Luxury Consumer Crate</b> <font color="#CBD5E1">(10kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G1Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G1Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G1Stk></font>  |  Own: <Token.Name=G1Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 201
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Refined Ore Pallet (25 kg)
+    Value: '<b>Refined Ore Pallet</b> <font color="#CBD5E1">(25kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G2Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G2Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G2Stk></font>  |  Own: <Token.Name=G2Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 202
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Heavy Mining Alloys (22 kg)
+    Value: '<b>Heavy Mining Alloys</b> <font color="#CBD5E1">(22kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G3Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G3Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G3Stk></font>  |  Own: <Token.Name=G3Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 203
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Agri-Provisions Crate (15 kg)
+    Value: '<b>Agri-Provisions Crate</b> <font color="#CBD5E1">(15kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G4Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G4Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G4Stk></font>  |  Own: <Token.Name=G4Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 204
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Frontier Munitions (16 kg)
+    Value: '<b>Frontier Munitions</b> <font color="#CBD5E1">(16kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G5Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G5Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G5Stk></font>  |  Own: <Token.Name=G5Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 205
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Neon Cybernetics (8 kg)
+    Value: '<b>Neon Cybernetics</b> <font color="#CBD5E1">(8kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G6Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G6Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G6Stk></font>  |  Own: <Token.Name=G6Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 206
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Synthetic Compounds (10 kg)
+    Value: '<b>Synthetic Compounds</b> <font color="#CBD5E1">(10kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G7Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G7Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G7Stk></font>  |  Own: <Token.Name=G7Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 207
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Starship Hull Alloys (24 kg)
+    Value: '<b>Starship Hull Alloys</b> <font color="#CBD5E1">(24kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G8Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G8Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G8Stk></font>  |  Own: <Token.Name=G8Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 208
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Exotic Resort Spirits (12 kg)
+    Value: '<b>Exotic Resort Spirits</b> <font color="#CBD5E1">(12kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G9Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G9Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G9Stk></font>  |  Own: <Token.Name=G9Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 209
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Black-Market Tech (14 kg)
+    Value: '<b>Black-Market Tech</b> <font color="#CBD5E1">(14kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G10Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G10Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G10Stk></font>  |  Own: <Token.Name=G10Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 210
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Staryard Optics (9 kg)
+    Value: '<b>Staryard Optics</b> <font color="#CBD5E1">(9kg)</font>  |  BUY: <font color="#FDE047"><Token.Name=G11Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G11Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G11Stk></font>  |  Own: <Token.Name=G11Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 211
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

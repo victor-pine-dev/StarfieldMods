@@ -12,14 +12,14 @@ All three mods feature Starfield's native full-screen **Terminal OS** UI with fa
 | [`StarfieldDossier/`](./StarfieldDossier) | v1.1.3 | Reusable read-only Personal Dossier OS slate showing live core stats, resistances, traits, all skill magazines, faction standings & bounties, companion affinity + live HUD toasts, ship/crew telemetry, and career totals. |
 | [`StarfieldExchange/`](./StarfieldExchange) | v1.0 | Dynamic Galactic Commodity Exchange across 8 star systems with 20 goods (12 custom bulk Trade Crates + 8 vanilla resources), live supply/demand, 24h recovery, Galactic News Events, Best Route Finder, 5 Trader Ranks, Bulk Haul Contracts, and optional `FrontierRestoration.esm` Charter bonus. |
 
-## Custom Kiosk SWF (Real HTML Colors)
-To render real **green**, **red**, **amber**, **blue**, and **gray** Scaleform HTML tags (`<b>`, `<font color="#...">`) inside Kiosk terminals (zero Bethesda binaries in git, zero changes to `ButtonClips.swf` or other menus), run:
+## Custom Kiosk SWF (Real HTML Colors + Wide Table Rows)
+To render real **green**, **red**, **amber**, **blue**, and **gray** Scaleform HTML tags (`<b>`, `<font color="#...">`) in both Kiosk **body text** and **clickable button rows**, and unlock full-width **1,391 px Kiosk table rows** (zero Bethesda binaries in git, zero changes to `ButtonClips.swf` or other menus), run:
 
 ```powershell
 python .\tools\build_kiosk_html_swf.py
 ```
 
-This extracts `interface/genesisterminalkiosk_assetlibrary.swf` from your local `Starfield - Interface.ba2`, surgically patches `KioskBodyTextEntry.SetData` to pass `abHTMLText = true`, self-verifies every SWF tag to EOF, and deploys the ~70 KB override to `Data\Interface\GenesisTerminalKiosk_AssetLibrary.swf`.
+This extracts `interface/genesisterminalkiosk_assetlibrary.swf` from your local `Starfield - Interface.ba2`, applies 3 verified surgical patches (`KioskBodyTextEntry.SetData`, `GenesisTerminalShared.SetAndScaleTextfieldText`, and `KioskView.SetData`), self-verifies all 148 SWF tags to EOF, and deploys the ~70 KB override to `Data\Interface\GenesisTerminalKiosk_AssetLibrary.swf`.
 
 ## Build & Deploy (Windows)
 Each mod includes native PowerShell scripts using **Spriggit CLI v0.41.0 (.NET 10)** and Starfield's `PapyrusCompiler.exe`:

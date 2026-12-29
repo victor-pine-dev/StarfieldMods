@@ -30,6 +30,7 @@ MenuItems:
     Value: 'Step 1: Clean Corpses & Secure Area'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 502
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -39,6 +40,7 @@ MenuItems:
     Value: 'Step 2: Choose Facility Role & Yield Locker'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 503
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -48,6 +50,7 @@ MenuItems:
     Value: 'Step 3: Hire 2 Workers & 2 Guards'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 504
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

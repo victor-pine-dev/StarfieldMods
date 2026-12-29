@@ -21,72 +21,80 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Character Stats & Resistances
+    Value: '<b>Character Stats & Resistances</b>  |  <font color="#CBD5E1">Health, O2, carry weight, armor, env resists, and modifiers</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 1
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000811:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: My Character Traits
+    Value: '<b>My Character Traits</b>  |  <font color="#CBD5E1">Active character creation traits and their live effects</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 2
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000812:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Skill Magazines & Bonuses
+    Value: '<b>Skill Magazines & Bonuses</b>  |  <font color="#CBD5E1">Exact multi-issue progress & all 16 stacking magazine series</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 3
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000813:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Faction Standing & Bounties
+    Value: '<b>Faction Standing & Bounties</b>  |  <font color="#CBD5E1">Membership status across all factions & active crime bounties</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 4
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000814:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Companion Affinity & Mood
+    Value: '<b>Companion Affinity & Mood</b>  |  <font color="#CBD5E1">Live affinity scores, relationship milestones, and mood</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 5
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000815:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Home Ship & Crew
+    Value: '<b>Home Ship & Crew</b>  |  <font color="#CBD5E1">Hull, shields, reactor, grav jump, cargo hold, and crew roster</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 6
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000816:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Career Totals
+    Value: '<b>Career Totals</b>  |  <font color="#CBD5E1">Exploration, quests, combat, crafting, and gathering stats</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 7
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000817:StarfieldDossier.esm
 - Text:
     TargetLanguage: English
-    Value: Theme & Alert Settings
+    Value: '<b>Theme & Alert Settings</b>  |  <font color="#CBD5E1">7 faction OS themes, live affinity toasts, and Classic mode</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 8
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

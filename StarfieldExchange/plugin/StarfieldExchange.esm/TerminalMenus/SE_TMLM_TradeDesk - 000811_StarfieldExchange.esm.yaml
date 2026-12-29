@@ -21,25 +21,27 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Regional Bulk Trade Crates (12 Commodities)
+    Value: '<b>Regional Bulk Trade Crates (12)</b>  |  <font color="#CBD5E1">High-margin specialty crates with live prices per row</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 101
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000817:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Vanilla Resources & Parts (8 Commodities)
+    Value: '<b>Vanilla Resources & Parts (8)</b>  |  <font color="#CBD5E1">Iron, Aluminum, Titanium, Uranium, He-3, Zero Wire, Rheostat, Vytinium</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 102
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000818:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Quick-Sell All Trade Crates in Ship Hold Here
+    Value: '<b><font color="#86EFAC">Quick-Sell All Trade Crates in Ship Hold Here</font></b>  |  <font color="#CBD5E1">Instant payout at current hub prices</font>'
   ID: 103
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

@@ -21,54 +21,60 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: All Sites
+    Value: '<b>All Sites</b>  |  <font color="#CBD5E1">View all restored bases, growth levels, and wire pending Credits</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 1
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 0008A1:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Travel & Map
+    Value: '<b>Travel & Map</b>  |  <font color="#CBD5E1">Fast travel to nearest base or toggle planet map beacons</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 2
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 0008A2:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Field Build
+    Value: '<b>Field Build</b>  |  <font color="#CBD5E1">Walk-and-place modules & Crew Growth Beacons at your feet</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 3
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 0008A3:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Field Tools
+    Value: '<b>Field Tools</b>  |  <font color="#CBD5E1">Order Restoration Relays, check nearby site, or adjust consoles</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 4
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 0008A4:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Field Guide
+    Value: '<b>Field Guide</b>  |  <font color="#CBD5E1">How claiming, 3-step restoration, beacons, and payouts work</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 5
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 0008A5:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: OS Settings
+    Value: '<b>OS Settings</b>  |  <font color="#CBD5E1">Switch between 7 faction OS themes or Classic Popup mode</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 6
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

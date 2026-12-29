@@ -14,78 +14,85 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Hub: <Token.Name=CurHubTok>  |  Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
-      UP = High Demand (Sell Here)  |  DOWN = Cheap Export (Buy Here)
-      Select any resource below to view live prices and trade from your Ship Hold or inventory.
+      Click any Resource row below to open its Buy / Sell Order Desk  (Tap TAB = Back).
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Iron
+    Value: '<b>Iron</b>  |  BUY: <font color="#FDE047"><Token.Name=G12Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G12Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G12Stk></font>  |  Own: <Token.Name=G12Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 212
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Aluminum
+    Value: '<b>Aluminum</b>  |  BUY: <font color="#FDE047"><Token.Name=G13Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G13Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G13Stk></font>  |  Own: <Token.Name=G13Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 213
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Titanium
+    Value: '<b>Titanium</b>  |  BUY: <font color="#FDE047"><Token.Name=G14Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G14Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G14Stk></font>  |  Own: <Token.Name=G14Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 214
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Uranium
+    Value: '<b>Uranium</b>  |  BUY: <font color="#FDE047"><Token.Name=G15Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G15Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G15Stk></font>  |  Own: <Token.Name=G15Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 215
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Helium-3
+    Value: '<b>Helium-3</b>  |  BUY: <font color="#FDE047"><Token.Name=G16Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G16Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G16Stk></font>  |  Own: <Token.Name=G16Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 216
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Zero Wire
+    Value: '<b>Zero Wire</b>  |  BUY: <font color="#FDE047"><Token.Name=G17Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G17Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G17Stk></font>  |  Own: <Token.Name=G17Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 217
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Tau Grade Rheostat
+    Value: '<b>Tau Grade Rheostat</b>  |  BUY: <font color="#FDE047"><Token.Name=G18Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G18Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G18Stk></font>  |  Own: <Token.Name=G18Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 218
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Vytinium Fuel Rod
+    Value: '<b>Vytinium Fuel Rod</b>  |  BUY: <font color="#FDE047"><Token.Name=G19Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G19Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G19Stk></font>  |  Own: <Token.Name=G19Own>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 219
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

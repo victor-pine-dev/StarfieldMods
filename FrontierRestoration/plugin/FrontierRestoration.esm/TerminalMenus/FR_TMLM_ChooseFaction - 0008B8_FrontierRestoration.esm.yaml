@@ -23,6 +23,7 @@ MenuItems:
     Value: Independent Colonists (Constellation Theme)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 621
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -32,6 +33,7 @@ MenuItems:
     Value: UC Security (United Colonies Theme)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 622
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -41,6 +43,7 @@ MenuItems:
     Value: Freestar Deputies (Freestar Collective Theme)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 623
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -50,6 +53,7 @@ MenuItems:
     Value: Homestead Farmers / L.I.S.T. (NASA Theme)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 624
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

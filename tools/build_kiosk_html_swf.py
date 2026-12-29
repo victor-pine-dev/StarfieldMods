@@ -1,14 +1,26 @@
-"""Build surgical custom GenesisTerminalKiosk_AssetLibrary.swf enabling Scaleform HTML colors.
+"""Build surgical custom GenesisTerminalKiosk_AssetLibrary.swf for Starfield Kiosk terminals.
 
-Why the previous GlobalFunc.SetText patch didn't render HTML tags in Kiosk mode:
-  ButtonClips.swf is imported before GenesisTerminalKiosk_AssetLibrary.swf via ImportAssets2
-  and shadows Shared:GlobalFunc.SetText, so patching GlobalFunc.SetText in the terminal or
-  kiosk asset library SWFs was ignored at runtime.
+Applies three verified unique patches inside the single long-header DoABC tag (tag 82)
+of interface/genesisterminalkiosk_assetlibrary.swf (~70 KB, Kiosk-only, zero changes to
+ButtonClips.swf or other menus):
 
-Fix:
-  Surgically patch KioskBodyTextEntry.SetData inside GenesisTerminalKiosk_AssetLibrary.swf
-  (~70 KB, Kiosk-only, zero changes to ButtonClips.swf or other menus) to explicitly pass
-  abHTMLText = true (3 args) to Shared:GlobalFunc.SetText(this.Text_tf, cleanedStr, true).
+  A) KioskBodyTextEntry.SetData (+1 byte):
+     Pass abHTMLText = true (3 args) to Shared:GlobalFunc.SetText so Kiosk body text
+     renders real Scaleform HTML colors (<b>, <font color="#...">).
+     (Patching GlobalFunc.SetText directly failed because ButtonClips.swf is imported
+     first via ImportAssets2 and shadows Shared:GlobalFunc.)
+
+  B) GenesisTerminalShared.SetAndScaleTextfieldText (+1 byte):
+     Pass abHTMLText = true (3 args) to Shared:GlobalFunc.SetText so Kiosk button rows
+     also render real Scaleform HTML colors.
+
+  C) KioskView.SetData (0 byte delta):
+     NOP out the `getlocal_1; getproperty bUseKioskLongEntry; iffalse SHORT` branch so
+     Kiosk screens always use the wide 1,391 px KioskButtonListLongEntry table rows
+     (2.6x wider than the default 536 px buttons).
+
+Total delta: +2 bytes in DoABC tag length and SWF header FileLength.
+Self-verifies all SWF tags cleanly to exact EOF before writing.
 
 No proprietary Bethesda binaries are stored in this repository. Re-run after Starfield
 updates if Bethesda updates Starfield - Interface.ba2.
@@ -23,11 +35,23 @@ OUT_DIR = STARFIELD_DATA / "Interface"
 TARGET_ASSET = "interface/genesisterminalkiosk_assetlibrary.swf"
 OUT_NAME = "GenesisTerminalKiosk_AssetLibrary.swf"
 
-# Exact unique KioskBodyTextEntry.SetData sequence (u30 code_len + 34-byte method body, max_stack=6):
-#   old: code_len=0x22 ... callpropvoid SetText (2); returnvoid
-#   new: code_len=0x23 ... pushtrue; callpropvoid SetText (3); returnvoid
-OLD_SEQ = bytes.fromhex("22d0306070d066b502d166cc0a60ab012ce50c2cf30942022c0146cd0a024ffa020247")
-NEW_SEQ = bytes.fromhex("23d0306070d066b502d166cc0a60ab012ce50c2cf30942022c0146cd0a02264ffa020347")
+# A) KioskBodyTextEntry.SetData: u30 code_len 0x22 -> 0x23, insert pushtrue (0x26), args 2 -> 3
+BT_OLD = bytes.fromhex("22d0306070d066b502d166cc0a60ab012ce50c2cf30942022c0146cd0a024ffa020247")
+BT_NEW = bytes.fromhex("23d0306070d066b502d166cc0a60ab012ce50c2cf30942022c0146cd0a02264ffa020347")
+
+# B) GenesisTerminalShared.SetAndScaleTextfieldText: u30 code_len 0x73 -> 0x74, insert pushtrue (0x26), args 2 -> 3
+SS_OLD = bytes.fromhex("73d0306070d1d24ffa0202d146f10800")
+SS_NEW = bytes.fromhex("74d0306070d1d2264ffa0203d146f10800")
+
+# C) KioskView.SetData: NOP out `getlocal_1; getproperty bUseKioskLongEntry; iffalse +36` (8 bytes -> 8 NOPs)
+KV_OLD = bytes.fromhex("d0d166e50b68eb04d166e60b12240000")
+KV_NEW = bytes.fromhex("d0d166e50b68eb040202020202020202")
+
+PATCHES = [
+    ("KioskBodyTextEntry.SetData (body HTML)", BT_OLD, BT_NEW),
+    ("GenesisTerminalShared.SetAndScaleTextfieldText (row HTML)", SS_OLD, SS_NEW),
+    ("KioskView.SetData (1391px wide table rows)", KV_OLD, KV_NEW),
+]
 
 
 def swf_tags_offset(body: bytes) -> int:
@@ -107,15 +131,20 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
     else:
         raise ValueError(f"Unexpected SWF signature: {raw[:4]!r}")
 
-    old_hits = body.count(OLD_SEQ)
-    if old_hits != 1:
-        raise RuntimeError(f"Expected exactly 1 KioskBodyTextEntry.SetData match, found {old_hits}")
+    # Verify every patch matches exactly once in the decompressed body
+    offsets = {}
+    for label, old, _new in PATCHES:
+        hits = body.count(old)
+        if hits != 1:
+            raise RuntimeError(f"{label}: expected exactly 1 match, found {hits}")
+        offsets[label] = (body.index(old), len(old))
 
-    idx = body.index(OLD_SEQ)
     out = bytearray()
     pos = swf_tags_offset(body)
     out.extend(body[:pos])
     patched_tag = False
+    total_delta = sum(len(new) - len(old) for _, old, new in PATCHES)
+    assert total_delta == 2, f"Expected total delta +2, got {total_delta}"
 
     while pos + 2 <= len(body):
         tag_start = pos
@@ -130,15 +159,25 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
         data_end = pos + tl
         tag_data = body[data_start:data_end]
 
-        if data_start <= idx and (idx + len(OLD_SEQ)) <= data_end:
+        in_tag = [
+            (data_start <= off and (off + ln) <= data_end)
+            for off, ln in offsets.values()
+        ]
+        if any(in_tag):
+            if not all(in_tag):
+                raise RuntimeError("Not all 3 patch sequences reside in the same DoABC tag!")
             if tt != 82 or not is_long:
                 raise RuntimeError(
-                    f"Matched sequence is not inside a long-header DoABC tag (type={tt}, is_long={is_long})"
+                    f"Matched sequences are not inside a long-header DoABC tag (type={tt}, is_long={is_long})"
                 )
-            rel = idx - data_start
-            new_tag_data = tag_data[:rel] + NEW_SEQ + tag_data[rel + len(OLD_SEQ):]
+            new_tag_data = tag_data
+            for label, old, new in PATCHES:
+                assert new_tag_data.count(old) == 1, f"{label}: duplicate or missing inside DoABC tag"
+                new_tag_data = new_tag_data.replace(old, new, 1)
+                print(f"  Applied: {label} (delta={len(new) - len(old):+d} B)")
+
             new_tl = len(new_tag_data)
-            assert new_tl == tl + 1
+            assert new_tl == tl + total_delta, f"DoABC length mismatch: {new_tl} != {tl + total_delta}"
             out.extend(struct.pack("<HI", tc, new_tl))
             out.extend(new_tag_data)
             patched_tag = True
@@ -150,18 +189,19 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
             break
 
     if not patched_tag:
-        raise RuntimeError("Failed to locate containing DoABC tag for KioskBodyTextEntry.SetData")
+        raise RuntimeError("Failed to locate containing DoABC tag for patches")
 
     patched_body = bytes(out)
     old_file_len = struct.unpack_from("<I", header, 4)[0]
-    new_file_len = old_file_len + 1
+    new_file_len = old_file_len + total_delta
     assert new_file_len == len(patched_body) + 8, f"FileLength mismatch: {new_file_len} != {len(patched_body) + 8}"
     struct.pack_into("<I", header, 4, new_file_len)
 
-    # Self-verify SWF tag structure and patched sequence uniqueness
+    # Self-verify SWF tag structure and patch uniqueness
     tag_count = verify_swf_tags(patched_body)
-    assert patched_body.count(OLD_SEQ) == 0, "OLD_SEQ still present after patch!"
-    assert patched_body.count(NEW_SEQ) == 1, "NEW_SEQ count != 1 after patch!"
+    for label, old, new in PATCHES:
+        assert patched_body.count(old) == 0, f"{label}: OLD bytes still present!"
+        assert patched_body.count(new) == 1, f"{label}: NEW bytes count != 1!"
 
     print(f"Verified {tag_count} SWF tags cleanly to EOF; FileLength={new_file_len:,} bytes")
     return bytes(header) + zlib.compress(patched_body, level=6)
@@ -169,7 +209,6 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove any old full-terminal SWF overrides so only the surgical Kiosk library is deployed
     for stale in ("genesisterminalmenu.swf", "genesisterminalmenu_lrg.swf"):
         sp = OUT_DIR / stale
         if sp.exists():
@@ -181,7 +220,7 @@ def main() -> None:
     out_path = OUT_DIR / OUT_NAME
     out_path.write_bytes(patched)
     print(f"Wrote {out_path} ({len(patched):,} bytes)")
-    print("Done! Kiosk HTML colors (<b>, <font color=\"#...\">) enabled via KioskBodyTextEntry.SetData.")
+    print("Done! Kiosk HTML colors (body + button rows) and 1,391 px wide table rows enabled.")
 
 
 if __name__ == "__main__":

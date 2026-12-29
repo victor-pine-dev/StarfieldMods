@@ -24,6 +24,7 @@ MenuItems:
     Value: Workshop Bay (Deploy / Pack Up)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 601
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -33,6 +34,7 @@ MenuItems:
     Value: Trade & Yield Hub (Deploy / Pack Up)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 602
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -42,6 +44,7 @@ MenuItems:
     Value: Crew Quarters (Deploy / Pack Up)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 603
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -51,6 +54,7 @@ MenuItems:
     Value: Research & Med Bay (Deploy / Pack Up)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 604
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -60,6 +64,7 @@ MenuItems:
     Value: Hydroponics Bay - Indoor (Deploy / Pack Up)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 605
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -69,6 +74,7 @@ MenuItems:
     Value: Outdoor Farm Plots & Greenhouse (Deploy / Pack Up)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 606
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

@@ -21,54 +21,60 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Trade Desk
+    Value: '<b>Trade Desk</b>  |  <font color="#CBD5E1">Buy & sell 12 regional Trade Crates & 8 resources from Ship Hold</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 1
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000811:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Best Routes
+    Value: '<b>Best Routes</b>  |  <font color="#CBD5E1">Live Top 5 highest-profit inter-system trade runs & Galactic News</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 2
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000812:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: All Markets
+    Value: '<b>All Markets</b>  |  <font color="#CBD5E1">Inspect live Buy/Sell price sheets across all 8 star system hubs</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 3
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000813:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Haul Contracts
+    Value: '<b>Haul Contracts</b>  |  <font color="#CBD5E1">72h timed bulk cargo deliveries with bonus Credit payouts</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 4
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000814:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Cargo & Career
+    Value: '<b>Cargo & Career</b>  |  <font color="#CBD5E1">Trader Rank, fee tier, net profit, and Frontier Charter status</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 5
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000815:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Guide & Theme
+    Value: '<b>Guide & Theme</b>  |  <font color="#CBD5E1">Field Guide, 7 faction OS themes, and market cycle controls</font>'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 6
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

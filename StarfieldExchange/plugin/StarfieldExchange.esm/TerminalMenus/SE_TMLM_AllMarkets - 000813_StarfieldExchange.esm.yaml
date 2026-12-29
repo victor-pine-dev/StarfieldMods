@@ -13,81 +13,86 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Pick any star system below to inspect its live buy/sell prices remotely:
-      - Alpha Centauri: MedTech, Luxury  |  Sol: Ore, Alloys, Iron, He-3
-      - Cheyenne: Provisions, Arms  |  Volii: Cybernetics, Chem Synth
-      - Valo: Hull Alloys  |  Porrima: Resort Spirits
-      - Kryx: Black-Market Tech  |  Narion: Staryard Optics
+      Select any star system row below to open its full live Buy / Sell price sheet remotely.
+      <font color="#DC2626"><b>Cheap</b></font> = local specialty exports (buy here)  |  <font color="#16A34A"><b>Pays High</b></font> = top-demand imports (sell here)
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Alpha Centauri (New Atlantis)
+    Value: '<b>Alpha Centauri (New Atlantis)</b>  |  <font color="#FCA5A5">Cheap:</font> MedTech, Luxury  |  <font color="#86EFAC">Pays High:</font> Ore, Spirits, Black-Market'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 410
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 00081A:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Sol (Cydonia)
+    Value: '<b>Sol (Cydonia)</b>  |  <font color="#FCA5A5">Cheap:</font> Ore, Alloys, Iron, Al, U, He-3  |  <font color="#86EFAC">Pays High:</font> MedTech, Provisions, Arms'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 411
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 00081A:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Cheyenne (Akila City)
+    Value: '<b>Cheyenne (Akila City)</b>  |  <font color="#FCA5A5">Cheap:</font> Provisions, Arms  |  <font color="#86EFAC">Pays High:</font> MedTech, Cybernetics, Synths'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 412
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 00081A:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Volii (Neon)
+    Value: '<b>Volii (Neon)</b>  |  <font color="#FCA5A5">Cheap:</font> Cybernetics, Synths, Vytinium  |  <font color="#86EFAC">Pays High:</font> Luxury, Spirits, Optics, Black-Market'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 413
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 00081A:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Valo (Hopetown)
+    Value: '<b>Valo (Hopetown)</b>  |  <font color="#FCA5A5">Cheap:</font> Hull Alloys, Rheostats  |  <font color="#86EFAC">Pays High:</font> Ore, Mining Alloys, Iron, Ti, Optics'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 414
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 00081A:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Porrima (Paradiso / Red Mile)
+    Value: '<b>Porrima (Paradiso / Red Mile)</b>  |  <font color="#FCA5A5">Cheap:</font> Resort Spirits  |  <font color="#86EFAC">Pays High:</font> Luxury, Provisions, Synths, He-3'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 415
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 00081A:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Kryx (The Key)
+    Value: '<b>Kryx (The Key)</b>  |  <font color="#FCA5A5">Cheap:</font> Black-Market Tech, Titanium  |  <font color="#86EFAC">Pays High:</font> MedTech, Arms, Cybernetics, Rheostats'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 416
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 00081A:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: Narion (Stroud-Eklund Staryard)
+    Value: '<b>Narion (Stroud-Eklund)</b>  |  <font color="#FCA5A5">Cheap:</font> Optics, Zero Wire  |  <font color="#86EFAC">Pays High:</font> Ore, Mining Alloys, Hull Alloys, Vytinium'
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 417
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

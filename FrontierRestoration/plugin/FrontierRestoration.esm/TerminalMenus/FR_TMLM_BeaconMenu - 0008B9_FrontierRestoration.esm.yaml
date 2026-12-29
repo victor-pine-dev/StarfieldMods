@@ -23,6 +23,7 @@ MenuItems:
     Value: Defense Turret Post (1,500 cr or discount + mats)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 631
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -32,6 +33,7 @@ MenuItems:
     Value: Greenhouse & Crop Plot (2,000 cr or discount + mats)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 632
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -41,6 +43,7 @@ MenuItems:
     Value: Settler Lounge & Diner (1,800 cr or discount + mats)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 633
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
@@ -50,6 +53,7 @@ MenuItems:
     Value: Field Workshop & Depot (2,200 cr or discount + mats)
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 634
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

@@ -24,6 +24,7 @@ MenuItems:
     Value: Order Construction Beacon at My Location
   Flags:
   - OverrideItemText
+  - CreatesNewWindow
   ID: 511
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu

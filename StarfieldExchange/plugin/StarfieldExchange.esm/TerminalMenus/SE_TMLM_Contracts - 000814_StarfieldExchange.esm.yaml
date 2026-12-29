@@ -13,46 +13,44 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Hub: <Token.Name=CurHubTok>  |  Active: <Token.Name=ActConStateTok> (<Token.Name=ActConQty>x <Token.Name=ActConGood> -> <Token.Name=ActConDest>, +<Token.Name=ActConBonus> cr, <Token.Name=ActConHours>h)
-      1. Haul <Token.Name=C0Qty>x <Token.Name=C0Good> -> <Token.Name=C0Dest> | +<Token.Name=C0Bonus> cr (72h)
-      2. Haul <Token.Name=C1Qty>x <Token.Name=C1Good> -> <Token.Name=C1Dest> | +<Token.Name=C1Bonus> cr (72h)
-      3. Haul <Token.Name=C2Qty>x <Token.Name=C2Good> -> <Token.Name=C2Dest> | +<Token.Name=C2Bonus> cr (72h)
+      Hub: <Token.Name=CurHubTok>  |  Active: <Token.Name=ActConStateTok> (<Token.Name=ActConHours>h left)
+      Select any contract row below to accept, deliver, refresh, or abandon  (Tap TAB = Back).
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Deliver Active Contract Here
+    Value: '<b><font color="#86EFAC">Deliver Active Contract Here</font></b>  |  <Token.Name=ActConQty>x <Token.Name=ActConGood> -> <font color="#7DD3FC"><Token.Name=ActConDest></font> (<font color="#FDE047">+<Token.Name=ActConBonus> cr</font>)'
   ID: 501
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Accept Contract #1'
+    Value: '<b>Accept #1:</b>  Haul <Token.Name=C0Qty>x <Token.Name=C0Good> -> <font color="#7DD3FC"><Token.Name=C0Dest></font>  |  Bonus: <font color="#FDE047">+<Token.Name=C0Bonus> cr</font> (72h)'
   ID: 502
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Accept Contract #2'
+    Value: '<b>Accept #2:</b>  Haul <Token.Name=C1Qty>x <Token.Name=C1Good> -> <font color="#7DD3FC"><Token.Name=C1Dest></font>  |  Bonus: <font color="#FDE047">+<Token.Name=C1Bonus> cr</font> (72h)'
   ID: 503
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Accept Contract #3'
+    Value: '<b>Accept #3:</b>  Haul <Token.Name=C2Qty>x <Token.Name=C2Good> -> <font color="#7DD3FC"><Token.Name=C2Dest></font>  |  Bonus: <font color="#FDE047">+<Token.Name=C2Bonus> cr</font> (72h)'
   ID: 504
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Refresh Contract Board
+    Value: '<b>Refresh Contract Board</b>  |  <font color="#CBD5E1">Roll 3 new timed bulk haul contracts</font>'
   ID: 505
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Abandon Active Contract
+    Value: '<b><font color="#FCA5A5">Abandon Active Contract</font></b>  |  <font color="#CBD5E1">Cancel current delivery obligation</font>'
   ID: 506
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
