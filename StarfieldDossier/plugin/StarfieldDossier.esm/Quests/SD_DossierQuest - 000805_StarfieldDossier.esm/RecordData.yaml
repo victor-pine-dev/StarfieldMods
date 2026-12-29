@@ -188,6 +188,9 @@ VirtualMachineAdapter:
       Name: AV_UnityCount
       Object: 219529:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: AV_Experience
+      Object: 0002C9:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: AV_ShieldMaxHealth
       Object: 05BFA8:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty

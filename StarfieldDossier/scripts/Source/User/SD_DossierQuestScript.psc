@@ -25,6 +25,7 @@ Group ActorValues
     ActorValue Property AV_SneakAttackMult Auto Const
     ActorValue Property AV_OxygenUseMult Auto Const
     ActorValue Property AV_UnityCount Auto Const
+    ActorValue Property AV_Experience Auto Const
 EndGroup
 
 Group ShipActorValues
@@ -554,7 +555,37 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p)
     EndIf
     Int totalMags = Game.QueryStat("Magazines Found")
 
-    t.AddTextReplacementValue("Level", p.GetLevel())
+    Int lvl = p.GetLevel()
+    Int xpThis = Game.GetXPForLevel(lvl)
+    Int xpNext = Game.GetXPForLevel(lvl + 1)
+    Int xpSpan = xpNext - xpThis
+    If xpSpan < 1
+        xpSpan = 1
+    EndIf
+    Int rawXP = 0
+    If AV_Experience != None
+        rawXP = p.GetValue(AV_Experience) as Int
+    EndIf
+    Int xpInLevel = rawXP
+    If xpThis > 0 && rawXP >= xpThis && rawXP < xpNext
+        xpInLevel = rawXP - xpThis
+    EndIf
+    If xpInLevel < 0
+        xpInLevel = 0
+    ElseIf xpInLevel > xpSpan
+        xpInLevel = xpSpan
+    EndIf
+    Int xpToNext = xpSpan - xpInLevel
+    If xpToNext < 0
+        xpToNext = 0
+    EndIf
+    Int xpPct = (xpInLevel * 100) / xpSpan
+
+    t.AddTextReplacementValue("Level", lvl)
+    t.AddTextReplacementValue("XPCur", xpInLevel)
+    t.AddTextReplacementValue("XPSpan", xpSpan)
+    t.AddTextReplacementValue("XPToNext", xpToNext)
+    t.AddTextReplacementValue("XPPct", xpPct)
     t.AddTextReplacementValue("NGPlus", ng)
     t.AddTextReplacementValue("Credits", credits)
     t.AddTextReplacementValue("TotalMags", totalMags)
