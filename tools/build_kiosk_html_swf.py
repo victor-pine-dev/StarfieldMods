@@ -11,18 +11,18 @@ or other menus, zero Bethesda binaries stored in git):
      - KioskBodyTextEntry.SetData (+1 B): Enable Scaleform HTML colors in Kiosk body text.
      - GenesisTerminalShared [static].SetAndScaleTextfieldText (+1 B): Enable Scaleform
        HTML colors inside clickable Kiosk button rows.
-     - KioskView.SetData (0 B): Force 1,104+ px wide KioskButtonListLongEntry table rows.
+     - KioskView.SetData (0 B): Force 1,036 px wide KioskButtonListLongEntry table rows.
      - KioskView.SetBodyText (+11 B, branches adjusted): Set tf.width = PageContentMask.width
        dynamically so text wraps cleanly inside BOTH the narrow left column (2-col pages)
        and the full-width centered document pane (read-only pages).
+     - KioskButtonListEntry.Label (0 B): Override DEFAULT_TEXT_SIZE (34 -> 25 px) for crisp rows.
 
   2) 2-Column Mission-Board Split-Pane Geometry (1920x1080 stage):
      - Interactive pages (Frame 1 ShowBodyText / Short):
-       LEFT  (x=80..705,  625x714 px): Details, live status, wallet, news, feedback.
-       RIGHT (x=735..1840, 1104x714 px): Tall scrollable list of 8-9 colored clickable rows
-                                         at native 1.0x font scale (no font squishing).
+       LEFT  (x=88..727,  639x714 px, 595 px text @ 26 px, 6 px leading): Details & live status.
+       RIGHT (x=758..1794, 1,036x68 px buttons @ 25 px, 26 px symmetrical padding).
      - Read-only doc pages (Frame 2 ShowLargeBodyText / Long):
-       Full-width 1,390x650 px centered at x=236 (pixel-aligned with vanilla).
+       Full-width 1,390x650 px centered at x=236 (@ 26 px).
 
 Self-verifies all outer SWF tags, every modified DefineSprite inner tag stream to exact EOF,
 and re-parses the patched DoABC bytecode + branch targets before writing.
@@ -617,13 +617,49 @@ def build_body_width_replacement(label: str, info: dict, ss_info: dict, multinam
     return info["cl_start"], info["code_end"], repl, delta
 
 
+def build_button_default_size_replacement(label: str, info: dict, multinames, target_size: int = 25):
+    """Replace `getlocal_0; getproperty DEFAULT_TEXT_SIZE` with `pushbyte <target_size>` (0 B delta)."""
+    code = info["code"]
+    ops = decode_avm2_ops(code, multinames)
+    hits = []
+    for i in range(len(ops) - 2):
+        s0, _e0, op0, _a0 = ops[i]
+        _s1, e1, op1, a1 = ops[i + 1]
+        _s2, _e2, op2, a2 = ops[i + 2]
+        if (
+            op0 == 0xD0
+            and op1 == 0x66
+            and a1[0].endswith("DEFAULT_TEXT_SIZE")
+            and op2 == 0x4F
+            and a2[0].endswith("SetAndScaleTextfieldText")
+            and a2[1] == 3
+        ):
+            hits.append((s0, e1))
+    if len(hits) != 1:
+        raise RuntimeError(f"{label}: expected 1 DEFAULT_TEXT_SIZE before SetAndScaleTextfieldText(3), found {len(hits)}")
+    s, e = hits[0]
+    span = e - s
+    if span < 2:
+        raise RuntimeError(f"{label}: byte span {span} too small for pushbyte")
+    for bs, be, bop, bargs in ops:
+        if bop in BRANCH_OPS:
+            tgt = be + bargs[0]
+            if (bs < s < tgt) or (tgt <= e < bs):
+                raise RuntimeError(f"{label}: branch at {bs} -> {tgt} crosses patch span [{s}:{e}]")
+    repl = bytes((0x24, target_size)) + (b"\x02" * (span - 2))
+    new_code = code[:s] + repl + code[e:]
+    assert len(new_code) == len(code)
+    return info["code_start"], info["code_end"], new_code, 0
+
+
 def patch_abc(abc: bytes):
     _strings, multinames, bodies = parse_abc_methods(abc)
     t_body = bodies.get("KioskBodyTextEntry.SetData")
     t_btn = bodies.get("GenesisTerminalShared [static].SetAndScaleTextfieldText")
     t_kv = bodies.get("KioskView.SetData")
     t_sbt = bodies.get("KioskView.SetBodyText")
-    if not (t_body and t_btn and t_kv and t_sbt):
+    t_lbl = bodies.get("KioskButtonListEntry.Label")
+    if not (t_body and t_btn and t_kv and t_sbt and t_lbl):
         raise RuntimeError("Missing expected Kiosk ABC method(s) in DoABC tag!")
 
     edits = [
@@ -631,6 +667,7 @@ def patch_abc(abc: bytes):
         ("GenesisTerminalShared.SetAndScaleTextfieldText (row HTML)", *build_settext_html_replacement("SetAndScaleTextfieldText", t_btn, multinames)),
         ("KioskView.SetData (wide table rows)", *build_long_entry_replacement("KioskView.SetData", t_kv, multinames)),
         ("KioskView.SetBodyText (dynamic TextField width)", *build_body_width_replacement("KioskView.SetBodyText", t_sbt, t_btn, multinames)),
+        ("KioskButtonListEntry.Label (DEFAULT_TEXT_SIZE=25)", *build_button_default_size_replacement("KioskButtonListEntry.Label", t_lbl, multinames, 25)),
     ]
     edits.sort(key=lambda x: x[1], reverse=True)
     buf = bytearray(abc)
@@ -651,6 +688,12 @@ def patch_abc(abc: bytes):
     kv_ops = decode_avm2_ops(p_bodies["KioskView.SetData"]["code"], p_mns)
     assert not any(op == 0x66 and a[0].endswith("bUseKioskLongEntry") for _, _, op, a in kv_ops), \
         "Post-check failed: KioskView.SetData still branches on bUseKioskLongEntry"
+
+    lbl_ops = decode_avm2_ops(p_bodies["KioskButtonListEntry.Label"]["code"], p_mns)
+    assert not any(op == 0x66 and a[0].endswith("DEFAULT_TEXT_SIZE") for _, _, op, a in lbl_ops), \
+        "Post-check failed: KioskButtonListEntry.Label still references DEFAULT_TEXT_SIZE"
+    assert any(op == 0x24 and a == (25,) for _, _, op, a in lbl_ops), \
+        "Post-check failed: KioskButtonListEntry.Label missing pushbyte 25"
 
     # Verify EVERY branch target in KioskView.SetBodyText lands on a real instruction start!
     sbt_ops = decode_avm2_ops(p_bodies["KioskView.SetBodyText"]["code"], p_mns)
@@ -684,19 +727,19 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
     rules = {
         74: {  # KioskView
             1: {
-                5: (1.0, 1.0, 735.0, 165.0),   # Right: KioskButtonListContainer_mc
-                7: (1.0, 1.0, 80.0, 165.0),    # Left:  PageContents_mc
+                5: (1.0, 1.0, 748.0, 165.0),   # Right: KioskButtonListContainer_mc
+                7: (1.0, 1.0, 88.0, 165.0),    # Left:  PageContents_mc
             },
             3: {
-                5: (1.0, 1.0, 408.0, 180.0),   # HideBodyText: centered list
+                5: (1.0, 1.0, 432.0, 180.0),   # HideBodyText: centered list
             },
         },
         73: {  # PageContents_36
             1: {
-                1: (0.43, 1.85, 0.0, 0.0),     # bg panel -> 625 x 714 px
-                3: (0.415, 0.96, 24.0, 30.0),  # mask     -> 577 x 635 px
-                5: (1.0, 1.0, 24.0, 30.0),     # content origin
-                9: (1.0, 1.0, 440.0, 675.0),   # page dots
+                1: (0.440, 1.85, 0.0, 0.0),    # bg panel -> 639 x 714 px
+                3: (0.428, 0.98, 22.0, 26.0),  # mask     -> 595 x 648 px
+                5: (1.0, 1.0, 22.0, 26.0),     # content origin
+                9: (1.0, 1.0, 450.0, 675.0),   # page dots
             },
         },
         67: {  # KioskButtonListContainer_30
@@ -705,22 +748,27 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
         },
         66: {  # KioskButtonList
             1: {
-                1: (0.76, 2.13, 0.0, 0.0),      # mask   -> 1104 x 714 px
-                2: (3.43, 25.48, 10.0, 0.0),    # border -> 1100 x 714 px (8-9 rows!)
+                1: (0.725, 2.13, 0.0, 0.0),     # mask   -> 1053 x 714 px
+                2: (3.24, 25.48, 10.0, 0.0),    # border -> 1043 x 714 px
                 5: (1.0, 1.035, 0.0, 0.0),      # scrollbar -> 714 px tall
             },
             2: {
-                1: (0.76, 2.13, 0.0, 0.0),
-                2: (3.43, 25.48, 10.0, 0.0),
+                1: (0.725, 2.13, 0.0, 0.0),
+                2: (3.24, 25.48, 10.0, 0.0),
             },
         },
-        33: {  # KioskButtonListLongEntry
+        33: {  # KioskButtonListLongEntry (1,036 x 68 px buttons)
             1: {
-                1: (3.68, 0.815216, 0.0, 0.0),
-                3: (1.53, 1.0, 0.0, 0.0),
-                5: (1.53, 1.0, 0.0, 0.0),
-                7: (1.53, 1.0, 0.0, 0.0),
-                12: (1.0, 1.0, 42.0, 20.0),     # 1.0x native font scale!
+                1: (3.4533, 0.739130, 0.0, 0.0),
+                3: (1.4349, 0.906667, 0.0, 0.0),
+                5: (1.4349, 0.906667, 0.0, 0.0),
+                7: (1.4349, 0.906667, 0.0, 0.0),
+                12: (1.0, 1.0, 26.0, 19.0),     # 26 px left padding, vertically centered
+            },
+        },
+        32: {  # Label_mc (remove vanilla +37.6 px offset so padding is symmetrical)
+            1: {
+                1: (1.0, 1.0, 0.0, 0.0),
             },
         },
     }
@@ -761,15 +809,103 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
     return rebuilt
 
 
-def rewrite_edittext_31(td: bytes) -> bytes:
-    """Replace DefineEditText 31 RECT with (-2, 1020, -2, 36) keeping all other fields intact."""
+def parse_edittext_offsets(td: bytes):
+    """Parse DefineEditText field offsets and values for safe surgical rewriting."""
     cid = struct.unpack_from("<H", td, 0)[0]
-    assert cid == 31
     br = BitReader(td, 2)
     br.skip_rect()
-    rest = td[br.byte:]
-    rebuilt = td[:2] + encode_rect(-2.0, 1020.0, -2.0, 36.0) + rest
-    print(f"  EditText 31: RECT resized to 1022x38 px (delta={len(rebuilt) - len(td):+d} B)")
+    rect_end = br.byte
+    p = rect_end
+    f1, f2 = td[p], td[p + 1]
+    p += 2
+    has_text = bool(f1 & 0x80)
+    has_color = bool(f1 & 0x04)
+    has_max = bool(f1 & 0x02)
+    has_font = bool(f1 & 0x01)
+    has_fc = bool(f2 & 0x80)
+    has_layout = bool(f2 & 0x20)
+    if has_font:
+        p += 2
+    if has_fc:
+        p = td.index(b"\x00", p) + 1
+    fh_off = None
+    fh_val = None
+    if has_font or has_fc:
+        fh_off = p
+        fh_val = struct.unpack_from("<H", td, p)[0]
+        p += 2
+    if has_color:
+        p += 4
+    if has_max:
+        p += 2
+    leading_off = None
+    leading_val = None
+    if has_layout:
+        # align(1) + leftMargin(2) + rightMargin(2) + indent(2) + leading(2)
+        leading_off = p + 7
+        leading_val = struct.unpack_from("<h", td, leading_off)[0]
+        p += 9
+    p = td.index(b"\x00", p) + 1  # VariableName
+    init_off = None
+    init_end = None
+    init_text = None
+    if has_text:
+        init_off = p
+        init_end = td.index(b"\x00", p)
+        init_text = td[init_off:init_end].decode("latin1")
+    return {
+        "cid": cid,
+        "rect_end": rect_end,
+        "fh_off": fh_off,
+        "fh_val": fh_val,
+        "leading_off": leading_off,
+        "leading_val": leading_val,
+        "init_off": init_off,
+        "init_end": init_end,
+        "init_text": init_text,
+    }
+
+
+def rewrite_edittext(td: bytes) -> bytes:
+    """Tune font sizes, leading, and button row RECT for DefineEditText 31 and 34."""
+    info = parse_edittext_offsets(td)
+    cid = info["cid"]
+    if cid == 31:
+        new_rect = encode_rect(-2.0, 984.0, -2.0, 32.0)
+        target_px = 25
+        target_leading_twips = None
+    elif cid == 34:
+        new_rect = td[2:info["rect_end"]]
+        target_px = 26
+        target_leading_twips = 120  # 6.0 px leading
+    else:
+        raise RuntimeError(f"Unexpected DefineEditText cid={cid}")
+
+    assert info["fh_off"] is not None, f"EditText {cid}: missing FontHeight field"
+    assert info["init_text"] is not None and 'size="34"' in info["init_text"], \
+        f"EditText {cid}: expected size=\"34\" in InitialText, got {info['init_text']!r}"
+
+    rest = bytearray(td[info["rect_end"]:])
+    base = info["rect_end"]
+    struct.pack_into("<H", rest, info["fh_off"] - base, target_px * 20)
+    if target_leading_twips is not None:
+        assert info["leading_off"] is not None, f"EditText {cid}: missing Layout leading field"
+        struct.pack_into("<h", rest, info["leading_off"] - base, target_leading_twips)
+
+    new_init = info["init_text"].replace('size="34"', f'size="{target_px}"').encode("latin1")
+    i0 = info["init_off"] - base
+    i1 = info["init_end"] - base
+    rest[i0:i1] = new_init
+
+    rebuilt = td[:2] + new_rect + bytes(rest)
+    v = parse_edittext_offsets(rebuilt)
+    assert v["fh_val"] == target_px * 20, f"Verify failed: EditText {cid} FontHeight={v['fh_val']}"
+    assert f'size="{target_px}"' in v["init_text"], f"Verify failed: EditText {cid} InitText={v['init_text']!r}"
+    if target_leading_twips is not None:
+        assert v["leading_val"] == target_leading_twips, f"Verify failed: EditText {cid} leading={v['leading_val']}"
+    lead_note = f", leading={target_leading_twips / 20:.1f} px" if target_leading_twips is not None else ""
+    rect_note = "RECT=986x34 px, " if cid == 31 else "RECT=dynamic, "
+    print(f"  EditText {cid}: {rect_note}font={target_px} px{lead_note} (delta={len(rebuilt) - len(td):+d} B)")
     return rebuilt
 
 
@@ -827,9 +963,10 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
     tags = parse_tags(body, prefix_len)
     out = bytearray(body[:prefix_len])
     patched_abc = False
-    target_sprites = {74, 73, 67, 66, 33}
+    target_sprites = {74, 73, 67, 66, 33, 32}
     patched_sprites = set()
-    patched_et31 = False
+    target_ets = {31, 34}
+    patched_ets = set()
 
     print("Applying dynamic DoABC patches:")
     for tt, is_long, td in tags:
@@ -838,9 +975,13 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
             new_abc, _delta = patch_abc(td[z + 1:])
             out.extend(encode_tag(tt, td[:z + 1] + new_abc, force_long=True))
             patched_abc = True
-        elif tt == 37 and struct.unpack_from("<H", td, 0)[0] == 31:
-            out.extend(encode_tag(tt, rewrite_edittext_31(td)))
-            patched_et31 = True
+        elif tt == 37:
+            cid = struct.unpack_from("<H", td, 0)[0]
+            if cid in target_ets:
+                out.extend(encode_tag(tt, rewrite_edittext(td)))
+                patched_ets.add(cid)
+            else:
+                out.extend(encode_tag(tt, td, force_long=is_long))
         elif tt == 39:
             sid = struct.unpack_from("<H", td, 0)[0]
             if sid in target_sprites:
@@ -852,7 +993,7 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
             out.extend(encode_tag(tt, td, force_long=is_long))
 
     assert patched_abc, "DoABC tag not patched!"
-    assert patched_et31, "DefineEditText 31 not patched!"
+    assert patched_ets == target_ets, f"Missing EditTexts: {target_ets - patched_ets}"
     assert patched_sprites == target_sprites, f"Missing sprites: {target_sprites - patched_sprites}"
 
     patched_body = bytes(out)

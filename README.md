@@ -27,9 +27,9 @@ python .\tools\build_kiosk_html_swf.py
 ```
 
 The script dynamically parses `DoABC` in `Starfield - Interface.ba2` (surviving minor game updates) and transforms Kiosk interactive screens into a **2-column Mission-Board split-pane layout**:
-- **Left column (`625 × 714 px`):** Details, live status, wallet, news, and feedback.
-- **Right column (`1,104 × 714 px`):** Tall scrollable list of **8–9 color-coded clickable rows** at native `1.0×` font scale.
-- **Read-only full-page docs** (`Core Stats`, `Traits`, `Magazines`, `Factions`, `Career`, etc.) stay centered at full `1,390 px` width.
+- **Left column (`639 × 714 px`, `595 px` text @ `26 px`):** Details, live status, wallet, news, and feedback.
+- **Right column (`1,036 × 68 px` buttons @ `25 px`):** Tall scrollable list of color-coded clickable rows with symmetrical `26 px` padding and balanced outer margins.
+- **Read-only full-page docs** (`Core Stats`, `Traits`, `Magazines`, `Factions`, `Career`, etc.) stay centered at full `1,390 px` width (`26 px` font).
 
 It enables real `<b>`/`<font color="#...">` HTML colors in both body text and button rows, dynamically sets `TextField.width = PageContentMask.width`, and self-verifies all outer SWF tags, every modified `DefineSprite` inner tag stream, and all patched AVM2 bytecode/branches before writing. Zero Bethesda binaries are stored in git, and zero changes are made to `ButtonClips.swf` or other menus.
 
