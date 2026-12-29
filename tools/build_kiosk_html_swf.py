@@ -728,18 +728,17 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
         74: {  # KioskView
             1: {
                 5: (1.0, 1.0, 748.0, 165.0),   # Right: KioskButtonListContainer_mc
-                7: (1.0, 1.0, 88.0, 165.0),    # Left:  PageContents_mc
+                7: (1.0, 1.0, 75.0, 156.0),    # Left:  PageContents_mc (text edge = 75+35 = 110 px)
             },
             3: {
                 5: (1.0, 1.0, 432.0, 180.0),   # HideBodyText: centered list
             },
         },
-        73: {  # PageContents_36
+        73: {  # PageContents_36 (keep depth 5 at vanilla 35.0, 38.0 on both frames!)
             1: {
-                1: (0.440, 1.85, 0.0, 0.0),    # bg panel -> 639 x 714 px
-                3: (0.428, 0.98, 22.0, 26.0),  # mask     -> 595 x 648 px
-                5: (1.0, 1.0, 22.0, 26.0),     # content origin
-                9: (1.0, 1.0, 450.0, 675.0),   # page dots
+                1: (0.449, 1.85, 0.0, 0.0),    # bg panel -> 652 x 714 px (x = 75..727)
+                3: (0.428, 0.98, 35.0, 37.5),  # mask     -> 595 x 648 px (matches Frame 2 origin)
+                9: (1.0, 1.0, 463.0, 675.0),   # page dots
             },
         },
         67: {  # KioskButtonListContainer_30
@@ -776,7 +775,6 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
     # Extra PlaceObject2 Move tags to insert right before ShowFrame on Frame 2
     frame2_moves = {
         74: (7, (1.0, 1.0, 236.0, 156.0)),  # Full-width read-only docs centered at x=236
-        73: (5, (1.0, 1.0, 35.0, 38.0)),    # Full-width read-only doc content aligned at (35, 38)
     }
 
     sprite_rules = rules[sid]
