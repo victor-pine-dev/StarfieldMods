@@ -20,55 +20,55 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Toggle Auto-Match Site Console to Hired Faction (ON / OFF)
+    Value: '<b>Toggle Auto-Match Site Console Theme</b>  |  <Token.Name=AutoMatchTok>'
   ID: 901
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Constellation (Navy & Gold)'
+    Value: '<b>Theme: Constellation</b>  |  <font color="#FDE047">Navy & Gold</font>'
   ID: 911
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: United Colonies (Blue & Silver)'
+    Value: '<b>Theme: United Colonies</b>  |  <font color="#7DD3FC">Blue & Silver</font>'
   ID: 912
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Ryujin Industries (Crimson & Dark)'
+    Value: '<b>Theme: Ryujin Industries</b>  |  <font color="#FCA5A5">Crimson & Dark</font>'
   ID: 913
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Freestar Collective (Warm Amber)'
+    Value: '<b>Theme: Freestar Collective</b>  |  <font color="#FDE047">Warm Amber</font>'
   ID: 914
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: NASA (Classic Aerospace)'
+    Value: '<b>Theme: NASA</b>  |  <font color="#CBD5E1">Classic Aerospace</font>'
   ID: 915
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Crimson Fleet (Dark Red & Black)'
+    Value: '<b>Theme: Crimson Fleet</b>  |  <font color="#FCA5A5">Dark Red & Black</font>'
   ID: 916
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Slayton Aerospace (Corporate Teal)'
+    Value: '<b>Theme: Slayton Aerospace</b>  |  <font color="#86EFAC">Corporate Teal</font>'
   ID: 917
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Switch to Classic MessageBox Popup Mode
+    Value: '<b>Switch to Classic MessageBox Popup Mode</b>  |  <font color="#CBD5E1">Lightweight popup fallback</font>'
   ID: 920
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

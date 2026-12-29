@@ -13,14 +13,13 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Cost: 7,500 cr OR 3,000 cr + 20 Iron, 20 Aluminum, 10 Zero Wire (2 Workers + 2 Guards)
-      - Independent (Constellation OS)  |  UC Security (UC OS)
-      - Freestar Deputies (Freestar OS)  |  Homestead Farmers / L.I.S.T. (NASA OS)
+      Cost: 7,500 cr OR 3,000 cr + 20 Fe, 20 Al, 10 ZW (spawns 2 Workers + 2 Guards & starts 24h income!)
+      Pick a faction crew below (also unlocks +2% Exchange Charter bonus per site).
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Independent Colonists (Constellation Theme)
+    Value: '<b>Independent Colonists</b>  |  <font color="#FDE047">Constellation Theme</font>  |  <font color="#CBD5E1">2 Workers + 2 Guards</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -30,7 +29,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: UC Security (United Colonies Theme)
+    Value: '<b>UC Security</b>  |  <font color="#7DD3FC">United Colonies Theme</font>  |  <font color="#CBD5E1">2 Workers + 2 Guards</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -40,7 +39,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Freestar Deputies (Freestar Collective Theme)
+    Value: '<b>Freestar Deputies</b>  |  <font color="#FDE047">Freestar Collective Theme</font>  |  <font color="#CBD5E1">2 Workers + 2 Guards</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -50,7 +49,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Homestead Farmers / L.I.S.T. (NASA Theme)
+    Value: '<b>Homestead Farmers (L.I.S.T.)</b>  |  <font color="#86EFAC">NASA Theme</font>  |  <font color="#CBD5E1">2 Workers + 2 Guards</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow

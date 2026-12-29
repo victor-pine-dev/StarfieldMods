@@ -14,38 +14,36 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)  |  Credits: <Token.Name=PlayCr> cr
-      - Move Console Here: Places console + Yield Locker in front of you (100m range).
-      - Assign Staff Zone: Stand inside any building/yard to station crew there.
-      - Restoration Relay: Claim another cleared abandoned outpost or mine (1,500 cr).
+      Relocate consoles, station workers inside buildings, or order extra Restoration Relays.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Move Nearest Console Here
+    Value: '<b>Move Nearest Console Here</b>  |  <font color="#CBD5E1">Places console + Yield Locker in front of you (100m range)</font>'
   ID: 401
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Move Workers Inside This Building / Work Zone
+    Value: '<b>Move Workers Inside This Building</b>  |  <font color="#CBD5E1">Station workers at your current zone</font>'
   ID: 402
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Move All Staff (Workers + Guards) Here
+    Value: '<b>Move All Staff (Workers + Guards) Here</b>  |  <font color="#CBD5E1">Station entire crew here</font>'
   ID: 403
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Reset All Staff Back to Console
+    Value: '<b>Reset All Staff Back to Console</b>  |  <font color="#CBD5E1">Return crew to main anchor</font>'
   ID: 404
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Order Extra Restoration Relay (1,500 cr)
+    Value: '<b>Order Extra Restoration Relay</b>  |  <font color="#FDE047">1,500 cr</font>  |  <font color="#CBD5E1">Claim another cleared POI</font>'
   ID: 405
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

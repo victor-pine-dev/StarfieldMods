@@ -854,6 +854,49 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("StatCreatures", Game.QueryStat("Creatures Killed"))
     t.AddTextReplacementValue("StatInorg", Game.QueryStat("Inorganic Resources Gathered"))
     t.AddTextReplacementValue("StatOrg", Game.QueryStat("Organic Resources Gathered"))
+
+    ; Cross-Mod Empire & Exchange Summary (zero hard dependency)
+    Int empSites = 0
+    Int empGrowth = 0
+    If Game.IsPluginInstalled("FrontierRestoration.esm")
+        GlobalVariable gSites = Game.GetFormFromFile(0x000906, "FrontierRestoration.esm") as GlobalVariable
+        GlobalVariable gGrow = Game.GetFormFromFile(0x000908, "FrontierRestoration.esm") as GlobalVariable
+        If gSites != None
+            empSites = gSites.GetValueInt()
+        EndIf
+        If gGrow != None
+            empGrowth = gGrow.GetValueInt()
+        EndIf
+    EndIf
+    t.AddTextReplacementValue("EmpSites", empSites)
+    t.AddTextReplacementValue("EmpGrowth", empGrowth)
+
+    Int exRankLv = 0
+    Int exProfit = 0
+    Int exTrades = 0
+    Int exContracts = 0
+    If Game.IsPluginInstalled("StarfieldExchange.esm")
+        GlobalVariable gRank = Game.GetFormFromFile(0x000890, "StarfieldExchange.esm") as GlobalVariable
+        GlobalVariable gProf = Game.GetFormFromFile(0x000891, "StarfieldExchange.esm") as GlobalVariable
+        GlobalVariable gTrades = Game.GetFormFromFile(0x000892, "StarfieldExchange.esm") as GlobalVariable
+        GlobalVariable gCon = Game.GetFormFromFile(0x000893, "StarfieldExchange.esm") as GlobalVariable
+        If gRank != None
+            exRankLv = gRank.GetValueInt() + 1
+        EndIf
+        If gProf != None
+            exProfit = gProf.GetValueInt()
+        EndIf
+        If gTrades != None
+            exTrades = gTrades.GetValueInt()
+        EndIf
+        If gCon != None
+            exContracts = gCon.GetValueInt()
+        EndIf
+    EndIf
+    t.AddTextReplacementValue("ExRankLv", exRankLv)
+    t.AddTextReplacementValue("ExProfit", exProfit)
+    t.AddTextReplacementValue("ExTrades", exTrades)
+    t.AddTextReplacementValue("ExContracts", exContracts)
 EndFunction
 
 Function SetFactionStatusToken(ObjectReference t, Actor p, String asToken, Faction akFac, Perk akPerk)

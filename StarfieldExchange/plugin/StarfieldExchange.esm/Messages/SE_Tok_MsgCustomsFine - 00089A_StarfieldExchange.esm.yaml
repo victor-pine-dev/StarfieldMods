@@ -1,0 +1,11 @@
+FormKey: 00089A:StarfieldExchange.esm
+EditorID: SE_Tok_MsgCustomsFine
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<b><font color="#DC2626">CUSTOMS INTERCEPTION! Contraband clearance fine deducted from payout.</font></b>'
+Name:
+  TargetLanguage: English
+  Value: '<b><font color="#DC2626">CUSTOMS INTERCEPTION! Contraband clearance fine deducted from payout.</font></b>'
+Flags: []
+BNAM: 4294967295

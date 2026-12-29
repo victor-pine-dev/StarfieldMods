@@ -13,14 +13,13 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Cost: 5,000 cr OR 2,000 cr + 15 Iron, 15 Aluminum, 8 Zero Wire (unlocks Modules + Locker)
-      - Mining: 1,200/d + Ore  |  Salvage/Trade: 1,800/d + Meds/Ammo
-      - Research: 1,400/d + Components  |  Agri-Farm: 1,300/d + Organics/Food
+      Cost: 5,000 cr OR 2,000 cr + 15 Fe, 15 Al, 8 ZW (unlocks Modules, Yield Locker & Exchange synergy)
+      Pick a specialization row below to proceed to Checkout.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Mining Operation (1,200 cr/day + Ore)
+    Value: '<b>Mining Operation</b>  |  <font color="#FDE047">1,200 cr/day</font> + Ore  |  <font color="#86EFAC">Exchange: +4% Ore/Metals</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -30,7 +29,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Salvage & Trade Depot (1,800 cr/day + Meds/Ammo)
+    Value: '<b>Salvage & Trade Depot</b>  |  <font color="#FDE047">1,800 cr/day</font> + Meds/Ammo  |  <font color="#86EFAC">Exchange: -1% Broker Fee</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -40,7 +39,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Research Outpost (1,400 cr/day + Components)
+    Value: '<b>Research Outpost</b>  |  <font color="#FDE047">1,400 cr/day</font> + Components  |  <font color="#86EFAC">Exchange: +4% Tech/Med</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -50,7 +49,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Agri-Farm (1,300 cr/day + Organics/Food)
+    Value: '<b>Agri-Farm</b>  |  <font color="#FDE047">1,300 cr/day</font> + Organics/Food  |  <font color="#86EFAC">Exchange: +4% Provisions/Spirits</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow

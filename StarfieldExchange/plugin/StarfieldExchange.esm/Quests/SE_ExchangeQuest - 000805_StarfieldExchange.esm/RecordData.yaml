@@ -6,6 +6,42 @@ VirtualMachineAdapter:
   - Name: SE_ExchangeQuestScript
     Properties:
     - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Global_TraderRank
+      Object: 000890:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Global_NetProfit
+      Object: 000891:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Global_TotalTrades
+      Object: 000892:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Global_ContractsDone
+      Object: 000893:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RiskOn
+      Object: 000894:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RiskOff
+      Object: 000895:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_CharterNone
+      Object: 000896:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_CharterActive
+      Object: 000897:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RoleSynNone
+      Object: 000898:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRiskToggled
+      Object: 000899:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgCustomsFine
+      Object: 00089A:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgPirateCut
+      Object: 00089B:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: SE_ExchangeSlate
       Object: 000801:StarfieldExchange.esm
     - MutagenObjectType: ScriptObjectProperty

@@ -14,14 +14,12 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Site #<Token.Name=SiteNum> (Stage 2+)  |  Wallet: <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>
-      1. Workshop: <Token.Name=Mod1Tok>  |  2. Trade Hub: <Token.Name=Mod2Tok>
-      3. Crew Quarters: <Token.Name=Mod3Tok>  |  4. Research/Med: <Token.Name=Mod4Tok>
-      5. Hydroponics: <Token.Name=Mod5Tok>  |  6. Outdoor Farm: <Token.Name=Mod6Tok>
+      Click any module row to purchase & spawn at your feet (re-pack & reposition free forever).
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Workshop Bay (Deploy / Pack Up)
+    Value: '<b>Workshop Bay</b>  |  <Token.Name=Mod1Tok>  |  <font color="#FDE047">3,500 cr</font> <font color="#CBD5E1">(1,500 + mats)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -31,7 +29,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Trade & Yield Hub (Deploy / Pack Up)
+    Value: '<b>Trade & Yield Hub</b>  |  <Token.Name=Mod2Tok>  |  <font color="#FDE047">3,000 cr</font> <font color="#CBD5E1">(1,200 + mats)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -41,7 +39,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Crew Quarters (Deploy / Pack Up)
+    Value: '<b>Crew Quarters</b>  |  <Token.Name=Mod3Tok>  |  <font color="#FDE047">2,500 cr</font> <font color="#CBD5E1">(1,000 + mats)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -51,7 +49,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Research & Med Bay (Deploy / Pack Up)
+    Value: '<b>Research & Med Bay</b>  |  <Token.Name=Mod4Tok>  |  <font color="#FDE047">3,500 cr</font> <font color="#CBD5E1">(1,500 + mats)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -61,7 +59,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Hydroponics Bay - Indoor (Deploy / Pack Up)
+    Value: '<b>Hydroponics Bay (Indoor)</b>  |  <Token.Name=Mod5Tok>  |  <font color="#FDE047">3,000 cr</font> <font color="#CBD5E1">(1,200 + mats)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -71,7 +69,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Outdoor Farm Plots & Greenhouse (Deploy / Pack Up)
+    Value: '<b>Outdoor Farm & Greenhouse</b>  |  <Token.Name=Mod6Tok>  |  <font color="#FDE047">3,500 cr</font> <font color="#CBD5E1">(1,500 + mats)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow

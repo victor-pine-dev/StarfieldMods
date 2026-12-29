@@ -125,6 +125,12 @@ Group StatusTokens
     Message Property FR_Tok_ThemeSlayton Auto Const
 EndGroup
 
+Group EmpireGlobals
+    GlobalVariable Property FR_Global_ActiveSites Auto Const
+    GlobalVariable Property FR_Global_RoleMask Auto Const
+    GlobalVariable Property FR_Global_TotalGrowth Auto Const
+EndGroup
+
 Bool bStarterKitGranted = false
 Bool bMapTrackingHidden = false
 Int NextSiteNumber = 0
@@ -198,6 +204,7 @@ Event OnQuestInit()
     RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
     EnsureStarterKit()
     SyncMapTracking()
+    SyncEmpireGlobals()
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
@@ -206,6 +213,7 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     EnsureInitialized()
     EnsureStarterKit()
     SyncMapTracking()
+    SyncEmpireGlobals()
     RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
     If HiddenTerminalRef != None
         UnregisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
@@ -361,6 +369,62 @@ EndFunction
 ; Site Registry
 ; ============================================================================
 
+Function SyncEmpireGlobals()
+    EnsureInitialized()
+    Int opSites = 0
+    Int totalGrowth = 0
+    Bool hasR1 = false
+    Bool hasR2 = false
+    Bool hasR3 = false
+    Bool hasR4 = false
+
+    Int i = 0
+    While i < ActiveSites.Length
+        FR_SiteConsoleScript site = ActiveSites[i]
+        If site != None
+            totalGrowth += site.GetGrowthLevel()
+            If site.GetStage() >= 3
+                opSites += 1
+                Int r = site.GetSiteRole()
+                If r == 1
+                    hasR1 = true
+                ElseIf r == 2
+                    hasR2 = true
+                ElseIf r == 3
+                    hasR3 = true
+                ElseIf r == 4
+                    hasR4 = true
+                EndIf
+            EndIf
+        EndIf
+        i += 1
+    EndWhile
+
+    Int roleMask = 0
+    If hasR1
+        roleMask += 1
+    EndIf
+    If hasR2
+        roleMask += 2
+    EndIf
+    If hasR3
+        roleMask += 4
+    EndIf
+    If hasR4
+        roleMask += 8
+    EndIf
+
+    If FR_Global_ActiveSites != None
+        FR_Global_ActiveSites.SetValue(opSites as Float)
+    EndIf
+    If FR_Global_RoleMask != None
+        FR_Global_RoleMask.SetValue(roleMask as Float)
+    EndIf
+    If FR_Global_TotalGrowth != None
+        FR_Global_TotalGrowth.SetValue(totalGrowth as Float)
+    EndIf
+EndFunction
+
 Function RegisterSite(FR_SiteConsoleScript akSite)
     EnsureInitialized()
     If akSite == None
@@ -377,6 +441,7 @@ Function RegisterSite(FR_SiteConsoleScript akSite)
 
     LastActiveSite = akSite
     SyncMapTracking()
+    SyncEmpireGlobals()
 EndFunction
 
 Function UnregisterSite(FR_SiteConsoleScript akSite)
@@ -395,6 +460,7 @@ Function UnregisterSite(FR_SiteConsoleScript akSite)
     EndIf
 
     SyncMapTracking()
+    SyncEmpireGlobals()
 EndFunction
 
 FR_SiteConsoleScript Function FindNearestSite(ObjectReference akOrigin, Float afMaxRadius = 60.0)
@@ -1129,6 +1195,7 @@ EndFunction
 
 Function PopulateSubpageTokens(ObjectReference t, Actor p)
     EnsureInitialized()
+    SyncEmpireGlobals()
     If t == None || p == None
         Return
     EndIf
@@ -1584,6 +1651,7 @@ Function ExecutePendingCheckout(ObjectReference t, Actor p, Bool abUseDiscount)
     EndIf
 
     SetTokenDataSafe(t, "ChkMsgTok", FR_Tok_ChkSuccess)
+    SyncEmpireGlobals()
     PopulateAllTerminalTokens(t, p)
 EndFunction
 

@@ -1,0 +1,11 @@
+FormKey: 000897:StarfieldExchange.esm
+EditorID: SE_Tok_CharterActive
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<b><font color="#16A34A">ACTIVE</font></b>'
+Name:
+  TargetLanguage: English
+  Value: '<b><font color="#16A34A">ACTIVE</font></b>'
+Flags: []
+BNAM: 4294967295

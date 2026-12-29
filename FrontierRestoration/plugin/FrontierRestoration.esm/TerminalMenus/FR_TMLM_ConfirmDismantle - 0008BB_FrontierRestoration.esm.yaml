@@ -20,7 +20,7 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: YES - Dismantle This Site & Refund Restoration Relay
+    Value: '<b><font color="#FCA5A5">YES - Dismantle This Site & Refund Restoration Relay</font></b>'
   ID: 541
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

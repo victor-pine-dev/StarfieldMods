@@ -21,7 +21,7 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Wire All Pending Credits to My Account
+    Value: '<b><font color="#86EFAC">Wire All Pending Credits to My Account</font></b>  |  <font color="#FDE047"><Token.Name=TotalPendCr> cr</font> across <Token.Name=TotalSites> site(s)'
   ID: 101
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

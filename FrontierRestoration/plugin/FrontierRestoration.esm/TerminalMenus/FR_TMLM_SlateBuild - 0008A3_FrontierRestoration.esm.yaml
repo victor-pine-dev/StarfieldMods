@@ -15,13 +15,12 @@ BodyTexts:
     Value: |-
       Nearest Site: #<Token.Name=NearSiteNum> (<Token.Name=NearRoleTok>)
       <b><font color="#D97706">[ WALLET ]</font></b> Credits: <Token.Name=PlayCr> cr  |  Iron: <Token.Name=PlayFe>  |  Alum: <Token.Name=PlayAl>  |  Zero Wire: <Token.Name=PlayZW>
-      - Module Bundles (Stage 2+): Spawn instantly at your feet; move free forever.
-      - Construction Beacons (Stage 3): Workers walk over & build in 48h in-game.
+      Spawn modules at your feet (Stage 2+) or order 48h Crew Construction Beacons (Stage 3).
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Build / Pack Up Module Bundles (Instant, Stage 2+)
+    Value: '<b>Build / Pack Up Module Bundles</b>  |  <font color="#CBD5E1">Instant spawn at your feet, free reposition (Stage 2+)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -31,7 +30,7 @@ MenuItems:
     Submenu: 0008B3:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Order Construction Beacon Here (48h Crew Build, Stage 3)
+    Value: '<b>Order Construction Beacon Here</b>  |  <font color="#CBD5E1">48h crew build at this spot (Stage 3)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow

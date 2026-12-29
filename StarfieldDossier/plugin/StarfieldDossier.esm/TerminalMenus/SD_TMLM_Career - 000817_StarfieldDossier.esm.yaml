@@ -31,4 +31,8 @@ BodyTexts:
       - Creatures Killed: <Token.Name=StatCreatures>
       - Inorganic Gathered: <Token.Name=StatInorg>
       - Organic Gathered: <Token.Name=StatOrg>
+
+      <b><font color="#D97706">[ FRONTIER EMPIRE & GALACTIC EXCHANGE ]</font></b>
+      - Restored Bases: <Token.Name=EmpSites>  |  Total Crew Growth Lv: <Token.Name=EmpGrowth>
+      - Exchange Net Profit: <Token.Name=ExProfit> cr  |  Trades: <Token.Name=ExTrades>  |  Contracts: <Token.Name=ExContracts>
   UseTemplatedText: False

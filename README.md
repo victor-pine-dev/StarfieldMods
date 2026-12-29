@@ -2,33 +2,33 @@
 
 A monorepo of pure **Creation Kit + Papyrus + Spriggit YAML** mods for **Starfield** (zero SFSE / C++ required).
 
-All three mods feature Starfield's native full-screen **Terminal OS** UI with faction color themes, instant warm opening, and plain-English Field Guides.
+All three mods feature Starfield's native full-screen **Kiosk OS** UI with **7 selectable faction color themes**, **1,391 px wide color-coded table rows**, step-by-step **`TAB` Back** navigation, instant warm desktop-first opening, and cross-mod empire synergy (zero hard dependencies).
 
 ## Mods in This Repository
 
 | Mod | Version | Description |
 | --- | --- | --- |
-| [`FrontierRestoration/`](./FrontierRestoration) | v1.8.1 | Claim cleared abandoned POIs and turn them into staffed, income-generating frontier bases with autonomous crew growth, Construction Beacons, walk-and-place modules, named international staff, map markers, and native Frontier Command OS. |
-| [`StarfieldDossier/`](./StarfieldDossier) | v1.1.3 | Reusable read-only Personal Dossier OS slate showing live core stats, resistances, traits, all skill magazines, faction standings & bounties, companion affinity + live HUD toasts, ship/crew telemetry, and career totals. |
-| [`StarfieldExchange/`](./StarfieldExchange) | v1.0 | Dynamic Galactic Commodity Exchange across 8 star systems with 20 goods (12 custom bulk Trade Crates + 8 vanilla resources), live supply/demand, 24h recovery, Galactic News Events, Best Route Finder, 5 Trader Ranks, Bulk Haul Contracts, and optional `FrontierRestoration.esm` Charter bonus. |
+| [`FrontierRestoration/`](./FrontierRestoration) | v1.9 | Reclaim cleared abandoned POIs into staffed, income-generating frontier bases with autonomous crew growth, Construction Beacons, walk-and-place modules, named international staff, planet map markers, and shared Empire Globals (`ActiveSites`, `RoleMask`, `TotalGrowth`). |
+| [`StarfieldDossier/`](./StarfieldDossier) | v1.3 | Reusable read-only Personal Dossier OS slate showing live core stats, resistances, active traits, all skill magazines, faction standings & bounties, companion affinity + live HUD toasts, ship/crew telemetry, career totals, and an auto-detected **Frontier Empire & Galactic Exchange** summary. |
+| [`StarfieldExchange/`](./StarfieldExchange) | v1.3 | Dynamic Galactic Commodity Exchange across 8 star systems with 20 goods (12 custom bulk Trade Crates + 8 vanilla resources), live prices on wide table rows, **profit-per-kg** Best Routes + trip profit estimates, toggleable **Black-Market & Pirate Risk**, 5 Trader Ranks, Bulk Haul Contracts, and dynamic `FrontierRestoration.esm` **Charter (+2%/site up to +12%) & Role Synergy** bonuses. |
+
+## One-Command Build & Deploy (Windows)
+Builds the BA2-resilient custom Kiosk SWF, rebuilds & deploys all 3 `.esm` plugins via Spriggit v0.41.0 (.NET 10), compiles all 9 Papyrus `.pex` scripts, and checks `Plugins.txt`:
+
+```powershell
+.\build_all.ps1
+```
 
 ## Custom Kiosk SWF (Real HTML Colors + Wide Table Rows)
-To render real **green**, **red**, **amber**, **blue**, and **gray** Scaleform HTML tags (`<b>`, `<font color="#...">`) in both Kiosk **body text** and **clickable button rows**, and unlock full-width **1,391 px Kiosk table rows** (zero Bethesda binaries in git, zero changes to `ButtonClips.swf` or other menus), run:
+To rebuild only `Data\Interface\GenesisTerminalKiosk_AssetLibrary.swf`:
 
 ```powershell
 python .\tools\build_kiosk_html_swf.py
 ```
 
-This extracts `interface/genesisterminalkiosk_assetlibrary.swf` from your local `Starfield - Interface.ba2`, applies 3 verified surgical patches (`KioskBodyTextEntry.SetData`, `GenesisTerminalShared.SetAndScaleTextfieldText`, and `KioskView.SetData`), self-verifies all 148 SWF tags to EOF, and deploys the ~70 KB override to `Data\Interface\GenesisTerminalKiosk_AssetLibrary.swf`.
+The script dynamically parses the `DoABC` constant pool and method bodies in `Starfield - Interface.ba2` (surviving minor game updates), patches `KioskBodyTextEntry.SetData`, `GenesisTerminalShared.SetAndScaleTextfieldText`, and `KioskView.SetData` (enabling real `<b>`/`<font color="#...">` HTML colors in both body text and clickable button rows + full-width **1,391 px** table rows), and self-verifies all SWF tags & patched AVM2 bytecode before writing. Zero Bethesda binaries are stored in git, and zero changes are made to `ButtonClips.swf` or other menus.
 
-## Build & Deploy (Windows)
-Each mod includes native PowerShell scripts using **Spriggit CLI v0.41.0 (.NET 10)** and Starfield's `PapyrusCompiler.exe`:
-
-```powershell
-cd <ModName>
-.\scripts\spriggit.ps1 build
-.\scripts\compile_scripts.ps1
-```
-
-Make sure each plugin is enabled with a leading `*` in:
-`C:\Users\Stargazer\AppData\Local\Starfield\Plugins.txt`
+## Controls Inside Any Mod Terminal
+- **Tap `TAB`** — Go back one screen
+- **Hold `TAB` / `ESC`** — Close terminal completely
+- **Favorites (`1–9`)** — Instant warm reopen after first use

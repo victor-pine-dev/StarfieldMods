@@ -6,6 +6,15 @@ VirtualMachineAdapter:
   - Name: FR_ManagerQuestScript
     Properties:
     - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Global_ActiveSites
+      Object: 000906:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Global_RoleMask
+      Object: 000907:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FR_Global_TotalGrowth
+      Object: 000908:FrontierRestoration.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: Credits001
       Object: 00000F:Starfield.esm
     - MutagenObjectType: ScriptObjectProperty

@@ -15,19 +15,18 @@ BodyTexts:
     Value: |-
       Site #<Token.Name=SiteNum>  |  <Token.Name=SiteStageTok>  |  Pending: <Token.Name=SitePendCr> cr, <Token.Name=SitePendSup> crate(s)
       Wallet: <Token.Name=PlayCr> cr  |  Fe: <Token.Name=PlayFe>  |  Al: <Token.Name=PlayAl>  |  ZW: <Token.Name=PlayZW>
-      1. Clean & Secure (2,500 cr / 1,000+mats)  |  2. Role & Locker (5,000 / 2,000+mats)
-      3. Hire 2 Workers & 2 Guards (7,500 / 3,000+mats) - starts 24h income!
+      Complete Steps 1 -> 2 -> 3 to unlock modules, crew, and daily income + Exchange bonuses.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Collect Pending Credits & Supplies
+    Value: '<b><font color="#86EFAC">Collect Pending Credits & Supplies</font></b>  |  <font color="#FDE047"><Token.Name=SitePendCr> cr</font> + <Token.Name=SitePendSup> crate(s)'
   ID: 501
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Step 1: Clean Corpses & Secure Area'
+    Value: '<b>Step 1: Clean Corpses & Secure Area</b>  |  <font color="#FDE047">2,500 cr</font> <font color="#CBD5E1">or 1,000 cr + 10 Fe, 10 Al, 4 ZW</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -37,7 +36,7 @@ MenuItems:
     Submenu: 0008BA:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: 'Step 2: Choose Facility Role & Yield Locker'
+    Value: '<b>Step 2: Choose Facility Role & Yield Locker</b>  |  <font color="#FDE047">5,000 cr</font> <font color="#CBD5E1">or 2,000 cr + 15 Fe, 15 Al, 8 ZW</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -47,7 +46,7 @@ MenuItems:
     Submenu: 0008B7:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: 'Step 3: Hire 2 Workers & 2 Guards'
+    Value: '<b>Step 3: Hire 2 Workers & 2 Guards</b>  |  <font color="#FDE047">7,500 cr</font> <font color="#CBD5E1">or 3,000 cr + 20 Fe, 20 Al, 10 ZW</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow

@@ -1,0 +1,11 @@
+FormKey: 000894:StarfieldExchange.esm
+EditorID: SE_Tok_RiskOn
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<b><font color="#DC2626">ON (Customs / Pirate Risk Active)</font></b>'
+Name:
+  TargetLanguage: English
+  Value: '<b><font color="#DC2626">ON (Customs / Pirate Risk Active)</font></b>'
+Flags: []
+BNAM: 4294967295

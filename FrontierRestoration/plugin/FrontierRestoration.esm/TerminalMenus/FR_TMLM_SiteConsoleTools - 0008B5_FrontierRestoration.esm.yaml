@@ -20,31 +20,31 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Move Console Here (In Front of Me)
+    Value: '<b>Move Console Here</b>  |  <font color="#CBD5E1">Places console & Yield Locker in front of you</font>'
   ID: 531
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Snap Console to Ground (Navmesh)
+    Value: '<b>Snap Console to Ground</b>  |  <font color="#CBD5E1">Align with nearest navmesh surface</font>'
   ID: 532
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Fine-Tune Height in 3D (Opens on TAB Exit)
+    Value: '<b><font color="#7DD3FC">Fine-Tune Height in 3D</font></b>  |  <font color="#CBD5E1">Opens right after you close terminal</font>'
   ID: 533
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Refresh Nearby Planet POI Map Marker
+    Value: '<b>Refresh Nearby Planet POI Map Marker</b>  |  <font color="#CBD5E1">Re-sync planet map pin</font>'
   ID: 534
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Dismantle & Pack Up Entire Site
+    Value: '<b><font color="#FCA5A5">Dismantle & Pack Up Entire Site</font></b>  |  <font color="#CBD5E1">Refunds Restoration Relay</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow

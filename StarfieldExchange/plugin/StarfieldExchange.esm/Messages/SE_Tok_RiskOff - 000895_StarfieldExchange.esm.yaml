@@ -1,0 +1,11 @@
+FormKey: 000895:StarfieldExchange.esm
+EditorID: SE_Tok_RiskOff
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<b><font color="#16A34A">OFF (Safe Trade Mode)</font></b>'
+Name:
+  TargetLanguage: English
+  Value: '<b><font color="#16A34A">OFF (Safe Trade Mode)</font></b>'
+Flags: []
+BNAM: 4294967295

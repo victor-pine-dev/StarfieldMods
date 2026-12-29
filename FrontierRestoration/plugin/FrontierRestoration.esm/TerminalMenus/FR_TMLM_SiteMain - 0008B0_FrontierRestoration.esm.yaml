@@ -22,7 +22,7 @@ BodyTexts:
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Setup & Income
+    Value: '<b>Setup & Income</b>  |  <font color="#CBD5E1">Collect <Token.Name=SitePendCr> cr or run Steps 1-3</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -32,7 +32,7 @@ MenuItems:
     Submenu: 0008B1:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Crew & Growth
+    Value: '<b>Crew & Growth</b>  |  <font color="#CBD5E1">Lv <Token.Name=SiteGrowth>/3, work orders & Construction Beacons</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -42,7 +42,7 @@ MenuItems:
     Submenu: 0008B2:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Build Modules
+    Value: '<b>Build Modules</b>  |  <font color="#CBD5E1">Deploy or pack up 6 pre-furnished facility bundles</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -52,7 +52,7 @@ MenuItems:
     Submenu: 0008B3:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Security
+    Value: '<b>Security</b>  |  <font color="#CBD5E1">Auto-Secure / Raids toggle & turret hack cleanup</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -62,7 +62,7 @@ MenuItems:
     Submenu: 0008B4:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Console & Pack
+    Value: '<b>Console & Pack</b>  |  <font color="#CBD5E1">Move console in 3D, map marker, or dismantle site</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -72,7 +72,7 @@ MenuItems:
     Submenu: 0008B5:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: OS Settings
+    Value: '<b>OS Settings</b>  |  <font color="#CBD5E1">7 faction themes, auto-match & Classic mode</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow

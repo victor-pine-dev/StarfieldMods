@@ -14,19 +14,18 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Current Mode: <Token.Name=SiteSecTok>
-      - Auto-Secure: Removes returning hostiles & keeps bots friendly automatically.
-      - Allow Raids: Lets raiders attack so your guards and turrets defend the base.
+      - Auto-Secure removes returning hostiles; Allow Raids lets guards & turrets defend the base.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Clean Corpses & Hack Hostile Turrets/Bots Now
+    Value: '<b><font color="#86EFAC">Clean Corpses & Hack Hostile Turrets/Bots Now</font></b>  |  <font color="#CBD5E1">Instant sweep</font>'
   ID: 521
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Toggle Auto-Secure / Allow Raids
+    Value: '<b>Toggle Auto-Secure / Allow Raids</b>  |  <Token.Name=SiteSecTok>'
   ID: 522
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

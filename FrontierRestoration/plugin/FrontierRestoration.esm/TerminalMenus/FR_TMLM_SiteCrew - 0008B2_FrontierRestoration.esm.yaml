@@ -16,12 +16,11 @@ BodyTexts:
       Growth: Lv <Token.Name=SiteGrowth>/3 (<Token.Name=SiteGrowthDays>/<Token.Name=SiteGrowthReq>d)  |  Auto-Expand: <Token.Name=SiteAutoTok>  |  Staff: <Token.Name=SiteStaff>
       Work Order: <Token.Name=SiteProjTok>  |  Completed Beacons: <Token.Name=SiteDoneBcn>
       Crew auto-expands at 5 / 10 / 14 days (up to +75% income & 2x supplies).
-      Beacons take 48h in-game, or pay 1,500 cr Overtime Rush to finish instantly.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Order Construction Beacon at My Location
+    Value: '<b>Order Construction Beacon at My Location</b>  |  <font color="#CBD5E1">48h crew build project (Stage 3)</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -31,25 +30,25 @@ MenuItems:
     Submenu: 0008B9:FrontierRestoration.esm
 - Text:
     TargetLanguage: English
-    Value: Pay Overtime Rush - Finish Build or Next Growth Lv (1,500 cr)
+    Value: '<b><font color="#FDE047">Pay Overtime Rush</font></b>  |  <font color="#CBD5E1">Finish active beacon or next Growth Lv (1,500 cr)</font>'
   ID: 512
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Toggle Autonomous Crew Expansion (ON / OFF)
+    Value: '<b>Toggle Autonomous Crew Expansion</b>  |  <Token.Name=SiteAutoTok>'
   ID: 513
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Recall All Staff to Console
+    Value: '<b>Recall All Staff to Console</b>  |  <font color="#CBD5E1">Gather workers & guards here</font>'
   ID: 514
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Pack Up All Beacon Projects
+    Value: '<b><font color="#FCA5A5">Pack Up All Beacon Projects</font></b>  |  <font color="#CBD5E1">Clear completed beacon props</font>'
   ID: 515
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

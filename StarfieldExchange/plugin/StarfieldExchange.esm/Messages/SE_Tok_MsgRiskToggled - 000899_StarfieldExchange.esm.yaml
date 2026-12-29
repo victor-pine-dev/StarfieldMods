@@ -1,0 +1,11 @@
+FormKey: 000899:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRiskToggled
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<b><font color="#0284C7">Black-Market & Pirate Risk setting updated.</font></b>'
+Name:
+  TargetLanguage: English
+  Value: '<b><font color="#0284C7">Black-Market & Pirate Risk setting updated.</font></b>'
+Flags: []
+BNAM: 4294967295

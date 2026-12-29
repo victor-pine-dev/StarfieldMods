@@ -14,52 +14,51 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       <Token.Name=SelGoodTok> (<Token.Name=SelWt> kg)  |  <Token.Name=SelTagTok>
-      Hub: <Token.Name=CurHubTok>  |  Stock: <Token.Name=SelStk>
-      Buy: <Token.Name=SelBuy> cr  |  Sell: <Token.Name=SelSell> cr  |  Owned: <Token.Name=SelOwn>
-      Avg Cost: <Token.Name=SelAvgCost> cr  |  Est. Profit: <Token.Name=SelUnitProf> cr/u
+      Hub: <Token.Name=CurHubTok>  |  Stock: <Token.Name=SelStk>  |  Owned: <Token.Name=SelOwn>
+      Buy: <Token.Name=SelBuy> cr  |  Sell: <Token.Name=SelSell> cr  |  Avg Cost: <Token.Name=SelAvgCost> cr (Est: <Token.Name=SelUnitProf> cr/u)
       Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Buy 1 Unit (Load into Ship Hold)
+    Value: '<b>Buy 1 Unit</b>  |  <font color="#FDE047"><Token.Name=SelBuy> cr/u</font>  |  <font color="#CBD5E1">Load directly into Home Ship Hold</font>'
   ID: 301
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Buy 5 Units (Load into Ship Hold)
+    Value: '<b>Buy 5 Units</b>  |  <font color="#FDE047"><Token.Name=SelBuy> cr/u</font>  |  <font color="#CBD5E1">Stock: <Token.Name=SelStk>  |  Free: <Token.Name=ShipFree> kg</font>'
   ID: 302
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Buy 10 Units (Load into Ship Hold)
+    Value: '<b>Buy 10 Units</b>  |  <font color="#FDE047"><Token.Name=SelBuy> cr/u</font>  |  <font color="#CBD5E1">Stock: <Token.Name=SelStk>  |  Free: <Token.Name=ShipFree> kg</font>'
   ID: 303
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Buy Max (Fill Ship Cargo / Stock / Credits)
+    Value: '<b><font color="#FDE047">Buy Max</font></b>  |  <font color="#CBD5E1">Fill available Ship Cargo, Hub Stock & Credits</font>'
   ID: 304
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Sell 1 Unit Here
+    Value: '<b>Sell 1 Unit Here</b>  |  <font color="#86EFAC"><Token.Name=SelSell> cr/u</font>  |  <font color="#CBD5E1">Owned: <Token.Name=SelOwn></font>'
   ID: 311
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Sell 5 Units Here
+    Value: '<b>Sell 5 Units Here</b>  |  <font color="#86EFAC"><Token.Name=SelSell> cr/u</font>  |  <font color="#CBD5E1">Owned: <Token.Name=SelOwn></font>'
   ID: 312
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Sell All Owned Units Here
+    Value: '<b><font color="#86EFAC">Sell All Owned Units Here</font></b>  |  <font color="#86EFAC"><Token.Name=SelSell> cr/u</font>  |  <font color="#CBD5E1">Owned: <Token.Name=SelOwn></font>'
   ID: 313
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

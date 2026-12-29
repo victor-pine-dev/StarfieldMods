@@ -13,63 +13,69 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Theme: <Token.Name=ThemeTok>  |  Reopen slate to apply a new theme.
+      Theme: <Token.Name=ThemeTok>  |  Risk: <Token.Name=RiskTok>
       - Check quotes anywhere; fly into any hub system (orbit or landed) to trade.
-      - Stock recovers 35% every 24h; Galactic News shifts every 48h.
-      - Earn profit to cut fees 6% -> 0%. Favorite the slate for instant open.
+      - Stock recovers 35% every 24h; News shifts every 48h; Best Routes rank by cr/kg.
+      - Restore Frontier bases for +2%/site Charter (up to +12%) & Role trade perks.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: 'Theme: Constellation (Navy & Gold)'
-  ID: 901
+    Value: '<b>Toggle Black-Market & Pirate Risk</b>  |  <font color="#CBD5E1">Customs fines on Black-Market Tech & high-value intercepts (3+ bases negate pirates)</font>'
+  ID: 915
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Theme: United Colonies (Blue & Silver)'
-  ID: 902
-  Target:
-    MutagenObjectType: TerminalMenuItemForceRedraw
-- Text:
-    TargetLanguage: English
-    Value: 'Theme: Ryujin Industries (Crimson & Dark)'
-  ID: 903
-  Target:
-    MutagenObjectType: TerminalMenuItemForceRedraw
-- Text:
-    TargetLanguage: English
-    Value: 'Theme: Freestar Collective (Warm Amber)'
-  ID: 904
-  Target:
-    MutagenObjectType: TerminalMenuItemForceRedraw
-- Text:
-    TargetLanguage: English
-    Value: 'Theme: NASA (Classic Aerospace)'
-  ID: 905
-  Target:
-    MutagenObjectType: TerminalMenuItemForceRedraw
-- Text:
-    TargetLanguage: English
-    Value: 'Theme: Crimson Fleet (Dark Red & Black)'
-  ID: 906
-  Target:
-    MutagenObjectType: TerminalMenuItemForceRedraw
-- Text:
-    TargetLanguage: English
-    Value: 'Theme: Slayton Aerospace (Corporate Teal)'
-  ID: 907
-  Target:
-    MutagenObjectType: TerminalMenuItemForceRedraw
-- Text:
-    TargetLanguage: English
-    Value: Advance Market Cycle +24h (Recover Stock & Roll News)
+    Value: '<b><font color="#7DD3FC">Advance Market Cycle +24h</font></b>  |  <font color="#CBD5E1">Recover stock 35% & roll Galactic News</font>'
   ID: 910
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Switch to Classic MessageBox Mode
+    Value: '<b>Theme: Constellation</b>  |  <font color="#FDE047">Navy & Gold</font>'
+  ID: 901
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Theme: United Colonies</b>  |  <font color="#7DD3FC">Blue & Silver</font>'
+  ID: 902
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Theme: Ryujin Industries</b>  |  <font color="#FCA5A5">Crimson & Dark</font>'
+  ID: 903
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Theme: Freestar Collective</b>  |  <font color="#FDE047">Warm Amber</font>'
+  ID: 904
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Theme: NASA</b>  |  <font color="#CBD5E1">Classic Aerospace</font>'
+  ID: 905
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Theme: Crimson Fleet</b>  |  <font color="#FCA5A5">Dark Red & Black</font>'
+  ID: 906
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Theme: Slayton Aerospace</b>  |  <font color="#86EFAC">Corporate Teal</font>'
+  ID: 907
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Switch to Classic MessageBox Mode</b>  |  <font color="#CBD5E1">Lightweight popup fallback</font>'
   ID: 920
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

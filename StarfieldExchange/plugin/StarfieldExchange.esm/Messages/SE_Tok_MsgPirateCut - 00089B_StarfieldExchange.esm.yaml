@@ -1,0 +1,11 @@
+FormKey: 00089B:StarfieldExchange.esm
+EditorID: SE_Tok_MsgPirateCut
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<b><font color="#DC2626">PIRATE INTERCEPT! Paid emergency transit cut (3+ Frontier bases secure lanes).</font></b>'
+Name:
+  TargetLanguage: English
+  Value: '<b><font color="#DC2626">PIRATE INTERCEPT! Paid emergency transit cut (3+ Frontier bases secure lanes).</font></b>'
+Flags: []
+BNAM: 4294967295

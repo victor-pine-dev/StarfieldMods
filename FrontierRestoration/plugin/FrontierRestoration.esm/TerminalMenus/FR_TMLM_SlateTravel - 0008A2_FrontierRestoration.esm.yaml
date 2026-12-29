@@ -14,62 +14,60 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Mission Map Markers: <Token.Name=MapTrackTok>  (Track 'Frontier Restoration' in Missions)
-      #1: <Token.Name=S0Role>  |  #2: <Token.Name=S1Role>  |  #3: <Token.Name=S2Role>
-      #4: <Token.Name=S3Role>  |  #5: <Token.Name=S4Role>  |  #6: <Token.Name=S5Role>
-      Pick a slot below to fast travel straight there from anywhere in the galaxy.
+      Pick any base row below to fast travel straight there from anywhere in the galaxy.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: Fast Travel to Most Recent Site
+    Value: '<b><font color="#7DD3FC">Fast Travel to Most Recent Site</font></b>  |  <font color="#CBD5E1">Jump to your last active console</font>'
   ID: 200
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Fast Travel to Site #1'
+    Value: '<b>Site #1</b>  |  <Token.Name=S0Role>  |  Lv<Token.Name=S0Growth>/3  |  <font color="#FDE047"><Token.Name=S0PendCr> cr</font>'
   ID: 201
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Fast Travel to Site #2'
+    Value: '<b>Site #2</b>  |  <Token.Name=S1Role>  |  Lv<Token.Name=S1Growth>/3  |  <font color="#FDE047"><Token.Name=S1PendCr> cr</font>'
   ID: 202
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Fast Travel to Site #3'
+    Value: '<b>Site #3</b>  |  <Token.Name=S2Role>  |  Lv<Token.Name=S2Growth>/3  |  <font color="#FDE047"><Token.Name=S2PendCr> cr</font>'
   ID: 203
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Fast Travel to Site #4'
+    Value: '<b>Site #4</b>  |  <Token.Name=S3Role>  |  Lv<Token.Name=S3Growth>/3  |  <font color="#FDE047"><Token.Name=S3PendCr> cr</font>'
   ID: 204
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Fast Travel to Site #5'
+    Value: '<b>Site #5</b>  |  <Token.Name=S4Role>  |  Lv<Token.Name=S4Growth>/3  |  <font color="#FDE047"><Token.Name=S4PendCr> cr</font>'
   ID: 205
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: 'Fast Travel to Site #6'
+    Value: '<b>Site #6</b>  |  <Token.Name=S5Role>  |  Lv<Token.Name=S5Growth>/3  |  <font color="#FDE047"><Token.Name=S5PendCr> cr</font>'
   ID: 206
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Toggle Galaxy & Planet Mission Markers
+    Value: '<b>Toggle Galaxy & Planet Mission Markers</b>  |  <Token.Name=MapTrackTok>'
   ID: 210
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: Refresh Nearby Planet POI Map Marker
+    Value: '<b>Refresh Nearby Planet POI Map Marker</b>  |  <font color="#CBD5E1">Re-sync within 150m</font>'
   ID: 211
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw

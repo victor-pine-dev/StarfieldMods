@@ -65,6 +65,21 @@ Group StatusTokens
     Message Property SE_Tok_MsgConActive Auto Const
     Message Property SE_Tok_ThemeCrimson Auto Const
     Message Property SE_Tok_ThemeSlayton Auto Const
+    Message Property SE_Tok_RiskOn Auto Const
+    Message Property SE_Tok_RiskOff Auto Const
+    Message Property SE_Tok_CharterNone Auto Const
+    Message Property SE_Tok_CharterActive Auto Const
+    Message Property SE_Tok_RoleSynNone Auto Const
+    Message Property SE_Tok_MsgRiskToggled Auto Const
+    Message Property SE_Tok_MsgCustomsFine Auto Const
+    Message Property SE_Tok_MsgPirateCut Auto Const
+EndGroup
+
+Group EmpireGlobals
+    GlobalVariable Property SE_Global_TraderRank Auto Const
+    GlobalVariable Property SE_Global_NetProfit Auto Const
+    GlobalVariable Property SE_Global_TotalTrades Auto Const
+    GlobalVariable Property SE_Global_ContractsDone Auto Const
 EndGroup
 
 Bool bSlateGranted = false
@@ -112,6 +127,11 @@ Int LastRoutesVersion = 0
 Int LastHubSheetVersion = 0
 Int LastHubSheetIdx = -1
 
+Bool bEnableTradeRisk = true
+Int CachedFRSites = 0
+Int CachedFRRoleMask = 0
+Int CachedFRGrowth = 0
+
 ; ============================================================================
 ; Init, Save Reload & 24h Dynamic Market Simulation
 ; ============================================================================
@@ -120,6 +140,8 @@ Event OnQuestInit()
     EnsureInitialized()
     EnsureStarterSlate()
     RegisterHooks()
+    RefreshFrontierSynergy()
+    SyncExchangeGlobals()
     StartTimerGameTime(24.0, 1)
 EndEvent
 
@@ -132,6 +154,8 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     EnsureInitialized()
     EnsureStarterSlate()
     RegisterHooks()
+    RefreshFrontierSynergy()
+    SyncExchangeGlobals()
 EndEvent
 
 Function RegisterHooks()
@@ -421,16 +445,23 @@ EndFunction
 
 Int Function GetBrokerFeePct()
     Int r = GetTraderRank()
+    Int fee = 6
     If r == 4
-        Return 0
+        fee = 0
     ElseIf r == 3
-        Return 1
+        fee = 1
     ElseIf r == 2
-        Return 2
+        fee = 2
     ElseIf r == 1
-        Return 4
+        fee = 4
     EndIf
-    Return 6
+    If HasFRRoleBit(2) ; Trade Depot synergy: -1% brokerage fee
+        fee -= 1
+    EndIf
+    If fee < 0
+        fee = 0
+    EndIf
+    Return fee
 EndFunction
 
 Int Function GetRankStockBonus()
@@ -467,6 +498,130 @@ Bool Function HasFrontierCharter()
         bCharterChecked = true
     EndIf
     Return bHasCharterCached
+EndFunction
+
+Function SyncExchangeGlobals()
+    If SE_Global_TraderRank != None
+        SE_Global_TraderRank.SetValue(GetTraderRank() as Float)
+    EndIf
+    If SE_Global_NetProfit != None
+        SE_Global_NetProfit.SetValue(NetProfit as Float)
+    EndIf
+    If SE_Global_TotalTrades != None
+        SE_Global_TotalTrades.SetValue(TotalTrades as Float)
+    EndIf
+    If SE_Global_ContractsDone != None
+        SE_Global_ContractsDone.SetValue(ContractsDone as Float)
+    EndIf
+EndFunction
+
+Function RefreshFrontierSynergy()
+    Int prevSites = CachedFRSites
+    Int prevMask = CachedFRRoleMask
+    Int prevGrowth = CachedFRGrowth
+
+    If HasFrontierCharter()
+        GlobalVariable gSites = Game.GetFormFromFile(0x000906, "FrontierRestoration.esm") as GlobalVariable
+        GlobalVariable gMask = Game.GetFormFromFile(0x000907, "FrontierRestoration.esm") as GlobalVariable
+        GlobalVariable gGrow = Game.GetFormFromFile(0x000908, "FrontierRestoration.esm") as GlobalVariable
+        If gSites != None
+            CachedFRSites = gSites.GetValueInt()
+        Else
+            CachedFRSites = 0
+        EndIf
+        If gMask != None
+            CachedFRRoleMask = gMask.GetValueInt()
+        Else
+            CachedFRRoleMask = 0
+        EndIf
+        If gGrow != None
+            CachedFRGrowth = gGrow.GetValueInt()
+        Else
+            CachedFRGrowth = 0
+        EndIf
+    Else
+        CachedFRSites = 0
+        CachedFRRoleMask = 0
+        CachedFRGrowth = 0
+    EndIf
+
+    If CachedFRSites != prevSites || CachedFRRoleMask != prevMask || CachedFRGrowth != prevGrowth
+        MarketStateVersion += 1
+    EndIf
+EndFunction
+
+Int Function GetCharterSellBonusPct()
+    Int pct = CachedFRSites * 2
+    If pct > 12
+        pct = 12
+    ElseIf pct < 0
+        pct = 0
+    EndIf
+    Return pct
+EndFunction
+
+Bool Function HasFRRoleBit(Int aiBit)
+    If aiBit <= 0
+        Return false
+    EndIf
+    Return ((CachedFRRoleMask / aiBit) % 2) == 1
+EndFunction
+
+Int Function GetRoleMarginBonusPct(Int aiGood)
+    ; Mining (bit 1): Ore, Mining Alloys, Iron..He-3
+    If HasFRRoleBit(1) && (aiGood == 2 || aiGood == 3 || (aiGood >= 12 && aiGood <= 16))
+        Return 4
+    EndIf
+    ; Research (bit 4): MedTech, Cybernetics, Synths, Optics, Zero Wire, Rheostat, Vytinium
+    If HasFRRoleBit(4) && (aiGood == 0 || aiGood == 6 || aiGood == 7 || aiGood == 11 || aiGood >= 17)
+        Return 4
+    EndIf
+    ; Agri-Farm (bit 8): Provisions, Resort Spirits
+    If HasFRRoleBit(8) && (aiGood == 4 || aiGood == 9)
+        Return 4
+    EndIf
+    Return 0
+EndFunction
+
+Function ApplyTradeRisk(Actor akPlayer, Int aiGood, Int aiHub, Int aiTradeValue)
+    If !bEnableTradeRisk || akPlayer == None || Credits001 == None || aiTradeValue <= 0
+        Return
+    EndIf
+
+    ; Case 1: Lawful-hub Customs Inspection on Black-Market Tech
+    If aiGood == 10 && aiHub != 6 && Utility.RandomInt(1, 100) <= 35
+        Int fine = (aiTradeValue * 12) / 100
+        Int avail = akPlayer.GetItemCount(Credits001)
+        If fine > avail
+            fine = avail
+        EndIf
+        If fine > 0
+            akPlayer.RemoveItem(Credits001, fine, false)
+            NetProfit -= fine
+        EndIf
+        LastFeedbackCode = 21
+        Debug.Notification("Customs Inspection! Paid " + fine + " cr contraband clearance fine (toggle Risk in Settings).")
+        Return
+    EndIf
+
+    ; Case 2: Pirate Transit Cut on high-value (>= 8000 cr) or Kryx runs
+    If (aiTradeValue >= 8000 || aiHub == 6) && Utility.RandomInt(1, 100) <= 25
+        If CachedFRSites >= 3
+            Debug.Notification("Frontier Security Patrol escorted your high-value cargo safely past pirates!")
+            Return
+        EndIf
+        Int cut = (aiTradeValue * 10) / 100
+        Int availP = akPlayer.GetItemCount(Credits001)
+        If cut > availP
+            cut = availP
+        EndIf
+        If cut > 0
+            akPlayer.RemoveItem(Credits001, cut, false)
+            NetProfit -= cut
+        EndIf
+        LastFeedbackCode = 22
+        Debug.Notification("Pirate Intercept! Paid " + cut + " cr emergency transit cut (3+ Frontier bases secure lanes).")
+    EndIf
 EndFunction
 
 Int Function GetNewsDeltaPct(Int aiGood, Int aiHub)
@@ -539,7 +694,12 @@ EndFunction
 Int Function GetBuyPrice(Int aiGood, Int aiHub)
     Int mid = GetMidPrice(aiGood, aiHub)
     Int fee = GetBrokerFeePct()
-    Int pr = (mid * (100 + fee)) / 100
+    Int roleBonus = GetRoleMarginBonusPct(aiGood)
+    Int mult = 100 + fee - roleBonus
+    If mult < 50
+        mult = 50
+    EndIf
+    Int pr = (mid * mult) / 100
     If pr < 5
         pr = 5
     EndIf
@@ -549,11 +709,9 @@ EndFunction
 Int Function GetSellPrice(Int aiGood, Int aiHub)
     Int mid = GetMidPrice(aiGood, aiHub)
     Int fee = GetBrokerFeePct()
-    Int charterBonus = 0
-    If HasFrontierCharter()
-        charterBonus = 5
-    EndIf
-    Int pr = (mid * (100 - fee + charterBonus)) / 100
+    Int charterBonus = GetCharterSellBonusPct()
+    Int roleBonus = GetRoleMarginBonusPct(aiGood)
+    Int pr = (mid * (100 - fee + charterBonus + roleBonus)) / 100
     If pr < 4
         pr = 4
     EndIf
@@ -767,6 +925,8 @@ Function BuyCommodity(Int aiGood, Int aiQty, Actor akPlayer)
     MarketStateVersion += 1
     LastFeedbackCode = 6 ; Bought
     Debug.Notification("Bought " + qty + "x unit(s) for " + totalCost + " cr (loaded to Home Ship Hold).")
+    ApplyTradeRisk(akPlayer, aiGood, hub, totalCost)
+    SyncExchangeGlobals()
 EndFunction
 
 Function SellCommodity(Int aiGood, Int aiQty, Actor akPlayer)
@@ -827,6 +987,8 @@ Function SellCommodity(Int aiGood, Int aiQty, Actor akPlayer)
     EndIf
     LastFeedbackCode = 7 ; Sold
     Debug.Notification("Sold " + qty + "x unit(s) for " + payout + " cr (Net: " + profit + " cr).")
+    ApplyTradeRisk(akPlayer, aiGood, hub, payout)
+    SyncExchangeGlobals()
 EndFunction
 
 Function QuickSellAllCrates(Actor akPlayer)
@@ -844,6 +1006,7 @@ Function QuickSellAllCrates(Actor akPlayer)
 
     Int totalCrates = 0
     Int totalPayout = 0
+    Bool soldContraband = false
     Int g = 0
     While g < 12
         Form f = CommodityForms[g]
@@ -854,6 +1017,9 @@ Function QuickSellAllCrates(Actor akPlayer)
                 Int payout = cnt * GetSellPrice(g, hub)
                 totalPayout += payout
                 totalCrates += cnt
+                If g == 10
+                    soldContraband = true
+                EndIf
                 SetStock(g, hub, GetStock(g, hub) + cnt)
                 NetProfit += payout - (cnt * AvgCost[g])
                 AvgCost[g] = 0
@@ -869,6 +1035,12 @@ Function QuickSellAllCrates(Actor akPlayer)
         MarketStateVersion += 1
         LastFeedbackCode = 9 ; QuickSold
         Debug.Notification("Quick-sold " + totalCrates + " Trade Crate(s) for " + totalPayout + " cr!")
+        Int riskGood = -1
+        If soldContraband
+            riskGood = 10
+        EndIf
+        ApplyTradeRisk(akPlayer, riskGood, hub, totalPayout)
+        SyncExchangeGlobals()
     Else
         LastFeedbackCode = 10 ; NoCrates
     EndIf
@@ -960,6 +1132,7 @@ Function DeliverActiveContract(Actor akPlayer)
     ActiveConHours = 0
     LastFeedbackCode = 12 ; ConDelivered
     Debug.Notification("Contract delivered! Earned " + totalPay + " cr (includes +" + ActiveConBonus + " cr bonus)!")
+    SyncExchangeGlobals()
 EndFunction
 
 ; ============================================================================
@@ -1052,6 +1225,7 @@ Function OpenTerminalOS(Actor akPlayer)
     Int hub = DetectCurrentHubIndex(akPlayer)
     SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
     LastFeedbackCode = 0
+    RefreshFrontierSynergy()
 
     Bool ok = false
     If !bTokensPrimed
@@ -1117,6 +1291,12 @@ Message Function GetFeedbackMessage()
         Return SE_Tok_MsgRefreshed
     ElseIf LastFeedbackCode == 19
         Return SE_Tok_MsgConBusy
+    ElseIf LastFeedbackCode == 20
+        Return SE_Tok_MsgRiskToggled
+    ElseIf LastFeedbackCode == 21
+        Return SE_Tok_MsgCustomsFine
+    ElseIf LastFeedbackCode == 22
+        Return SE_Tok_MsgPirateCut
     EndIf
     Return SE_Tok_MsgReady
 EndFunction
@@ -1207,10 +1387,41 @@ Function PopulateSubpageOnlyFast(ObjectReference t, Actor p, Int aiHub, Spaceshi
     If ThemeTokens != None && ThemeIndex < ThemeTokens.Length
         SetTok(t, "ThemeTok", ThemeTokens[ThemeIndex])
     EndIf
-    If HasFrontierCharter()
-        SetTok(t, "CharterTok", SE_Tok_CharterOn)
+    If CachedFRSites > 0 && SE_Tok_CharterActive != None
+        SetTok(t, "CharterTok", SE_Tok_CharterActive)
+    ElseIf HasFrontierCharter() && SE_Tok_CharterNone != None
+        SetTok(t, "CharterTok", SE_Tok_CharterNone)
     Else
         SetTok(t, "CharterTok", SE_Tok_CharterOff)
+    EndIf
+    t.AddTextReplacementValue("FRSitesCnt", CachedFRSites)
+    t.AddTextReplacementValue("CharterPct", GetCharterSellBonusPct())
+
+    If bEnableTradeRisk && SE_Tok_RiskOn != None
+        SetTok(t, "RiskTok", SE_Tok_RiskOn)
+    ElseIf SE_Tok_RiskOff != None
+        SetTok(t, "RiskTok", SE_Tok_RiskOff)
+    EndIf
+
+    If HasFRRoleBit(1)
+        SetTok(t, "SynMining", SE_Tok_Yes)
+    Else
+        SetTok(t, "SynMining", SE_Tok_RoleSynNone)
+    EndIf
+    If HasFRRoleBit(2)
+        SetTok(t, "SynTrade", SE_Tok_Yes)
+    Else
+        SetTok(t, "SynTrade", SE_Tok_RoleSynNone)
+    EndIf
+    If HasFRRoleBit(4)
+        SetTok(t, "SynRes", SE_Tok_Yes)
+    Else
+        SetTok(t, "SynRes", SE_Tok_RoleSynNone)
+    EndIf
+    If HasFRRoleBit(8)
+        SetTok(t, "SynFarm", SE_Tok_Yes)
+    Else
+        SetTok(t, "SynFarm", SE_Tok_RoleSynNone)
     EndIf
 
     t.AddTextReplacementValue("TotalRev", TotalRevenue)
@@ -1223,19 +1434,21 @@ Function PopulateSubpageOnlyFast(ObjectReference t, Actor p, Int aiHub, Spaceshi
     EndIf
 
     Int fee = GetBrokerFeePct()
-    Int charterBonus = 0
-    If HasFrontierCharter()
-        charterBonus = 5
-    EndIf
+    Int charterBonus = GetCharterSellBonusPct()
 
     Int g = 0
     While g < 20
         Int mid = GetMidPrice(g, refHub)
-        Int bp = (mid * (100 + fee)) / 100
+        Int roleBonus = GetRoleMarginBonusPct(g)
+        Int bMult = 100 + fee - roleBonus
+        If bMult < 50
+            bMult = 50
+        EndIf
+        Int bp = (mid * bMult) / 100
         If bp < 5
             bp = 5
         EndIf
-        Int sp = (mid * (100 - fee + charterBonus)) / 100
+        Int sp = (mid * (100 - fee + charterBonus + roleBonus)) / 100
         If sp < 4
             sp = 4
         EndIf
@@ -1248,7 +1461,7 @@ Function PopulateSubpageOnlyFast(ObjectReference t, Actor p, Int aiHub, Spaceshi
     EndWhile
 
     PopulateOrderDeskTokens(t, p, refHub)
-    PopulateBestRoutes(t)
+    PopulateBestRoutes(t, akHome)
     PopulateHubSheet(t, ViewHubIndex)
     PopulateContractTokens(t)
 EndFunction
@@ -1269,18 +1482,29 @@ Function PopulateOrderDeskTokens(ObjectReference t, Actor p, Int aiHub)
     SetTok(t, "SelTagTok", GetPriceTag(SelectedGood, aiHub))
 EndFunction
 
-Function PopulateBestRoutes(ObjectReference t)
+Function PopulateBestRoutes(ObjectReference t, SpaceshipReference akHome = None)
     If LastRoutesVersion == MarketStateVersion
         Return
     EndIf
 
     Int fee = GetBrokerFeePct()
-    Int charterBonus = 0
-    If HasFrontierCharter()
-        charterBonus = 5
+    Int charterBonus = GetCharterSellBonusPct()
+
+    Int shipCap = 450
+    SpaceshipReference home = akHome
+    If home == None
+        home = Game.GetPlayerHomeSpaceShip()
+    EndIf
+    If home != None
+        shipCap = home.GetShipMaxCargoWeight() as Int
+    EndIf
+    If shipCap < 100
+        shipCap = 100
     EndIf
 
+    Int[] topProfKg = new Int[5]
     Int[] topProf = new Int[5]
+    Int[] topTripProf = new Int[5]
     Int[] topGood = new Int[5]
     Int[] topBuyH = new Int[5]
     Int[] topSellH = new Int[5]
@@ -1289,6 +1513,11 @@ Function PopulateBestRoutes(ObjectReference t)
 
     Int g = 0
     While g < 20
+        Int roleBonus = GetRoleMarginBonusPct(g)
+        Int bMult = 100 + fee - roleBonus
+        If bMult < 50
+            bMult = 50
+        EndIf
         Int bestBH = 0
         Int bestBP = 999999
         Int bestSH = 0
@@ -1296,11 +1525,11 @@ Function PopulateBestRoutes(ObjectReference t)
         Int h = 0
         While h < 8
             Int mid = GetMidPrice(g, h)
-            Int bp = (mid * (100 + fee)) / 100
+            Int bp = (mid * bMult) / 100
             If bp < 5
                 bp = 5
             EndIf
-            Int sp = (mid * (100 - fee + charterBonus)) / 100
+            Int sp = (mid * (100 - fee + charterBonus + roleBonus)) / 100
             If sp < 4
                 sp = 4
             EndIf
@@ -1317,12 +1546,29 @@ Function PopulateBestRoutes(ObjectReference t)
 
         Int prof = bestSP - bestBP
         If prof > 0 && bestBH != bestSH
+            Float wt = UnitWeights[g]
+            If wt < 0.1
+                wt = 0.1
+            EndIf
+            Int profKg = ((prof as Float) / wt) as Int
+            Int maxHold = ((shipCap as Float) / wt) as Int
+            Int bStk = GetStock(g, bestBH)
+            If maxHold > bStk
+                maxHold = bStk
+            EndIf
+            If maxHold < 1
+                maxHold = 1
+            EndIf
+            Int tripProf = maxHold * prof
+
             Int slot = 0
             While slot < 5
-                If prof > topProf[slot]
+                If profKg > topProfKg[slot] || (profKg == topProfKg[slot] && prof > topProf[slot])
                     Int sh = 4
                     While sh > slot
+                        topProfKg[sh] = topProfKg[sh - 1]
                         topProf[sh] = topProf[sh - 1]
+                        topTripProf[sh] = topTripProf[sh - 1]
                         topGood[sh] = topGood[sh - 1]
                         topBuyH[sh] = topBuyH[sh - 1]
                         topSellH[sh] = topSellH[sh - 1]
@@ -1330,7 +1576,9 @@ Function PopulateBestRoutes(ObjectReference t)
                         topSellP[sh] = topSellP[sh - 1]
                         sh -= 1
                     EndWhile
+                    topProfKg[slot] = profKg
                     topProf[slot] = prof
+                    topTripProf[slot] = tripProf
                     topGood[slot] = g
                     topBuyH[slot] = bestBH
                     topSellH[slot] = bestSH
@@ -1354,6 +1602,8 @@ Function PopulateBestRoutes(ObjectReference t)
             t.AddTextReplacementValue("R" + r + "BuyPr", topBuyP[r])
             t.AddTextReplacementValue("R" + r + "SellPr", topSellP[r])
             t.AddTextReplacementValue("R" + r + "Prof", topProf[r])
+            t.AddTextReplacementValue("R" + r + "ProfKg", topProfKg[r])
+            t.AddTextReplacementValue("R" + r + "TripProf", topTripProf[r])
         Else
             SetTok(t, "R" + r + "Good", SE_Tok_None)
             SetTok(t, "R" + r + "BuyHub", SE_Tok_None)
@@ -1361,6 +1611,8 @@ Function PopulateBestRoutes(ObjectReference t)
             t.AddTextReplacementValue("R" + r + "BuyPr", 0)
             t.AddTextReplacementValue("R" + r + "SellPr", 0)
             t.AddTextReplacementValue("R" + r + "Prof", 0)
+            t.AddTextReplacementValue("R" + r + "ProfKg", 0)
+            t.AddTextReplacementValue("R" + r + "TripProf", 0)
         EndIf
         r += 1
     EndWhile
@@ -1375,18 +1627,20 @@ Function PopulateHubSheet(ObjectReference t, Int aiHub)
         SetTok(t, "ViewHubTok", HubTokens[aiHub])
     EndIf
     Int fee = GetBrokerFeePct()
-    Int charterBonus = 0
-    If HasFrontierCharter()
-        charterBonus = 5
-    EndIf
+    Int charterBonus = GetCharterSellBonusPct()
     Int g = 0
     While g < 20
         Int mid = GetMidPrice(g, aiHub)
-        Int bp = (mid * (100 + fee)) / 100
+        Int roleBonus = GetRoleMarginBonusPct(g)
+        Int bMult = 100 + fee - roleBonus
+        If bMult < 50
+            bMult = 50
+        EndIf
+        Int bp = (mid * bMult) / 100
         If bp < 5
             bp = 5
         EndIf
-        Int sp = (mid * (100 - fee + charterBonus)) / 100
+        Int sp = (mid * (100 - fee + charterBonus + roleBonus)) / 100
         If sp < 4
             sp = 4
         EndIf
@@ -1473,6 +1727,8 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
         SellCommodity(SelectedGood, 0, p)
         PopulateSubpageTokens(tRef, p)
     ElseIf auiMenuItemID == 401
+        MarketStateVersion += 1
+        RefreshFrontierSynergy()
         LastFeedbackCode = 18
         PopulateSubpageTokens(tRef, p)
     ElseIf auiMenuItemID >= 410 && auiMenuItemID <= 417
@@ -1506,6 +1762,17 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
         AdvanceMarketCycle()
         LastFeedbackCode = 17
         PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 915
+        bEnableTradeRisk = !bEnableTradeRisk
+        LastFeedbackCode = 20
+        If bEnableTradeRisk
+            SetTok(tRef, "RiskTok", SE_Tok_RiskOn)
+            Debug.Notification("Black-Market & Pirate Risk: ON.")
+        Else
+            SetTok(tRef, "RiskTok", SE_Tok_RiskOff)
+            Debug.Notification("Black-Market & Pirate Risk: OFF (Safe Trade Mode).")
+        EndIf
+        SetTok(tRef, "FeedbackTok", GetFeedbackMessage())
     ElseIf auiMenuItemID == 920
         bUseClassicPopup = true
         Debug.Notification("Switched to Classic MessageBox Mode. Reopen the slate anytime.")

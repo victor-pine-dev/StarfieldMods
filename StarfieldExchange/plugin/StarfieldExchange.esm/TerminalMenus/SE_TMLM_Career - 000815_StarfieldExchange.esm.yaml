@@ -14,7 +14,8 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Trader Rank: <Token.Name=RankTok>
-      Frontier Charter: <Token.Name=CharterTok>
+      Frontier Charter: <Token.Name=CharterTok> (+<Token.Name=CharterPct>% sell bonus from <Token.Name=FRSitesCnt> base(s))
+      Role Perks: Mining <Token.Name=SynMining> | Trade <Token.Name=SynTrade> | Research <Token.Name=SynRes> | Farm <Token.Name=SynFarm>
 
       <b><font color="#D97706">[ LIFETIME PERFORMANCE ]</font></b>
       - Net Trading Profit: <Token.Name=NetProfit> cr
