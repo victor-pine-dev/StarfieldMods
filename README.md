@@ -19,14 +19,19 @@ Builds the BA2-resilient custom Kiosk SWF, rebuilds & deploys all 3 `.esm` plugi
 .\build_all.ps1
 ```
 
-## Custom Kiosk SWF (Real HTML Colors + Wide Table Rows)
+## Custom Kiosk SWF (2-Column Split-Pane + Real HTML Colors)
 To rebuild only `Data\Interface\GenesisTerminalKiosk_AssetLibrary.swf`:
 
 ```powershell
 python .\tools\build_kiosk_html_swf.py
 ```
 
-The script dynamically parses the `DoABC` constant pool and method bodies in `Starfield - Interface.ba2` (surviving minor game updates), patches `KioskBodyTextEntry.SetData`, `GenesisTerminalShared.SetAndScaleTextfieldText`, and `KioskView.SetData` (enabling real `<b>`/`<font color="#...">` HTML colors in both body text and clickable button rows + full-width **1,391 px** table rows), and self-verifies all SWF tags & patched AVM2 bytecode before writing. Zero Bethesda binaries are stored in git, and zero changes are made to `ButtonClips.swf` or other menus.
+The script dynamically parses `DoABC` in `Starfield - Interface.ba2` (surviving minor game updates) and transforms Kiosk interactive screens into a **2-column Mission-Board split-pane layout**:
+- **Left column (`625 × 714 px`):** Details, live status, wallet, news, and feedback.
+- **Right column (`1,104 × 714 px`):** Tall scrollable list of **8–9 color-coded clickable rows** at native `1.0×` font scale.
+- **Read-only full-page docs** (`Core Stats`, `Traits`, `Magazines`, `Factions`, `Career`, etc.) stay centered at full `1,390 px` width.
+
+It enables real `<b>`/`<font color="#...">` HTML colors in both body text and button rows, dynamically sets `TextField.width = PageContentMask.width`, and self-verifies all outer SWF tags, every modified `DefineSprite` inner tag stream, and all patched AVM2 bytecode/branches before writing. Zero Bethesda binaries are stored in git, and zero changes are made to `ButtonClips.swf` or other menus.
 
 ## Controls Inside Any Mod Terminal
 - **Tap `TAB`** — Go back one screen
