@@ -3,9 +3,9 @@ EditorID: FR_Tok_EmptySlot
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<font color="#64748B">Empty</font>'
+  Value: '<font color="#475569">Empty</font>'
 Name:
   TargetLanguage: English
-  Value: '<font color="#64748B">Empty</font>'
+  Value: '<font color="#475569">Empty</font>'
 Flags: []
 BNAM: 4294967295
