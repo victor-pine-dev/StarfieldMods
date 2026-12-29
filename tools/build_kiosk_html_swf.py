@@ -19,8 +19,8 @@ or other menus, zero Bethesda binaries stored in git):
 
   2) 2-Column Mission-Board Split-Pane Geometry (1920x1080 stage):
      - Interactive pages (Frame 1 ShowBodyText / Short):
-       LEFT  (x=88..727,  639x714 px, 595 px text @ 26 px, 6 px leading): Details & live status.
-       RIGHT (x=758..1794, 1,036x68 px buttons @ 25 px, 26 px symmetrical padding).
+       LEFT  (x=55..764,  709x714 px, 655 px text @ 26 px, 6 px leading): Details & live status.
+       RIGHT (x=780..1816, 1,036x68 px buttons @ 25 px, 26 px symmetrical padding).
      - Read-only doc pages (Frame 2 ShowLargeBodyText / Long):
        Full-width 1,390x650 px centered at x=236 (@ 26 px).
 
@@ -727,8 +727,8 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
     rules = {
         74: {  # KioskView
             1: {
-                5: (1.0, 1.0, 748.0, 165.0),   # Right: KioskButtonListContainer_mc
-                7: (1.0, 1.0, 75.0, 156.0),    # Left:  PageContents_mc (text edge = 75+35 = 110 px)
+                5: (1.0, 1.0, 770.0, 165.0),   # Right: KioskButtonListContainer_mc (x = 780..1816)
+                7: (1.0, 1.0, 55.0, 156.0),    # Left:  PageContents_mc (text edge = 55+35 = 90 px)
             },
             3: {
                 5: (1.0, 1.0, 432.0, 180.0),   # HideBodyText: centered list
@@ -736,9 +736,9 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
         },
         73: {  # PageContents_36 (keep depth 5 at vanilla 35.0, 38.0 on both frames!)
             1: {
-                1: (0.449, 1.85, 0.0, 0.0),    # bg panel -> 652 x 714 px (x = 75..727)
-                3: (0.428, 0.98, 35.0, 37.5),  # mask     -> 595 x 648 px (matches Frame 2 origin)
-                9: (1.0, 1.0, 463.0, 675.0),   # page dots
+                1: (0.488, 1.85, 0.0, 0.0),    # bg panel -> 709 x 714 px (x = 55..764)
+                3: (0.471, 0.98, 35.0, 37.5),  # mask     -> 655 x 648 px (x = 90..745)
+                9: (1.0, 1.0, 520.0, 675.0),   # page dots
             },
         },
         67: {  # KioskButtonListContainer_30
