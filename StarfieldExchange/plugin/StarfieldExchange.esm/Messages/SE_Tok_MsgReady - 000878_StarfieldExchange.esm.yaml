@@ -3,9 +3,9 @@ EditorID: SE_Tok_MsgReady
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: Ready. Select a Buy or Sell order below.
+  Value: Ready. Select an option below.
 Name:
   TargetLanguage: English
-  Value: Ready. Select a Buy or Sell order below.
+  Value: Ready. Select an option below.
 Flags: []
 BNAM: 4294967295

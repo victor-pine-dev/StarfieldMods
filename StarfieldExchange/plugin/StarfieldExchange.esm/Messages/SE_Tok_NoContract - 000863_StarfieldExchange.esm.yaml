@@ -3,9 +3,9 @@ EditorID: SE_Tok_NoContract
 FormVersion: 582
 Description:
   TargetLanguage: English
-  Value: '<font color="#64748B">No active contract. Accept one below to earn a bonus payout.</font>'
+  Value: '<font color="#334155">None - pick a contract below</font>'
 Name:
   TargetLanguage: English
-  Value: '<font color="#64748B">No active contract. Accept one below to earn a bonus payout.</font>'
+  Value: '<font color="#334155">None - pick a contract below</font>'
 Flags: []
 BNAM: 4294967295

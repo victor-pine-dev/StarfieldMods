@@ -13,14 +13,14 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Hub: <Token.Name=CurHubTok>  |  Active: <Token.Name=ActConStateTok> (<Token.Name=ActConHours>h left)
+      Hub: <Token.Name=CurHubTok>  |  Active Contract: <Token.Name=ActConStateTok>
       Select any contract row below to accept, deliver, refresh, or abandon  (Tap TAB = Back).
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: '<b><font color="#86EFAC">Deliver Active Contract Here</font></b>  |  <Token.Name=ActConQty>x <Token.Name=ActConGood> -> <font color="#7DD3FC"><Token.Name=ActConDest></font> (<font color="#FDE047">+<Token.Name=ActConBonus> cr</font>)'
+    Value: '<b><font color="#86EFAC">Deliver Active Contract Here</font></b>  |  <Token.Name=ActConQty>x <Token.Name=ActConGood> -> <font color="#7DD3FC"><Token.Name=ActConDest></font> (<font color="#FDE047">+<Token.Name=ActConBonus> cr</font>, <Token.Name=ActConHours>h left)'
   ID: 501
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
