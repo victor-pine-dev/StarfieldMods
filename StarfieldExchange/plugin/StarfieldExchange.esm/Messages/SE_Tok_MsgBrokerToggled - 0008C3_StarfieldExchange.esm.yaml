@@ -1,0 +1,11 @@
+FormKey: 0008C3:StarfieldExchange.esm
+EditorID: SE_Tok_MsgBrokerToggled
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Broker NPC setting updated.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Broker NPC setting updated.</font>'
+Flags: []
+BNAM: 4294967295

@@ -465,6 +465,133 @@ VirtualMachineAdapter:
       - Object: 000873:StarfieldExchange.esm
       - Object: 000875:StarfieldExchange.esm
       - Object: 000877:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Alias_Broker
+      Object: 000805:StarfieldExchange.esm
+      Alias: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Global_GuildStage
+      Object: 0008A5:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_PhysicalKiosk
+      Object: 0008A4:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_NPC_Broker
+      Object: 0008A3:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_LinkKioskHome
+      Object: 0008A0:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_BrokerFaction
+      Object: 0008A1:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Broker_Constellation
+      Object: 0008AA:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Broker_UC
+      Object: 0008AB:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Broker_Ryujin
+      Object: 0008AC:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Broker_Freestar
+      Object: 0008AD:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Broker_NASA
+      Object: 0008AE:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Broker_CrimsonFleet
+      Object: 0008AF:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Term_Broker_Slayton
+      Object: 0008B0:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_KioskDeployed
+      Object: 0008B1:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_KioskPacked
+      Object: 0008B2:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_BrokerOn
+      Object: 0008B3:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_BrokerOff
+      Object: 0008B4:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RumorReady
+      Object: 0008B5:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RumorCool
+      Object: 0008B6:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Op1
+      Object: 0008B7:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Op2
+      Object: 0008B8:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Op3
+      Object: 0008B9:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Op4
+      Object: 0008BA:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_Op5
+      Object: 0008BB:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_OpDoneAll
+      Object: 0008BC:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RushUnlocked
+      Object: 0008BD:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RushLocked
+      Object: 0008BE:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RushActive
+      Object: 0008BF:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_RushNone
+      Object: 0008C0:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgKioskDeployed
+      Object: 0008C1:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgKioskPacked
+      Object: 0008C2:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgBrokerToggled
+      Object: 0008C3:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRumorBought
+      Object: 0008C4:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRumorCool
+      Object: 0008C5:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgOpClaimed
+      Object: 0008C6:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgOpNotReady
+      Object: 0008C7:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRushLocked
+      Object: 0008C8:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRushAccepted
+      Object: 0008C9:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRushDelivered
+      Object: 0008CA:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRushAbandoned
+      Object: 0008CB:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRushRefreshed
+      Object: 0008CC:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Tok_MsgRushBusy
+      Object: 0008CD:StarfieldExchange.esm
   Versioning:
   - Break0
   ExtraBindDataVersion: 0
@@ -481,5 +608,44 @@ Data:
   Unused: 0x000000
   Type: Misc
 UnusedConditions: []
-Objectives: []
-Aliases: []
+Objectives:
+- Index: 10
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Op 1 - Maiden Freight Run: Complete 2 profitable trades (2,000+ cr profit each)'
+- Index: 20
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Op 2 - Emergency Relief Convoy: Sell 4x Bio-MedTech or Agri-Provisions at a high-demand hub'
+- Index: 30
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Op 3 - Industrial Supply Line: Complete 2 Bulk Haul Contracts'
+- Index: 40
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Op 4 - Shadow Manifest: Sell 2+ Black-Market Tech crates in a lawful hub'
+- Index: 50
+  DisplayText:
+    TargetLanguage: English
+    Value: 'Op 5 - Galactic Charter Mogul: Reach 100,000 cr profit (or 2+ Frontier bases and 50,000 cr)'
+- Index: 60
+  DisplayText:
+    TargetLanguage: English
+    Value: 'High-Stakes Rush Contract: Deliver active Broker rush cargo before 48h expires'
+Aliases:
+- MutagenObjectType: QuestCollectionAlias
+  Collection:
+  - ID: 1
+    ALAM: 0
+    ReferenceAlias:
+      ID: 1
+      Name: SE_Alias_Broker
+      Flags:
+      - Optional
+      - AllowReuseInQuest
+      - Essential
+      ALFG: 0
+      PackageData:
+      - 0008A2:StarfieldExchange.esm
+      VoiceTypes: Null

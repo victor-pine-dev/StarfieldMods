@@ -875,11 +875,13 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     Int exProfit = 0
     Int exTrades = 0
     Int exContracts = 0
+    Int exGuildOp = 0
     If Game.IsPluginInstalled("StarfieldExchange.esm")
         GlobalVariable gRank = Game.GetFormFromFile(0x000890, "StarfieldExchange.esm") as GlobalVariable
         GlobalVariable gProf = Game.GetFormFromFile(0x000891, "StarfieldExchange.esm") as GlobalVariable
         GlobalVariable gTrades = Game.GetFormFromFile(0x000892, "StarfieldExchange.esm") as GlobalVariable
         GlobalVariable gCon = Game.GetFormFromFile(0x000893, "StarfieldExchange.esm") as GlobalVariable
+        GlobalVariable gGuild = Game.GetFormFromFile(0x0008A5, "StarfieldExchange.esm") as GlobalVariable
         If gRank != None
             exRankLv = gRank.GetValueInt() + 1
         EndIf
@@ -892,11 +894,15 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
         If gCon != None
             exContracts = gCon.GetValueInt()
         EndIf
+        If gGuild != None
+            exGuildOp = gGuild.GetValueInt()
+        EndIf
     EndIf
     t.AddTextReplacementValue("ExRankLv", exRankLv)
     t.AddTextReplacementValue("ExProfit", exProfit)
     t.AddTextReplacementValue("ExTrades", exTrades)
     t.AddTextReplacementValue("ExContracts", exContracts)
+    t.AddTextReplacementValue("ExGuildOp", exGuildOp)
 EndFunction
 
 Function SetFactionStatusToken(ObjectReference t, Actor p, String asToken, Faction akFac, Perk akPerk)

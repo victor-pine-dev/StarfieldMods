@@ -1,0 +1,11 @@
+FormKey: 0008C8:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRushLocked
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">High-Stakes Contracts unlock after completing Trade Guild Op 3.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">High-Stakes Contracts unlock after completing Trade Guild Op 3.</font>'
+Flags: []
+BNAM: 4294967295

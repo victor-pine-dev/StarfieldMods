@@ -1,0 +1,11 @@
+FormKey: 0008CA:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRushDelivered
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">High-Stakes Rush delivered! 2x bonus credits & rare resource crate awarded.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">High-Stakes Rush delivered! 2x bonus credits & rare resource crate awarded.</font>'
+Flags: []
+BNAM: 4294967295

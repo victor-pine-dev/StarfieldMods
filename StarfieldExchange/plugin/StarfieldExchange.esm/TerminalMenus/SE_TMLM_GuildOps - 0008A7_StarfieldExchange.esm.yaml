@@ -1,0 +1,47 @@
+FormKey: 0008A7:StarfieldExchange.esm
+EditorID: SE_TMLM_GuildOps
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: TRADE GUILD OPERATIONS
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: 5-STEP TRADE GUILD PROGRESSION
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      <b><font color="#D97706">[ PROGRESS: <Token.Name=GuildStage> / 5 OPERATIONS ]</font></b>
+      Active: <Token.Name=CurOpTitleTok>
+
+      <b><font color="#0284C7">[ LIVE COUNTERS ]</font></b>
+      - Op 1 Profit Trades (2k+): <Token.Name=Op1Cnt> / 2
+      - Op 2 Relief Crates Sold: <Token.Name=Op2Cnt> / 4
+      - Op 3 Bulk Contracts Done: <Token.Name=ConDone> / 2
+      - Op 4 Shadow Tech Sold: <Token.Name=Op4Cnt> / 2
+      - Op 5 Profit: <Token.Name=NetProfit> cr | Bases: <Token.Name=FRSitesCnt>
+
+      <b><font color="#16A34A">[ PERMANENT PERKS ]</font></b>
+      - Op 1: Insider Tips (+1,500 cr)
+      - Op 2: VIP -1% Broker Fee (+3,500 cr)
+      - Op 3: High-Stakes Rush Board (+6,000 cr)
+      - Op 4: Smuggler Bypass 35%->17% (+10,000 cr)
+      - Op 5: Guild Master +3% Dividend (+20,000 cr)
+
+      <Token.Name=FeedbackTok>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#86EFAC">Check & Claim Completed Guild Operation</font></b>  |  <font color="#CBD5E1">Award bonus cr, unlock perk & update Missions</font>'
+  ID: 721
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Refresh Operation Telemetry</b>  |  <font color="#CBD5E1">Rescan Frontier bases, profit & active objective</font>'
+  ID: 722
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

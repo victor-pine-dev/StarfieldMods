@@ -1,0 +1,11 @@
+FormKey: 0008B2:StarfieldExchange.esm
+EditorID: SE_Tok_KioskPacked
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#64748B">Packed (Use Deploy below)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#64748B">Packed (Use Deploy below)</font>'
+Flags: []
+BNAM: 4294967295

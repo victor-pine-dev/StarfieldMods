@@ -1,0 +1,11 @@
+FormKey: 0008B4:StarfieldExchange.esm
+EditorID: SE_Tok_BrokerOff
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Kiosk Only (NPC OFF)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Kiosk Only (NPC OFF)</font>'
+Flags: []
+BNAM: 4294967295

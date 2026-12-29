@@ -1,0 +1,11 @@
+FormKey: 0008C4:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRumorBought
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Market Rumor acquired! New +40% Galactic News surge live in Best Routes.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Market Rumor acquired! New +40% Galactic News surge live in Best Routes.</font>'
+Flags: []
+BNAM: 4294967295

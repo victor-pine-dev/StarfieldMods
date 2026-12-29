@@ -1,0 +1,11 @@
+FormKey: 0008B1:StarfieldExchange.esm
+EditorID: SE_Tok_KioskDeployed
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Deployed</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Deployed</font>'
+Flags: []
+BNAM: 4294967295

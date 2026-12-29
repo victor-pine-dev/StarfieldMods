@@ -45,7 +45,8 @@ if (-not (Test-Path $DataOutDir)) { New-Item -ItemType Directory -Path $DataOutD
 
 $Scripts = @(
     "SE_ExchangeQuestScript",
-    "SE_ExchangeSlateEffectScript"
+    "SE_ExchangeSlateEffectScript",
+    "SE_PhysicalKioskScript"
 )
 
 foreach ($name in $Scripts) {

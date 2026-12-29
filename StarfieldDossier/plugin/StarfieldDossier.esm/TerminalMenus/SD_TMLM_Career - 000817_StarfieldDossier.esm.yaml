@@ -34,5 +34,5 @@ BodyTexts:
 
       <b><font color="#D97706">[ FRONTIER EMPIRE & GALACTIC EXCHANGE ]</font></b>
       - Restored Bases: <Token.Name=EmpSites>  |  Total Crew Growth Lv: <Token.Name=EmpGrowth>
-      - Exchange Net Profit: <Token.Name=ExProfit> cr  |  Trades: <Token.Name=ExTrades>  |  Contracts: <Token.Name=ExContracts>
+      - Exchange Net Profit: <Token.Name=ExProfit> cr  |  Trades: <Token.Name=ExTrades>  |  Contracts: <Token.Name=ExContracts>  |  Guild Ops: <Token.Name=ExGuildOp>/5
   UseTemplatedText: False

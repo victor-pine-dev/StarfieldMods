@@ -1,0 +1,11 @@
+FormKey: 0008C5:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRumorCool
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Maren needs 12h in-game to verify fresh market intel.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Maren needs 12h in-game to verify fresh market intel.</font>'
+Flags: []
+BNAM: 4294967295

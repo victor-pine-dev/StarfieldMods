@@ -1,0 +1,11 @@
+FormKey: 0008C6:StarfieldExchange.esm
+EditorID: SE_Tok_MsgOpClaimed
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Trade Guild Operation completed! Bonus credits & permanent perk granted.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Trade Guild Operation completed! Bonus credits & permanent perk granted.</font>'
+Flags: []
+BNAM: 4294967295

@@ -1,0 +1,11 @@
+FormKey: 0008CB:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRushAbandoned
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Active High-Stakes Rush contract abandoned.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Active High-Stakes Rush contract abandoned.</font>'
+Flags: []
+BNAM: 4294967295

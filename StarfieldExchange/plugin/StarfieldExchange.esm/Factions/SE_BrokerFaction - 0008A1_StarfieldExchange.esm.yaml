@@ -1,0 +1,16 @@
+FormKey: 0008A1:StarfieldExchange.esm
+EditorID: SE_BrokerFaction
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Trade Guild Exchange Brokers
+Relations:
+- Target: 01C21C:Starfield.esm
+  Reaction: Ally
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorValues:
+  EndHour: 24
+  BuysStolenItems: True
+  BuysNonStolenItems: True

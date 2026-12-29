@@ -1,0 +1,11 @@
+FormKey: 0008C7:StarfieldExchange.esm
+EditorID: SE_Tok_MsgOpNotReady
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Current Trade Guild Operation criteria not yet met. Check progress above.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Current Trade Guild Operation criteria not yet met. Check progress above.</font>'
+Flags: []
+BNAM: 4294967295

@@ -1,0 +1,57 @@
+FormKey: 0008A8:StarfieldExchange.esm
+EditorID: SE_TMLM_HighStakes
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: HIGH-STAKES RUSH CONTRACTS
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: BROKER 48H RUSH DELIVERIES
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      Access: <Token.Name=RushAccessTok>
+      Current Hub: <Token.Name=CurHubTok>
+
+      <b><font color="#D97706">[ ACTIVE RUSH CONTRACT ]</font></b>
+      Status: <Token.Name=RushStateTok>
+      Cargo: <Token.Name=RushQty>x <Token.Name=RushGoodTok>
+      Dest: <Token.Name=RushDestTok>
+      Payout: +<Token.Name=RushBonus> cr + Rare Crate
+
+      <Token.Name=FeedbackTok>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#86EFAC">Deliver Active High-Stakes Cargo</font></b>  |  <font color="#CBD5E1">(<Token.Name=RushHours>h left) Claim 2x bonus + rare crate</font>'
+  ID: 731
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Accept Rush #1:</b> <Token.Name=RO0Qty>x <Token.Name=RO0Good> -> <Token.Name=RO0Dest>  |  <font color="#FDE047">+<Token.Name=RO0Bonus> cr (48h)</font>'
+  ID: 732
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Accept Rush #2:</b> <Token.Name=RO1Qty>x <Token.Name=RO1Good> -> <Token.Name=RO1Dest>  |  <font color="#FDE047">+<Token.Name=RO1Bonus> cr (48h)</font>'
+  ID: 733
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Refresh High-Stakes Board</b>  |  <font color="#CBD5E1">Roll 2 fresh 48h rush contracts</font>'
+  ID: 734
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#FCA5A5">Abandon Active Rush Contract</font></b>  |  <font color="#CBD5E1">Cancel current rush obligation</font>'
+  ID: 735
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw

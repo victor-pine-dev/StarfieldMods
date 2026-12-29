@@ -79,3 +79,13 @@ MenuItems:
   Target:
     MutagenObjectType: TerminalMenuItemSubmenu
     Submenu: 000816:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#FDE047">Broker Desk & Kiosk</font></b>  |  <font color="#CBD5E1">Maren Vance, 5-Step Trade Guild Ops, Rush Contracts & Kiosk Deploy</font>'
+  Flags:
+  - OverrideItemText
+  - CreatesNewWindow
+  ID: 7
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A6:StarfieldExchange.esm

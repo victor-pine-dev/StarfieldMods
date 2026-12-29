@@ -1,0 +1,33 @@
+FormKey: 0008A9:StarfieldExchange.esm
+EditorID: SE_TMLM_FutureDir
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: FUTURE DIRECTIVES BOARD
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: TRADE GUILD STRATEGIC BRIEFING
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      <b><font color="#D97706">[ DIRECTIVE ALPHA: FRONTIER TRADE NETWORK ]</font></b>
+      Active Restored Frontier Bases: <Token.Name=FRSitesCnt>  |  Charter Sell Bonus: +<Token.Name=CharterPct>% (max +12%)
+      - Mining Role (+4% Ore/Alloys/Metals): <Token.Name=SynMining>
+      - Trade Depot (-1% Broker Fee): <Token.Name=SynTrade>
+      - Research Role (+4% MedTech/Cyber/Optics/Hi-Tech): <Token.Name=SynRes>
+      - Agri-Farm Role (+4% Provisions/Spirits): <Token.Name=SynFarm>
+      - Security Escort: 3+ operational bases negate pirate transit cuts on high-value & Kryx routes.
+
+      <b><font color="#0284C7">[ DIRECTIVE BETA: DREAM HOME CONTRACTOR (PLANNED v2) ]</font></b>
+      Maren Vance's desk is slated to expand into the Trade Guild Home Contractor service:
+      - Room-by-room Dream Home furnishing contracts using credits & hauled materials.
+      - Direct cargo staging between Restored Frontier Bases, Dream Home, and Exchange Kiosks.
+
+      <b><font color="#16A34A">[ DIRECTIVE GAMMA: GALACTIC CHARTER MOGUL ]</font></b>
+      Trade Guild Operations Completed: <Token.Name=GuildStage> / 5
+      Complete all 5 Operations to unlock Guild Master status (+3% extra sell margin & contract bonus)
+      and record your Guild ranking inside your personal Starfield Dossier.
+  UseTemplatedText: False

@@ -1,0 +1,11 @@
+FormKey: 0008BF:StarfieldExchange.esm
+EditorID: SE_Tok_RushActive
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Active 48h Rush Delivery</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Active 48h Rush Delivery</font>'
+Flags: []
+BNAM: 4294967295

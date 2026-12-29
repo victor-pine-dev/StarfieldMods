@@ -82,6 +82,54 @@ Group EmpireGlobals
     GlobalVariable Property SE_Global_ContractsDone Auto Const
 EndGroup
 
+Group BrokerForms
+    RefCollectionAlias Property SE_Alias_Broker Auto Const
+    GlobalVariable Property SE_Global_GuildStage Auto Const
+    Activator Property SE_PhysicalKiosk Auto Const
+    ActorBase Property SE_NPC_Broker Auto Const
+    Keyword Property SE_LinkKioskHome Auto Const
+    Faction Property SE_BrokerFaction Auto Const
+    Form Property SE_Term_Broker_Constellation Auto Const
+    Form Property SE_Term_Broker_UC Auto Const
+    Form Property SE_Term_Broker_Ryujin Auto Const
+    Form Property SE_Term_Broker_Freestar Auto Const
+    Form Property SE_Term_Broker_NASA Auto Const
+    Form Property SE_Term_Broker_CrimsonFleet Auto Const
+    Form Property SE_Term_Broker_Slayton Auto Const
+EndGroup
+
+Group BrokerTokens
+    Message Property SE_Tok_KioskDeployed Auto Const
+    Message Property SE_Tok_KioskPacked Auto Const
+    Message Property SE_Tok_BrokerOn Auto Const
+    Message Property SE_Tok_BrokerOff Auto Const
+    Message Property SE_Tok_RumorReady Auto Const
+    Message Property SE_Tok_RumorCool Auto Const
+    Message Property SE_Tok_Op1 Auto Const
+    Message Property SE_Tok_Op2 Auto Const
+    Message Property SE_Tok_Op3 Auto Const
+    Message Property SE_Tok_Op4 Auto Const
+    Message Property SE_Tok_Op5 Auto Const
+    Message Property SE_Tok_OpDoneAll Auto Const
+    Message Property SE_Tok_RushUnlocked Auto Const
+    Message Property SE_Tok_RushLocked Auto Const
+    Message Property SE_Tok_RushActive Auto Const
+    Message Property SE_Tok_RushNone Auto Const
+    Message Property SE_Tok_MsgKioskDeployed Auto Const
+    Message Property SE_Tok_MsgKioskPacked Auto Const
+    Message Property SE_Tok_MsgBrokerToggled Auto Const
+    Message Property SE_Tok_MsgRumorBought Auto Const
+    Message Property SE_Tok_MsgRumorCool Auto Const
+    Message Property SE_Tok_MsgOpClaimed Auto Const
+    Message Property SE_Tok_MsgOpNotReady Auto Const
+    Message Property SE_Tok_MsgRushLocked Auto Const
+    Message Property SE_Tok_MsgRushAccepted Auto Const
+    Message Property SE_Tok_MsgRushDelivered Auto Const
+    Message Property SE_Tok_MsgRushAbandoned Auto Const
+    Message Property SE_Tok_MsgRushRefreshed Auto Const
+    Message Property SE_Tok_MsgRushBusy Auto Const
+EndGroup
+
 Bool bSlateGranted = false
 Bool bMarketInit = false
 Int ThemeIndex = 6
@@ -132,30 +180,59 @@ Int CachedFRSites = 0
 Int CachedFRRoleMask = 0
 Int CachedFRGrowth = 0
 
+; v1.4 Trade Guild Broker & Deployable Kiosk state (appended to preserve save layout)
+ObjectReference HiddenBrokerRef
+Int HiddenBrokerTheme = -1
+Bool bBrokerTokensPrimed = false
+ObjectReference DeployedKioskRef
+ObjectReference DeployedBrokerRef
+Bool bBrokerEnabled = true
+Int GuildStage = 0
+Int OpProfitTrades = 0
+Int OpReliefDelivered = 0
+Int OpShadowDelivered = 0
+Float LastRumorGameTime = -10.0
+Int RushConGood = -1
+Int RushConDest = 0
+Int RushConQty = 0
+Int RushConBonus = 0
+Int RushConHours = 0
+Int RushRewardIdx = 14
+Int RushRewardQty = 12
+Int[] RushOfferGood
+Int[] RushOfferDest
+Int[] RushOfferQty
+Int[] RushOfferBonus
+
 ; ============================================================================
 ; Init, Save Reload & 24h Dynamic Market Simulation
 ; ============================================================================
 
 Event OnQuestInit()
     EnsureInitialized()
+    EnsureV14Initialized()
     EnsureStarterSlate()
     RegisterHooks()
     RefreshFrontierSynergy()
     SyncExchangeGlobals()
+    SyncGuildObjectives()
     StartTimerGameTime(24.0, 1)
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
     bTokensPrimed = false
+    bBrokerTokensPrimed = false
     bCharterChecked = false
     LastRoutesVersion = 0
     LastHubSheetVersion = 0
     LastHubSheetIdx = -1
     EnsureInitialized()
+    EnsureV14Initialized()
     EnsureStarterSlate()
     RegisterHooks()
     RefreshFrontierSynergy()
     SyncExchangeGlobals()
+    SyncGuildObjectives()
 EndEvent
 
 Function RegisterHooks()
@@ -165,6 +242,12 @@ Function RegisterHooks()
     EndIf
     If HiddenTerminalRef != None
         RegisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
+    EndIf
+    If HiddenBrokerRef != None
+        RegisterForRemoteEvent(HiddenBrokerRef, "OnTerminalMenuItemRun")
+    EndIf
+    If DeployedBrokerRef != None
+        RegisterForRemoteEvent(DeployedBrokerRef, "OnActivate")
     EndIf
 EndFunction
 
@@ -458,6 +541,9 @@ Int Function GetBrokerFeePct()
     If HasFRRoleBit(2) ; Trade Depot synergy: -1% brokerage fee
         fee -= 1
     EndIf
+    If GuildStage >= 2 ; Op 2 VIP Broker Fee Cut: -1% brokerage fee
+        fee -= 1
+    EndIf
     If fee < 0
         fee = 0
     EndIf
@@ -512,6 +598,9 @@ Function SyncExchangeGlobals()
     EndIf
     If SE_Global_ContractsDone != None
         SE_Global_ContractsDone.SetValue(ContractsDone as Float)
+    EndIf
+    If SE_Global_GuildStage != None
+        SE_Global_GuildStage.SetValue(GuildStage as Float)
     EndIf
 EndFunction
 
@@ -589,7 +678,11 @@ Function ApplyTradeRisk(Actor akPlayer, Int aiGood, Int aiHub, Int aiTradeValue)
     EndIf
 
     ; Case 1: Lawful-hub Customs Inspection on Black-Market Tech
-    If aiGood == 10 && aiHub != 6 && Utility.RandomInt(1, 100) <= 35
+    Int customsChance = 35
+    If GuildStage >= 4 ; Op 4 Smuggler's Bypass
+        customsChance = 17
+    EndIf
+    If aiGood == 10 && aiHub != 6 && Utility.RandomInt(1, 100) <= customsChance
         Int fine = (aiTradeValue * 12) / 100
         Int avail = akPlayer.GetItemCount(Credits001)
         If fine > avail
@@ -711,7 +804,8 @@ Int Function GetSellPrice(Int aiGood, Int aiHub)
     Int fee = GetBrokerFeePct()
     Int charterBonus = GetCharterSellBonusPct()
     Int roleBonus = GetRoleMarginBonusPct(aiGood)
-    Int pr = (mid * (100 - fee + charterBonus + roleBonus)) / 100
+    Int guildBonus = GetGuildMasterBonusPct()
+    Int pr = (mid * (100 - fee + charterBonus + roleBonus + guildBonus)) / 100
     If pr < 4
         pr = 4
     EndIf
@@ -762,6 +856,16 @@ Function AdvanceMarketCycle()
             ActiveConGood = -1
             ActiveConHours = 0
             Debug.Notification("Galactic Exchange: Active Haul Contract expired.")
+        EndIf
+    EndIf
+
+    If RushConGood >= 0
+        RushConHours -= 24
+        If RushConHours <= 0
+            RushConGood = -1
+            RushConHours = 0
+            SetObjectiveDisplayed(60, false)
+            Debug.Notification("Trade Guild: Active High-Stakes Rush Contract expired.")
         EndIf
     EndIf
 EndFunction
@@ -982,12 +1086,22 @@ Function SellCommodity(Int aiGood, Int aiQty, Actor akPlayer)
     TotalRevenue += payout
     TotalTrades += 1
     MarketStateVersion += 1
+    If profit >= 2000
+        OpProfitTrades += 1
+    EndIf
+    If (aiGood == 0 || aiGood == 4) && (GetBaseMult(aiGood, hub) >= 120 || GetNewsDeltaPct(aiGood, hub) >= 25)
+        OpReliefDelivered += qty
+    EndIf
+    If aiGood == 10 && hub != 6
+        OpShadowDelivered += qty
+    EndIf
     If (totalOwn - qty) <= 0
         AvgCost[aiGood] = 0
     EndIf
     LastFeedbackCode = 7 ; Sold
     Debug.Notification("Sold " + qty + "x unit(s) for " + payout + " cr (Net: " + profit + " cr).")
     ApplyTradeRisk(akPlayer, aiGood, hub, payout)
+    AutoCheckGuildOps(akPlayer)
     SyncExchangeGlobals()
 EndFunction
 
@@ -1006,6 +1120,7 @@ Function QuickSellAllCrates(Actor akPlayer)
 
     Int totalCrates = 0
     Int totalPayout = 0
+    Int totalProfit = 0
     Bool soldContraband = false
     Int g = 0
     While g < 12
@@ -1015,13 +1130,21 @@ Function QuickSellAllCrates(Actor akPlayer)
             If cnt > 0
                 home.RemoveItem(f, cnt, false)
                 Int payout = cnt * GetSellPrice(g, hub)
+                Int itemProf = payout - (cnt * AvgCost[g])
                 totalPayout += payout
+                totalProfit += itemProf
                 totalCrates += cnt
                 If g == 10
                     soldContraband = true
+                    If hub != 6
+                        OpShadowDelivered += cnt
+                    EndIf
+                EndIf
+                If (g == 0 || g == 4) && (GetBaseMult(g, hub) >= 120 || GetNewsDeltaPct(g, hub) >= 25)
+                    OpReliefDelivered += cnt
                 EndIf
                 SetStock(g, hub, GetStock(g, hub) + cnt)
-                NetProfit += payout - (cnt * AvgCost[g])
+                NetProfit += itemProf
                 AvgCost[g] = 0
             EndIf
         EndIf
@@ -1033,6 +1156,9 @@ Function QuickSellAllCrates(Actor akPlayer)
         TotalRevenue += totalPayout
         TotalTrades += 1
         MarketStateVersion += 1
+        If totalProfit >= 2000
+            OpProfitTrades += 1
+        EndIf
         LastFeedbackCode = 9 ; QuickSold
         Debug.Notification("Quick-sold " + totalCrates + " Trade Crate(s) for " + totalPayout + " cr!")
         Int riskGood = -1
@@ -1040,6 +1166,7 @@ Function QuickSellAllCrates(Actor akPlayer)
             riskGood = 10
         EndIf
         ApplyTradeRisk(akPlayer, riskGood, hub, totalPayout)
+        AutoCheckGuildOps(akPlayer)
         SyncExchangeGlobals()
     Else
         LastFeedbackCode = 10 ; NoCrates
@@ -1122,16 +1249,24 @@ Function DeliverActiveContract(Actor akPlayer)
     EndIf
 
     Int saleVal = ActiveConQty * GetSellPrice(ActiveConGood, hub)
-    Int totalPay = saleVal + ActiveConBonus
+    Int bonusPay = ActiveConBonus
+    If GuildStage >= 5
+        bonusPay = (bonusPay * 103) / 100
+    EndIf
+    Int totalPay = saleVal + bonusPay
     akPlayer.AddItem(Credits001, totalPay, false)
-    NetProfit += ActiveConBonus + (saleVal - (ActiveConQty * AvgCost[ActiveConGood]))
+    NetProfit += bonusPay + (saleVal - (ActiveConQty * AvgCost[ActiveConGood]))
     TotalRevenue += totalPay
     ContractsDone += 1
+    If (ActiveConGood == 0 || ActiveConGood == 4) && (GetBaseMult(ActiveConGood, hub) >= 120 || GetNewsDeltaPct(ActiveConGood, hub) >= 25)
+        OpReliefDelivered += ActiveConQty
+    EndIf
     MarketStateVersion += 1
     ActiveConGood = -1
     ActiveConHours = 0
     LastFeedbackCode = 12 ; ConDelivered
-    Debug.Notification("Contract delivered! Earned " + totalPay + " cr (includes +" + ActiveConBonus + " cr bonus)!")
+    Debug.Notification("Contract delivered! Earned " + totalPay + " cr (includes +" + bonusPay + " cr bonus)!")
+    AutoCheckGuildOps(akPlayer)
     SyncExchangeGlobals()
 EndFunction
 
@@ -1297,6 +1432,32 @@ Message Function GetFeedbackMessage()
         Return SE_Tok_MsgCustomsFine
     ElseIf LastFeedbackCode == 22
         Return SE_Tok_MsgPirateCut
+    ElseIf LastFeedbackCode == 23
+        Return SE_Tok_MsgKioskDeployed
+    ElseIf LastFeedbackCode == 24
+        Return SE_Tok_MsgKioskPacked
+    ElseIf LastFeedbackCode == 25
+        Return SE_Tok_MsgBrokerToggled
+    ElseIf LastFeedbackCode == 26
+        Return SE_Tok_MsgRumorBought
+    ElseIf LastFeedbackCode == 27
+        Return SE_Tok_MsgRumorCool
+    ElseIf LastFeedbackCode == 28
+        Return SE_Tok_MsgOpClaimed
+    ElseIf LastFeedbackCode == 29
+        Return SE_Tok_MsgOpNotReady
+    ElseIf LastFeedbackCode == 30
+        Return SE_Tok_MsgRushLocked
+    ElseIf LastFeedbackCode == 31
+        Return SE_Tok_MsgRushAccepted
+    ElseIf LastFeedbackCode == 32
+        Return SE_Tok_MsgRushDelivered
+    ElseIf LastFeedbackCode == 33
+        Return SE_Tok_MsgRushAbandoned
+    ElseIf LastFeedbackCode == 34
+        Return SE_Tok_MsgRushRefreshed
+    ElseIf LastFeedbackCode == 35
+        Return SE_Tok_MsgRushBusy
     EndIf
     Return SE_Tok_MsgReady
 EndFunction
@@ -1435,6 +1596,7 @@ Function PopulateSubpageOnlyFast(ObjectReference t, Actor p, Int aiHub, Spaceshi
 
     Int fee = GetBrokerFeePct()
     Int charterBonus = GetCharterSellBonusPct()
+    Int guildBonus = GetGuildMasterBonusPct()
 
     Int g = 0
     While g < 20
@@ -1448,7 +1610,7 @@ Function PopulateSubpageOnlyFast(ObjectReference t, Actor p, Int aiHub, Spaceshi
         If bp < 5
             bp = 5
         EndIf
-        Int sp = (mid * (100 - fee + charterBonus + roleBonus)) / 100
+        Int sp = (mid * (100 - fee + charterBonus + roleBonus + guildBonus)) / 100
         If sp < 4
             sp = 4
         EndIf
@@ -1464,6 +1626,7 @@ Function PopulateSubpageOnlyFast(ObjectReference t, Actor p, Int aiHub, Spaceshi
     PopulateBestRoutes(t, akHome)
     PopulateHubSheet(t, ViewHubIndex)
     PopulateContractTokens(t)
+    PopulateBrokerTokens(t)
 EndFunction
 
 Function PopulateOrderDeskTokens(ObjectReference t, Actor p, Int aiHub)
@@ -1489,6 +1652,7 @@ Function PopulateBestRoutes(ObjectReference t, SpaceshipReference akHome = None)
 
     Int fee = GetBrokerFeePct()
     Int charterBonus = GetCharterSellBonusPct()
+    Int guildBonus = GetGuildMasterBonusPct()
 
     Int shipCap = 450
     SpaceshipReference home = akHome
@@ -1529,7 +1693,7 @@ Function PopulateBestRoutes(ObjectReference t, SpaceshipReference akHome = None)
             If bp < 5
                 bp = 5
             EndIf
-            Int sp = (mid * (100 - fee + charterBonus + roleBonus)) / 100
+            Int sp = (mid * (100 - fee + charterBonus + roleBonus + guildBonus)) / 100
             If sp < 4
                 sp = 4
             EndIf
@@ -1628,6 +1792,7 @@ Function PopulateHubSheet(ObjectReference t, Int aiHub)
     EndIf
     Int fee = GetBrokerFeePct()
     Int charterBonus = GetCharterSellBonusPct()
+    Int guildBonus = GetGuildMasterBonusPct()
     Int g = 0
     While g < 20
         Int mid = GetMidPrice(g, aiHub)
@@ -1640,7 +1805,7 @@ Function PopulateHubSheet(ObjectReference t, Int aiHub)
         If bp < 5
             bp = 5
         EndIf
-        Int sp = (mid * (100 - fee + charterBonus + roleBonus)) / 100
+        Int sp = (mid * (100 - fee + charterBonus + roleBonus + guildBonus)) / 100
         If sp < 4
             sp = 4
         EndIf
@@ -1681,16 +1846,28 @@ Function PopulateContractTokens(ObjectReference t)
 EndFunction
 
 Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMenuItemID, TerminalMenu akTerminalBase, ObjectReference akTerminalRef)
-    If akSender != HiddenTerminalRef && akTerminalRef != HiddenTerminalRef
+    Bool isSlate = (akSender == HiddenTerminalRef || akTerminalRef == HiddenTerminalRef)
+    Bool isBroker = (akSender == HiddenBrokerRef || akTerminalRef == HiddenBrokerRef)
+    If !isSlate && !isBroker
         Return
     EndIf
     ObjectReference tRef = akTerminalRef
     If tRef == None
-        tRef = HiddenTerminalRef
+        If isBroker
+            tRef = HiddenBrokerRef
+        Else
+            tRef = HiddenTerminalRef
+        EndIf
     EndIf
     Actor p = Game.GetPlayer()
     If tRef == None || p == None
         Return
+    EndIf
+
+    If isBroker
+        bTokensPrimed = false
+    Else
+        bBrokerTokensPrimed = false
     EndIf
 
     If auiMenuItemID == 103
@@ -1776,6 +1953,52 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
     ElseIf auiMenuItemID == 920
         bUseClassicPopup = true
         Debug.Notification("Switched to Classic MessageBox Mode. Reopen the slate anytime.")
+    ElseIf auiMenuItemID == 710
+        BuyMarketRumorLead(p)
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 711
+        DeployKioskAndBroker(p)
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 712
+        PackUpKioskAndBroker(true)
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 713
+        ToggleBrokerNPC(p)
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 721
+        If TryAdvanceGuildOp(p)
+            LastFeedbackCode = 28
+        Else
+            LastFeedbackCode = 29
+        EndIf
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 722
+        RefreshFrontierSynergy()
+        SyncGuildObjectives()
+        LastFeedbackCode = 18
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 731
+        DeliverRushContract(p)
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 732 || auiMenuItemID == 733
+        AcceptRushContract(auiMenuItemID - 732)
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 734
+        If GuildStage < 3
+            LastFeedbackCode = 30
+        Else
+            RollRushContracts()
+            LastFeedbackCode = 34
+        EndIf
+        PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 735
+        If RushConGood >= 0
+            RushConGood = -1
+            RushConHours = 0
+            SetObjectiveDisplayed(60, false)
+            LastFeedbackCode = 33
+        EndIf
+        PopulateSubpageTokens(tRef, p)
     EndIf
 EndEvent
 
@@ -1807,5 +2030,563 @@ Function OpenClassicMenu(Actor akPlayer)
         Else
             Return
         EndIf
+    EndWhile
+EndFunction
+
+; ============================================================================
+; v1.4 Trade Guild Broker, Physical Kiosk, 5-Step Ops & High-Stakes Rush
+; ============================================================================
+
+Function EnsureV14Initialized()
+    If RushOfferGood == None || RushOfferGood.Length != 2
+        RushOfferGood = new Int[2]
+        RushOfferDest = new Int[2]
+        RushOfferQty = new Int[2]
+        RushOfferBonus = new Int[2]
+        RollRushContracts()
+    EndIf
+    If RushRewardIdx < 12 || RushRewardIdx > 19
+        RushRewardIdx = 14
+        RushRewardQty = 12
+    EndIf
+EndFunction
+
+Int Function GetGuildMasterBonusPct()
+    If GuildStage >= 5
+        Return 3
+    EndIf
+    Return 0
+EndFunction
+
+Form Function GetBrokerTerminalForm(Int aiTheme)
+    If aiTheme == 1 && SE_Term_Broker_UC != None
+        Return SE_Term_Broker_UC
+    ElseIf aiTheme == 2 && SE_Term_Broker_Ryujin != None
+        Return SE_Term_Broker_Ryujin
+    ElseIf aiTheme == 3 && SE_Term_Broker_Freestar != None
+        Return SE_Term_Broker_Freestar
+    ElseIf aiTheme == 4 && SE_Term_Broker_NASA != None
+        Return SE_Term_Broker_NASA
+    ElseIf aiTheme == 5 && SE_Term_Broker_CrimsonFleet != None
+        Return SE_Term_Broker_CrimsonFleet
+    ElseIf aiTheme == 6 && SE_Term_Broker_Slayton != None
+        Return SE_Term_Broker_Slayton
+    EndIf
+    Return SE_Term_Broker_Constellation
+EndFunction
+
+Function OpenBrokerOS(Actor akPlayer)
+    EnsureInitialized()
+    EnsureV14Initialized()
+    If akPlayer == None
+        Return
+    EndIf
+    Form termForm = GetBrokerTerminalForm(ThemeIndex)
+    If termForm == None
+        OpenTerminalOS(akPlayer)
+        Return
+    EndIf
+
+    If HiddenBrokerRef != None && HiddenBrokerTheme != ThemeIndex
+        UnregisterForRemoteEvent(HiddenBrokerRef, "OnTerminalMenuItemRun")
+        HiddenBrokerRef.DisableNoWait(false)
+        HiddenBrokerRef.Delete()
+        HiddenBrokerRef = None
+        bBrokerTokensPrimed = false
+        LastRoutesVersion = 0
+        LastHubSheetVersion = 0
+        LastHubSheetIdx = -1
+    EndIf
+
+    Bool needsWarmup = false
+    If HiddenBrokerRef == None
+        HiddenBrokerRef = akPlayer.PlaceAtMe(termForm, 1, true, false, false)
+        HiddenBrokerTheme = ThemeIndex
+        needsWarmup = true
+        If HiddenBrokerRef != None
+            RegisterForRemoteEvent(HiddenBrokerRef, "OnTerminalMenuItemRun")
+        EndIf
+    EndIf
+
+    If HiddenBrokerRef == None
+        OpenTerminalOS(akPlayer)
+        Return
+    EndIf
+
+    If needsWarmup || HiddenBrokerRef.IsDisabled() || !HiddenBrokerRef.Is3DLoaded() || HiddenBrokerRef.GetParentCell() != akPlayer.GetParentCell() || HiddenBrokerRef.GetDistance(akPlayer) > 150.0
+        HiddenBrokerRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
+        HiddenBrokerRef.SetScale(0.001)
+        HiddenBrokerRef.EnableNoWait(false)
+        HiddenBrokerRef.WaitFor3DLoad()
+    EndIf
+
+    Int hub = DetectCurrentHubIndex(akPlayer)
+    SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
+    LastFeedbackCode = 0
+    RefreshFrontierSynergy()
+
+    Bool ok = false
+    If !bBrokerTokensPrimed
+        PopulateAllTokensFast(HiddenBrokerRef, akPlayer, hub, home)
+        bBrokerTokensPrimed = true
+        ok = HiddenBrokerRef.Activate(akPlayer, true)
+    Else
+        PopulateDesktopTokensFast(HiddenBrokerRef, akPlayer, hub, home)
+        PopulateBrokerTokens(HiddenBrokerRef)
+        ok = HiddenBrokerRef.Activate(akPlayer, true)
+        If ok
+            PopulateSubpageOnlyFast(HiddenBrokerRef, akPlayer, hub, home)
+        EndIf
+    EndIf
+
+    If !ok
+        Debug.Notification("Broker Terminal blocked here - opening Exchange Slate view.")
+        OpenTerminalOS(akPlayer)
+    EndIf
+EndFunction
+
+Function DeployKioskAndBroker(Actor akPlayer)
+    If akPlayer == None || SE_PhysicalKiosk == None
+        Return
+    EndIf
+    PackUpKioskAndBroker(false)
+
+    Float ang = akPlayer.GetAngleZ()
+    Float[] kOff = new Float[3]
+    kOff[0] = Math.Sin(ang) * 1.8
+    kOff[1] = Math.Cos(ang) * 1.8
+    kOff[2] = 0.0
+
+    DeployedKioskRef = akPlayer.PlaceAtMe(SE_PhysicalKiosk, 1, true, false, false, kOff, None, false)
+    If DeployedKioskRef != None
+        DeployedKioskRef.SetAngle(0.0, 0.0, ang + 180.0)
+        DeployedKioskRef.EnableNoWait(false)
+    EndIf
+
+    If bBrokerEnabled && SE_NPC_Broker != None && DeployedKioskRef != None
+        SpawnBrokerNearKiosk(ang)
+    EndIf
+
+    LastFeedbackCode = 23
+    Debug.Notification("Exchange Kiosk deployed! Activate the kiosk or Maren Vance anytime.")
+EndFunction
+
+Function SpawnBrokerNearKiosk(Float afBaseAngle)
+    If DeployedKioskRef == None || SE_NPC_Broker == None
+        Return
+    EndIf
+    If DeployedBrokerRef != None
+        UnregisterForRemoteEvent(DeployedBrokerRef, "OnActivate")
+        If SE_Alias_Broker != None
+            SE_Alias_Broker.RemoveRef(DeployedBrokerRef)
+        EndIf
+        DeployedBrokerRef.DisableNoWait(false)
+        DeployedBrokerRef.Delete()
+        DeployedBrokerRef = None
+    EndIf
+
+    Float bAng = afBaseAngle + 35.0
+    Float[] bOff = new Float[3]
+    bOff[0] = Math.Sin(bAng) * 1.5
+    bOff[1] = Math.Cos(bAng) * 1.5
+    bOff[2] = 0.0
+
+    DeployedBrokerRef = DeployedKioskRef.PlaceAtMe(SE_NPC_Broker, 1, true, false, false, bOff, None, true)
+    If DeployedBrokerRef != None
+        DeployedBrokerRef.SetAngle(0.0, 0.0, afBaseAngle + 180.0)
+        DeployedBrokerRef.BlockActivation(true, false)
+        If SE_LinkKioskHome != None
+            DeployedBrokerRef.SetLinkedRef(DeployedKioskRef, SE_LinkKioskHome)
+        EndIf
+        If SE_Alias_Broker != None
+            SE_Alias_Broker.AddRef(DeployedBrokerRef)
+        EndIf
+        Actor bAct = DeployedBrokerRef as Actor
+        If bAct != None
+            bAct.SetEssential(true)
+            If SE_BrokerFaction != None
+                bAct.AddToFaction(SE_BrokerFaction)
+            EndIf
+            bAct.EvaluatePackage()
+        EndIf
+        RegisterForRemoteEvent(DeployedBrokerRef, "OnActivate")
+    EndIf
+EndFunction
+
+Function PackUpKioskAndBroker(Bool abNotify)
+    If DeployedBrokerRef != None
+        UnregisterForRemoteEvent(DeployedBrokerRef, "OnActivate")
+        If SE_Alias_Broker != None
+            SE_Alias_Broker.RemoveRef(DeployedBrokerRef)
+        EndIf
+        DeployedBrokerRef.DisableNoWait(false)
+        DeployedBrokerRef.Delete()
+        DeployedBrokerRef = None
+    EndIf
+    If DeployedKioskRef != None
+        DeployedKioskRef.DisableNoWait(false)
+        DeployedKioskRef.Delete()
+        DeployedKioskRef = None
+    EndIf
+    If abNotify
+        LastFeedbackCode = 24
+        Debug.Notification("Physical Exchange Kiosk & Maren Vance packed up.")
+    EndIf
+EndFunction
+
+Function ToggleBrokerNPC(Actor akPlayer)
+    bBrokerEnabled = !bBrokerEnabled
+    If DeployedKioskRef != None
+        If bBrokerEnabled
+            Float ang = 0.0
+            If akPlayer != None
+                ang = akPlayer.GetAngleZ()
+            Else
+                ang = DeployedKioskRef.GetAngleZ() + 180.0
+            EndIf
+            SpawnBrokerNearKiosk(ang)
+            Debug.Notification("Broker NPC: Maren Vance ON (stationed at your Kiosk).")
+        ElseIf DeployedBrokerRef != None
+            UnregisterForRemoteEvent(DeployedBrokerRef, "OnActivate")
+            If SE_Alias_Broker != None
+                SE_Alias_Broker.RemoveRef(DeployedBrokerRef)
+            EndIf
+            DeployedBrokerRef.DisableNoWait(false)
+            DeployedBrokerRef.Delete()
+            DeployedBrokerRef = None
+            Debug.Notification("Broker NPC: OFF (Kiosk-only mode).")
+        EndIf
+    Else
+        If bBrokerEnabled
+            Debug.Notification("Broker NPC: ON (Maren will spawn when you deploy the Kiosk).")
+        Else
+            Debug.Notification("Broker NPC: OFF (Kiosk-only mode on next deploy).")
+        EndIf
+    EndIf
+    LastFeedbackCode = 25
+EndFunction
+
+Event ObjectReference.OnActivate(ObjectReference akSender, ObjectReference akActionRef)
+    Actor p = Game.GetPlayer()
+    If akSender == DeployedBrokerRef && akActionRef == p
+        OpenBrokerOS(p)
+    EndIf
+EndEvent
+
+Function SyncGuildObjectives()
+    Int i = 0
+    While i < 5
+        Int objId = (i + 1) * 10
+        If i < GuildStage
+            SetObjectiveCompleted(objId, true)
+        ElseIf i == GuildStage
+            SetObjectiveDisplayed(objId, true)
+        Else
+            SetObjectiveDisplayed(objId, false)
+        EndIf
+        i += 1
+    EndWhile
+    If RushConGood >= 0
+        SetObjectiveDisplayed(60, true)
+    Else
+        SetObjectiveDisplayed(60, false)
+    EndIf
+EndFunction
+
+Bool Function IsCurrentOpReady()
+    If GuildStage == 0
+        Return OpProfitTrades >= 2
+    ElseIf GuildStage == 1
+        Return OpReliefDelivered >= 4
+    ElseIf GuildStage == 2
+        Return ContractsDone >= 2
+    ElseIf GuildStage == 3
+        Return OpShadowDelivered >= 2
+    ElseIf GuildStage == 4
+        Return NetProfit >= 100000 || (CachedFRSites >= 2 && NetProfit >= 50000)
+    EndIf
+    Return false
+EndFunction
+
+Bool Function TryAdvanceGuildOp(Actor akPlayer)
+    If akPlayer == None || GuildStage >= 5
+        Return false
+    EndIf
+    If !IsCurrentOpReady()
+        Return false
+    EndIf
+
+    Int doneIdx = GuildStage
+    Int doneObj = (doneIdx + 1) * 10
+    Int reward = 1500
+    String perkNote = "Insider Tips unlocked!"
+    If doneIdx == 1
+        reward = 3500
+        perkNote = "VIP Broker Fee Cut (-1% fee permanently)!"
+    ElseIf doneIdx == 2
+        reward = 6000
+        perkNote = "High-Stakes Rush Contracts unlocked!"
+    ElseIf doneIdx == 3
+        reward = 10000
+        perkNote = "Smuggler's Bypass (35% -> 17% customs risk)!"
+    ElseIf doneIdx == 4
+        reward = 20000
+        perkNote = "Guild Master Dividend (+3% sell & contract bonus)!"
+    EndIf
+
+    If Credits001 != None
+        akPlayer.AddItem(Credits001, reward, false)
+    EndIf
+    SetObjectiveCompleted(doneObj, true)
+    GuildStage += 1
+    If GuildStage < 5
+        SetObjectiveDisplayed((GuildStage + 1) * 10, true)
+    EndIf
+    MarketStateVersion += 1
+    SyncExchangeGlobals()
+    Debug.Notification("Trade Guild Op " + GuildStage + " complete! +" + reward + " cr | " + perkNote)
+    Return true
+EndFunction
+
+Function AutoCheckGuildOps(Actor akPlayer)
+    Int iterGuard = 0
+    While iterGuard < 5 && GuildStage < 5 && TryAdvanceGuildOp(akPlayer)
+        iterGuard += 1
+    EndWhile
+EndFunction
+
+Bool Function IsRumorReady()
+    Float now = Utility.GetCurrentGameTime()
+    Return (now - LastRumorGameTime) >= 0.5
+EndFunction
+
+Function BuyMarketRumorLead(Actor akPlayer)
+    If akPlayer == None || Credits001 == None
+        Return
+    EndIf
+    If !IsRumorReady()
+        LastFeedbackCode = 27
+        Debug.Notification("Maren needs 12h in-game to verify fresh market intel.")
+        Return
+    EndIf
+    If akPlayer.GetItemCount(Credits001) < 500
+        LastFeedbackCode = 3
+        Debug.Notification("Need 500 cr for a Market Rumor Lead.")
+        Return
+    EndIf
+
+    akPlayer.RemoveItem(Credits001, 500, false)
+    Int nextNews = Utility.RandomInt(1, 8)
+    If nextNews == NewsEvent
+        nextNews = (nextNews % 8) + 1
+    EndIf
+    NewsEvent = nextNews
+    LastRumorGameTime = Utility.GetCurrentGameTime()
+    MarketStateVersion += 1
+    LastFeedbackCode = 26
+    Debug.Notification("Market Rumor acquired! New +40% Galactic News surge live in Best Routes.")
+EndFunction
+
+Function RollRushContracts()
+    If RushOfferGood == None || RushOfferGood.Length != 2
+        RushOfferGood = new Int[2]
+        RushOfferDest = new Int[2]
+        RushOfferQty = new Int[2]
+        RushOfferBonus = new Int[2]
+    EndIf
+    Int i = 0
+    While i < 2
+        Int g = Utility.RandomInt(0, 11)
+        Int dest = Utility.RandomInt(0, 7)
+        Int qty = Utility.RandomInt(4, 9)
+        Int baseB = (qty * BasePrices[g]) / 3
+        If baseB < 1200
+            baseB = 1200
+        EndIf
+        RushOfferGood[i] = g
+        RushOfferDest[i] = dest
+        RushOfferQty[i] = qty
+        RushOfferBonus[i] = baseB * 2
+        i += 1
+    EndWhile
+EndFunction
+
+Function AcceptRushContract(Int aiIdx)
+    If GuildStage < 3
+        LastFeedbackCode = 30
+        Debug.Notification("Complete Trade Guild Op 3 to unlock High-Stakes Rush Contracts.")
+        Return
+    EndIf
+    If RushConGood >= 0
+        LastFeedbackCode = 35
+        Return
+    EndIf
+    If aiIdx < 0 || aiIdx > 1
+        Return
+    EndIf
+    EnsureV14Initialized()
+    RushConGood = RushOfferGood[aiIdx]
+    RushConDest = RushOfferDest[aiIdx]
+    RushConQty = RushOfferQty[aiIdx]
+    RushConBonus = RushOfferBonus[aiIdx]
+    RushConHours = 48
+    Int rollR = Utility.RandomInt(0, 2)
+    If rollR == 0
+        RushRewardIdx = 14 ; Titanium
+        RushRewardQty = 15
+    ElseIf rollR == 1
+        RushRewardIdx = 17 ; Zero Wire
+        RushRewardQty = 10
+    Else
+        RushRewardIdx = 19 ; Vytinium Fuel Rod
+        RushRewardQty = 2
+    EndIf
+    SetObjectiveDisplayed(60, true)
+    LastFeedbackCode = 31
+    Debug.Notification("High-Stakes Rush accepted! Deliver within 48h for 2x bonus + rare crate.")
+EndFunction
+
+Function DeliverRushContract(Actor akPlayer)
+    If akPlayer == None
+        Return
+    EndIf
+    If GuildStage < 3
+        LastFeedbackCode = 30
+        Return
+    EndIf
+    If RushConGood < 0
+        LastFeedbackCode = 14
+        Return
+    EndIf
+    Int hub = DetectCurrentHubIndex(akPlayer)
+    If hub != RushConDest
+        LastFeedbackCode = 13
+        Debug.Notification("Fly to the High-Stakes Rush destination system to deliver.")
+        Return
+    EndIf
+    Int own = GetOwnedCount(RushConGood, akPlayer)
+    If own < RushConQty
+        LastFeedbackCode = 14
+        Debug.Notification("Missing required Rush cargo (" + own + " / " + RushConQty + ").")
+        Return
+    EndIf
+
+    Form f = CommodityForms[RushConGood]
+    SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
+    Int shipOwn = 0
+    If home != None && f != None
+        shipOwn = home.GetItemCount(f)
+    EndIf
+    Int fromShip = RushConQty
+    If fromShip > shipOwn
+        fromShip = shipOwn
+    EndIf
+    Int fromInv = RushConQty - fromShip
+    If fromShip > 0 && home != None
+        home.RemoveItem(f, fromShip, false)
+    EndIf
+    If fromInv > 0
+        akPlayer.RemoveItem(f, fromInv, false)
+    EndIf
+
+    Int saleVal = RushConQty * GetSellPrice(RushConGood, hub)
+    Int bonusPay = RushConBonus
+    If GuildStage >= 5
+        bonusPay = (bonusPay * 103) / 100
+    EndIf
+    Int totalPay = saleVal + bonusPay
+    akPlayer.AddItem(Credits001, totalPay, false)
+
+    If CommodityForms != None && RushRewardIdx < CommodityForms.Length && CommodityForms[RushRewardIdx] != None
+        If home != None
+            home.AddItem(CommodityForms[RushRewardIdx], RushRewardQty, false)
+        Else
+            akPlayer.AddItem(CommodityForms[RushRewardIdx], RushRewardQty, false)
+        EndIf
+    EndIf
+
+    NetProfit += bonusPay + (saleVal - (RushConQty * AvgCost[RushConGood]))
+    TotalRevenue += totalPay
+    ContractsDone += 1
+    MarketStateVersion += 1
+    RushConGood = -1
+    RushConHours = 0
+    SetObjectiveDisplayed(60, false)
+    LastFeedbackCode = 32
+    Debug.Notification("High-Stakes Rush delivered! +" + totalPay + " cr & +" + RushRewardQty + " rare resource reward!")
+    AutoCheckGuildOps(akPlayer)
+    SyncExchangeGlobals()
+EndFunction
+
+Function PopulateBrokerTokens(ObjectReference t)
+    If t == None
+        Return
+    EndIf
+    EnsureV14Initialized()
+
+    t.AddTextReplacementValue("GuildStage", GuildStage)
+    t.AddTextReplacementValue("Op1Cnt", OpProfitTrades)
+    t.AddTextReplacementValue("Op2Cnt", OpReliefDelivered)
+    t.AddTextReplacementValue("Op4Cnt", OpShadowDelivered)
+
+    If GuildStage == 0
+        SetTok(t, "CurOpTitleTok", SE_Tok_Op1)
+    ElseIf GuildStage == 1
+        SetTok(t, "CurOpTitleTok", SE_Tok_Op2)
+    ElseIf GuildStage == 2
+        SetTok(t, "CurOpTitleTok", SE_Tok_Op3)
+    ElseIf GuildStage == 3
+        SetTok(t, "CurOpTitleTok", SE_Tok_Op4)
+    ElseIf GuildStage == 4
+        SetTok(t, "CurOpTitleTok", SE_Tok_Op5)
+    Else
+        SetTok(t, "CurOpTitleTok", SE_Tok_OpDoneAll)
+    EndIf
+
+    If DeployedKioskRef != None
+        SetTok(t, "KioskStatTok", SE_Tok_KioskDeployed)
+    Else
+        SetTok(t, "KioskStatTok", SE_Tok_KioskPacked)
+    EndIf
+    If bBrokerEnabled
+        SetTok(t, "BrokerNpcTok", SE_Tok_BrokerOn)
+    Else
+        SetTok(t, "BrokerNpcTok", SE_Tok_BrokerOff)
+    EndIf
+    If IsRumorReady()
+        SetTok(t, "RumorStatTok", SE_Tok_RumorReady)
+    Else
+        SetTok(t, "RumorStatTok", SE_Tok_RumorCool)
+    EndIf
+
+    If GuildStage >= 3
+        SetTok(t, "RushAccessTok", SE_Tok_RushUnlocked)
+    Else
+        SetTok(t, "RushAccessTok", SE_Tok_RushLocked)
+    EndIf
+
+    If RushConGood >= 0
+        SetTok(t, "RushStateTok", SE_Tok_RushActive)
+        SetTok(t, "RushGoodTok", GoodTokens[RushConGood])
+        SetTok(t, "RushDestTok", HubTokens[RushConDest])
+        t.AddTextReplacementValue("RushQty", RushConQty)
+        t.AddTextReplacementValue("RushBonus", RushConBonus)
+        t.AddTextReplacementValue("RushHours", RushConHours)
+    Else
+        SetTok(t, "RushStateTok", SE_Tok_RushNone)
+        SetTok(t, "RushGoodTok", SE_Tok_None)
+        SetTok(t, "RushDestTok", SE_Tok_None)
+        t.AddTextReplacementValue("RushQty", 0)
+        t.AddTextReplacementValue("RushBonus", 0)
+        t.AddTextReplacementValue("RushHours", 0)
+    EndIf
+
+    Int i = 0
+    While i < 2
+        SetTok(t, "RO" + i + "Good", GoodTokens[RushOfferGood[i]])
+        SetTok(t, "RO" + i + "Dest", HubTokens[RushOfferDest[i]])
+        t.AddTextReplacementValue("RO" + i + "Qty", RushOfferQty[i])
+        t.AddTextReplacementValue("RO" + i + "Bonus", RushOfferBonus[i])
+        i += 1
     EndWhile
 EndFunction

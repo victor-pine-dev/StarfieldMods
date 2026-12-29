@@ -1,0 +1,11 @@
+FormKey: 0008C0:StarfieldExchange.esm
+EditorID: SE_Tok_RushNone
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#334155">No active rush contract. Accept one below.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#334155">No active rush contract. Accept one below.</font>'
+Flags: []
+BNAM: 4294967295

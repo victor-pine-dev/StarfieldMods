@@ -1,0 +1,92 @@
+FormKey: 0008A6:StarfieldExchange.esm
+EditorID: SE_TMLM_BrokerDesk
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: TRADE GUILD BROKER DESK
+ShowBodyText: Document
+Style: Kiosk
+INAM:
+  TargetLanguage: English
+  Value: MAREN VANCE - TRADE GUILD LIAISON
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: |-
+      <b><font color="#0284C7">[ MAREN VANCE - TRADE GUILD BROKER ]</font></b>
+      "Welcome, Captain. Track Guild contracts, buy intel, or move my kiosk anywhere you dock."
+
+      <b><font color="#D97706">[ DESK STATUS ]</font></b>
+      - Guild Ops: <Token.Name=GuildStage> / 5
+      - Active Op: <Token.Name=CurOpTitleTok>
+      - Physical Kiosk: <Token.Name=KioskStatTok>
+      - Broker NPC: <Token.Name=BrokerNpcTok>
+      - Market Rumor Lead: <Token.Name=RumorStatTok>
+
+      <Token.Name=FeedbackTok>
+  UseTemplatedText: False
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#FDE047">Trade Guild Operations (5-Step Questline)</font></b>  |  <font color="#CBD5E1">Track ops, rewards & permanent perks</font>'
+  Flags:
+  - OverrideItemText
+  - CreatesNewWindow
+  ID: 701
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A7:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#FCA5A5">High-Stakes Rush Contracts</font></b>  |  <font color="#CBD5E1">48h rush deliveries (2x bonus + rare crate, Op 3+)</font>'
+  Flags:
+  - OverrideItemText
+  - CreatesNewWindow
+  ID: 702
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A8:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#86EFAC">Buy Market Rumor Lead (500 cr)</font></b>  |  <font color="#CBD5E1">Force fresh +40% Galactic News surge (12h cd)</font>'
+  ID: 710
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b><font color="#7DD3FC">Future Directives Board</font></b>  |  <font color="#CBD5E1">Frontier synergy & v2 Dream Home roadmap</font>'
+  Flags:
+  - OverrideItemText
+  - CreatesNewWindow
+  ID: 703
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 0008A9:StarfieldExchange.esm
+- Text:
+    TargetLanguage: English
+    Value: '<b>Deploy / Relocate Kiosk & Maren</b>  |  <font color="#CBD5E1">Place physical kiosk here (Ship, Outpost, Home)</font>'
+  ID: 711
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Pack Up Physical Kiosk & Maren</b>  |  <font color="#CBD5E1">Cleanly remove deployed kiosk & broker</font>'
+  ID: 712
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Toggle Broker NPC (Maren ON/OFF)</b>  |  <font color="#CBD5E1">Keep kiosk-only or spawn Maren beside it</font>'
+  ID: 713
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Open Full Commodity Exchange</b>  |  <font color="#CBD5E1">Trade Desk, Best Routes, Markets & Haul Board</font>'
+  Flags:
+  - OverrideItemText
+  - CreatesNewWindow
+  ID: 706
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000810:StarfieldExchange.esm

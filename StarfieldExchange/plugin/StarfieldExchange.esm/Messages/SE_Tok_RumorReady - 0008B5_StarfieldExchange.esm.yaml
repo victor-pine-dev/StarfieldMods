@@ -1,0 +1,11 @@
+FormKey: 0008B5:StarfieldExchange.esm
+EditorID: SE_Tok_RumorReady
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Ready (500 cr)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Ready (500 cr)</font>'
+Flags: []
+BNAM: 4294967295

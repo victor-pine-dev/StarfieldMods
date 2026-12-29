@@ -1,0 +1,11 @@
+FormKey: 0008C1:StarfieldExchange.esm
+EditorID: SE_Tok_MsgKioskDeployed
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Physical Exchange Kiosk deployed! Activate the kiosk or Maren anytime.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Physical Exchange Kiosk deployed! Activate the kiosk or Maren anytime.</font>'
+Flags: []
+BNAM: 4294967295

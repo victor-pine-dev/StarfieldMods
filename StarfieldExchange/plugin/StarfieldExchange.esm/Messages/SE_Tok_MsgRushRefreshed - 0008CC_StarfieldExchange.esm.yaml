@@ -1,0 +1,11 @@
+FormKey: 0008CC:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRushRefreshed
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">High-Stakes Rush board refreshed with 2 new offers.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">High-Stakes Rush board refreshed with 2 new offers.</font>'
+Flags: []
+BNAM: 4294967295

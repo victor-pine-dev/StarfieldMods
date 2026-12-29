@@ -1,0 +1,11 @@
+FormKey: 0008C9:StarfieldExchange.esm
+EditorID: SE_Tok_MsgRushAccepted
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">High-Stakes Rush accepted! Deliver within 48h for 2x bonus + rare crate.</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">High-Stakes Rush accepted! Deliver within 48h for 2x bonus + rare crate.</font>'
+Flags: []
+BNAM: 4294967295
