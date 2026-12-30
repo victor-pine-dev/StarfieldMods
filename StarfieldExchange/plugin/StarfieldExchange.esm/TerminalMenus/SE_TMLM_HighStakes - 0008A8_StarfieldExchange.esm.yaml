@@ -17,6 +17,7 @@ BodyTexts:
     Value: |-
       Access: <Token.Name=RushAccessTok>
       Current Hub: <Token.Name=CurHubTok>
+      Ship Cargo: <Token.Name=ShipUsed>/<Token.Name=ShipMax> kg
 
       <b><font color="#D97706">[ ACTIVE RUSH CONTRACT ]</font></b>
       Status: <Token.Name=RushStateTok>

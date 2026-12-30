@@ -3,6 +3,7 @@ import flash.display.BitmapData;
 import flash.display.Graphics;
 import flash.display.PixelSnapping;
 import flash.display.Sprite;
+import flash.events.Event;
 import flash.text.AntiAliasType;
 import flash.text.TextField;
 import flash.text.TextFormat;
@@ -32,6 +33,7 @@ import flash.text.TextFormatAlign;
 @:keep
 class ExchangeTradeCard {
     static inline var CARD_NAME:String = "seTacticalCard";
+    static inline var WATCHER_NAME:String = "seCardWatcher";
     static inline var CARD_X:Float = 64.0;
     static inline var CARD_Y:Float = 166.0;
     static inline var CARD_W:Float = 684.0;
@@ -40,14 +42,22 @@ class ExchangeTradeCard {
     static var initialized:Bool;
     static var thumbCache:Array<BitmapData>;
     static var lastGoodIdx:Int;
+    static var lastSeenSelIdx:Int;
+    static var activeMode:Int; // 0=none, 1=commodityList, 2=orderDesk, 3=bestRoutes, 4=contracts
+    static var activeView:Dynamic;
     static var cachedFont:String;
 
     static var NAMES:Array<String>;
+    static var MATCH_KEYS:Array<String>;
     static var MASSES:Array<String>;
+    static var UNIT_KG:Array<Float>;
     static var BASE_PRICES:Array<Int>;
     static var LORE:Array<String>;
     static var BEST_BUY:Array<String>;
     static var TOP_SELL:Array<String>;
+    static var HUB_SYSTEMS:Array<String>;
+    static var HUB_LOCATIONS:Array<String>;
+    static var HUB_PLANETS:Array<String>;
 
     public static function main():Void {
     }
@@ -56,6 +66,8 @@ class ExchangeTradeCard {
         if (initialized) return;
         initialized = true;
         lastGoodIdx = 0;
+        lastSeenSelIdx = -999;
+        activeMode = 0;
         cachedFont = "$NB_Grotesk_Semibold";
         thumbCache = [
             null, null, null, null, null, null, null, null, null, null,
@@ -83,10 +95,47 @@ class ExchangeTradeCard {
             "Tau Grade Rheostat",
             "Vytinium Fuel Rod"
         ];
+        // Substring keys that uniquely match both short menu names AND full GoodTokens names
+        MATCH_KEYS = [
+            "Bio-MedTech",
+            "Luxury Consumer",
+            "Refined Ore",
+            "Heavy Mining Alloys",
+            "Agri-Provisions",
+            "Frontier Munitions",
+            "Neon Cybernetics",
+            "Synthetic Compounds",
+            "Starship Hull Alloys",
+            "Exotic Resort Spirits",
+            "Black-Market Tech",
+            "Staryard",
+            "Iron",
+            "Aluminum",
+            "Titanium",
+            "Uranium",
+            "Helium-3",
+            "Zero Wire",
+            "Tau Grade Rheostat",
+            "Vytinium Fuel Rod"
+        ];
         MASSES = [
             "12 kg", "10 kg", "25 kg", "22 kg", "15 kg", "16 kg",
             "8 kg",  "10 kg", "24 kg", "12 kg", "14 kg", "9 kg",
             "0.6 kg", "0.5 kg", "0.7 kg", "0.8 kg", "0.5 kg", "0.7 kg", "1.0 kg", "2.0 kg"
+        ];
+        UNIT_KG = [
+            12.0, 10.0, 25.0, 22.0, 15.0, 16.0,
+            8.0,  10.0, 24.0, 12.0, 14.0, 9.0,
+            0.6, 0.5, 0.7, 0.8, 0.5, 0.7, 1.0, 2.0
+        ];
+        HUB_SYSTEMS = [
+            "Alpha Centauri", "Sol", "Cheyenne", "Volii", "Valo", "Porrima", "Kryx", "Narion"
+        ];
+        HUB_LOCATIONS = [
+            "New Atlantis", "Cydonia", "Akila City", "Neon", "HopeTown", "Paradiso / Red Mile", "The Key", "Stroud-Eklund Staryard"
+        ];
+        HUB_PLANETS = [
+            "Jemison", "Mars", "Akila", "Volii Alpha", "Polvo", "Porrima II", "Suvorov", "Deepala"
         ];
         BASE_PRICES = [
             1600, 1850, 1400, 1750, 1200, 2100, 2400, 1950, 2200, 1650, 2800, 2300,
@@ -137,24 +186,166 @@ class ExchangeTradeCard {
             ensureInit();
             if (view == null || data == null) return;
             detectFont(view);
-            if (!data.bUseKioskLongEntry) {
+
+            // STRICT MOD ISOLATION: Only touch layout/cards for our 3 mods (detected via HTML tags).
+            // Every vanilla Starfield terminal (Requests, door locks, Starware kiosks, logs) stays 100% vanilla!
+            if (!isOurModMenu(data)) {
+                restoreVanillaLayout(view, data);
+                activeMode = 0;
+                stopWatching(view);
                 hideCard(view);
                 return;
             }
+
             var hdr:String = trimStr(asStr(data.sHeader)).toUpperCase();
             var body:String = asStr(data.sBody);
+            var hasIcons:Bool = (data.aIcons != null && data.aIcons.length > 0);
+            activeView = view;
+            lastSeenSelIdx = -999;
 
-            if (hdr == "COMMODITY ORDER DESK") {
+            if (hasIcons && data.bUseKioskLongEntry) {
+                applyModTwoColumnLayout(view, data);
+            } else {
+                applyModFullPageDocLayout(view, data);
+            }
+
+            if (hdr.indexOf("ORDER DESK") >= 0 || (body.indexOf("Buy Price:") >= 0 && body.indexOf("Sell Price:") >= 0)) {
+                activeMode = 2;
+                stopWatching(view);
                 renderOrderDesk(view, body);
                 return;
             }
-            if (hdr == "REGIONAL BULK TRADE CRATES" || hdr == "VANILLA RESOURCES & PARTS") {
+            if (hdr.indexOf("BEST TRADE ROUTES") >= 0) {
+                activeMode = 3;
+                startWatching(view);
+                renderFromHoveredRoute(view, body);
+                return;
+            }
+            if (hdr.indexOf("BULK HAUL CONTRACTS") >= 0 || hdr.indexOf("RUSH DELIVERIES") >= 0 || hdr.indexOf("RUSH CONTRACTS") >= 0) {
+                activeMode = 4;
+                startWatching(view);
+                renderFromHoveredContract(view, body, hdr.indexOf("RUSH") >= 0);
+                return;
+            }
+            if (hdr.indexOf("TRADE CRATES") >= 0 || hdr.indexOf("RESOURCES") >= 0 || hasCommodityIcons(data)) {
+                activeMode = 1;
+                startWatching(view);
                 renderFromHoveredRow(view, body);
                 return;
             }
+            activeMode = 0;
+            stopWatching(view);
             hideCard(view);
         } catch (e:Dynamic) {
         }
+    }
+
+    static function isOurModMenu(data:Dynamic):Bool {
+        var body:String = asStr(data.sBody);
+        if (body.indexOf("<font") >= 0 || body.indexOf("<b>") >= 0) return true;
+        if (data.aIcons != null) {
+            var n:Int = data.aIcons.length;
+            var checkN:Int = n < 4 ? n : 4;
+            for (i in 0...checkN) {
+                var txt:String = asStr(data.aIcons[i].sIconName);
+                if (txt.indexOf("<font") >= 0 || txt.indexOf("<b>") >= 0) return true;
+            }
+        }
+        return false;
+    }
+
+    static function restoreVanillaLayout(view:Dynamic, data:Dynamic):Void {
+        try {
+            var hasBody:Bool = (data.sBody != null && asStr(data.sBody).length > 0);
+            if (view.PageContents_mc != null) {
+                view.PageContents_mc.x = 236.0;
+                view.PageContents_mc.y = 156.0;
+                view.PageContents_mc.visible = true;
+                if (view.PageContentMask != null) {
+                    view.PageContentMask.width = 1390.0;
+                    view.PageContentMask.height = (data.aIcons == null || data.aIcons.length == 0) ? 564.0 : 240.0;
+                }
+            }
+            if (view.KioskButtonListContainer_mc != null) {
+                view.KioskButtonListContainer_mc.x = hasBody ? 591.0 : 589.5;
+                view.KioskButtonListContainer_mc.y = hasBody ? 561.1 : 337.1;
+            }
+        } catch (e:Dynamic) {}
+    }
+
+    static function applyModTwoColumnLayout(view:Dynamic, data:Dynamic):Void {
+        try {
+            // Left Column: x=55, y=170, mask=655x710 px
+            if (view.PageContents_mc != null) {
+                view.PageContents_mc.x = 55.0;
+                view.PageContents_mc.y = 170.0;
+                if (view.PageContentMask != null) {
+                    view.PageContentMask.width = 655.0;
+                    view.PageContentMask.height = 710.0;
+                }
+            }
+            // Reflow body text at 655 px width and crisp 25 px size (preserving all inline HTML colors)
+            if (data.sBody != null && asStr(data.sBody).length > 0) {
+                if (view.PageContentMask != null) view.PageContentMask.height = 960.0;
+                view.ClearBodyText();
+                view.SetBodyText(data.sBody);
+                tuneBodyTextSize(view, 25);
+                if (view.PageContentMask != null) view.PageContentMask.height = 710.0;
+                if (view.PageIndicator != null && view.Pages != null) {
+                    view.PageIndicator.UpdateIndicators(view.Pages.length);
+                }
+                view.SetPage(0);
+            }
+            // Right Column: x=780, y=170 using Mod-Only Frame 3 (uniform 0.72 scale -> 1,045 x 54 px crisp 24.5 px rows)
+            if (view.KioskButtonListContainer_mc != null) {
+                view.KioskButtonListContainer_mc.x = 780.0;
+                view.KioskButtonListContainer_mc.y = 170.0;
+                view.KioskButtonListContainer_mc.gotoAndStop(3);
+            }
+            if (view.ButtonList != null) {
+                view.ButtonList.gotoAndStop(3);
+                view.ButtonList.UpdateContainerRect();
+                view.ButtonList.InitializeEntries(data.aIcons);
+                if (view.ButtonList.selectedIndex < 0) {
+                    view.ButtonList.SetInitSelection();
+                }
+            }
+        } catch (e:Dynamic) {}
+    }
+
+    static function applyModFullPageDocLayout(view:Dynamic, data:Dynamic):Void {
+        try {
+            if (view.PageContents_mc != null) {
+                view.PageContents_mc.x = 236.0;
+                view.PageContents_mc.y = 156.0;
+                if (view.PageContentMask != null) {
+                    view.PageContentMask.width = 1390.0;
+                    view.PageContentMask.height = 564.0;
+                }
+            }
+            if (data.sBody != null && asStr(data.sBody).length > 0) {
+                tuneBodyTextSize(view, 26);
+            }
+        } catch (e:Dynamic) {}
+    }
+
+    static function tuneBodyTextSize(view:Dynamic, px:Int):Void {
+        try {
+            var pc:Dynamic = view.PageContent;
+            if (pc == null) return;
+            var fmt = new TextFormat();
+            fmt.size = px;
+            fmt.leading = 6;
+            var n:Int = pc.numChildren;
+            for (i in 0...n) {
+                var ch:Dynamic = pc.getChildAt(i);
+                if (ch != null && ch.Text_tf != null) {
+                    var tf:TextField = ch.Text_tf;
+                    tf.defaultTextFormat = fmt;
+                    tf.setTextFormat(fmt);
+                }
+            }
+        } catch (e:Dynamic) {}
     }
 
     public static function onFocusChanged(view:Dynamic):Void {
@@ -166,13 +357,75 @@ class ExchangeTradeCard {
                 hideCard(view);
                 return;
             }
-            var hdr:String = trimStr(asStr(data.sHeader)).toUpperCase();
-            if (hdr == "REGIONAL BULK TRADE CRATES" || hdr == "VANILLA RESOURCES & PARTS") {
-                var body:String = asStr(data.sBody);
+            var body:String = asStr(data.sBody);
+            if (activeMode == 1) {
                 renderFromHoveredRow(view, body);
+            } else if (activeMode == 3) {
+                renderFromHoveredRoute(view, body);
+            } else if (activeMode == 4) {
+                var hdr:String = trimStr(asStr(data.sHeader)).toUpperCase();
+                renderFromHoveredContract(view, body, hdr.indexOf("RUSH") >= 0);
             }
         } catch (e:Dynamic) {
         }
+    }
+
+    static function startWatching(view:Dynamic):Void {
+        try {
+            var w:Sprite = cast view.getChildByName(WATCHER_NAME);
+            if (w == null) {
+                w = new Sprite();
+                w.name = WATCHER_NAME;
+                w.visible = false;
+                w.mouseEnabled = false;
+                view.addChild(w);
+            }
+            w.removeEventListener(Event.ENTER_FRAME, onEnterFrameTick);
+            w.addEventListener(Event.ENTER_FRAME, onEnterFrameTick);
+        } catch (e:Dynamic) {}
+    }
+
+    static function stopWatching(view:Dynamic):Void {
+        try {
+            var w:Dynamic = view.getChildByName(WATCHER_NAME);
+            if (w != null) {
+                w.removeEventListener(Event.ENTER_FRAME, onEnterFrameTick);
+            }
+        } catch (e:Dynamic) {}
+    }
+
+    static function onEnterFrameTick(e:Event):Void {
+        try {
+            if (activeView == null || activeView.KioskData == null) return;
+            if (activeMode != 1 && activeMode != 3 && activeMode != 4) return;
+            var bl:Dynamic = activeView.ButtonList;
+            if (bl == null) return;
+            var idx:Int = bl.selectedIndex;
+            if (idx != lastSeenSelIdx) {
+                lastSeenSelIdx = idx;
+                var body:String = asStr(activeView.KioskData.sBody);
+                if (activeMode == 1) {
+                    renderFromHoveredRow(activeView, body);
+                } else if (activeMode == 3) {
+                    renderFromHoveredRoute(activeView, body);
+                } else if (activeMode == 4) {
+                    var hdr:String = trimStr(asStr(activeView.KioskData.sHeader)).toUpperCase();
+                    renderFromHoveredContract(activeView, body, hdr.indexOf("RUSH") >= 0);
+                }
+            }
+        } catch (err:Dynamic) {}
+    }
+
+    static function hasCommodityIcons(data:Dynamic):Bool {
+        try {
+            if (data.aIcons != null && data.aIcons.length > 0) {
+                var firstRow:String = stripHtml(asStr(data.aIcons[0].sIconName));
+                if (firstRow.indexOf("BUY:") >= 0 && firstRow.indexOf("SELL:") >= 0 && matchGoodFromText(firstRow) >= 0) {
+                    return true;
+                }
+            }
+        } catch (e:Dynamic) {}
+        return false;
     }
 
     static function detectFont(view:Dynamic):Void {
@@ -245,31 +498,39 @@ class ExchangeTradeCard {
         return bd;
     }
 
-    static function renderFromHoveredRow(view:Dynamic, body:String):Void {
+    static function getSelectedEntry(view:Dynamic):Dynamic {
         var entry:Dynamic = null;
         if (view.ButtonList != null) {
             entry = view.ButtonList.selectedEntry;
+            if (entry == null) {
+                var idx:Int = view.ButtonList.selectedIndex;
+                if (idx >= 0 && view.KioskData != null && view.KioskData.aIcons != null && idx < view.KioskData.aIcons.length) {
+                    entry = view.KioskData.aIcons[idx];
+                }
+            }
         }
         if (entry == null && view.KioskData != null && view.KioskData.aIcons != null && view.KioskData.aIcons.length > 0) {
             entry = view.KioskData.aIcons[0];
         }
+        return entry;
+    }
+
+    static function renderFromHoveredRow(view:Dynamic, body:String):Void {
+        var entry:Dynamic = getSelectedEntry(view);
         if (entry == null) {
             hideCard(view);
             return;
         }
-
-        var iconId:Int = entry.iIconId;
-        var goodIdx:Int = iconId - 200;
+        var rawRow:String = asStr(entry.sIconName);
+        var cleanRow:String = stripHtml(rawRow);
+        var goodIdx:Int = matchGoodFromText(cleanRow);
         if (goodIdx < 0 || goodIdx >= 20) {
             hideCard(view);
             return;
         }
         lastGoodIdx = goodIdx;
 
-        var rawRow:String = asStr(entry.sIconName);
-        var cleanRow:String = stripHtml(rawRow);
         var cleanBody:String = stripHtml(body);
-
         var buyP:Int = extractIntAfter(cleanRow, "BUY:");
         var sellP:Int = extractIntAfter(cleanRow, "SELL:");
         var stk:Int = extractIntAfter(cleanRow, "Stk:");
@@ -288,12 +549,279 @@ class ExchangeTradeCard {
             + "   |   FREE CARGO: " + (freeCargo.length > 0 ? freeCargo : "--");
         var footHint:String = "Click row to open Buy / Sell Order Desk";
 
-        drawCard(view, goodIdx, buyP, sellP, stk, own, footLine1, footLine2, footHint, false);
+        drawCard(view, goodIdx, buyP, sellP, stk, own, footLine1, footLine2, footHint, false, false, "", "");
+    }
+
+    static function renderFromHoveredRoute(view:Dynamic, body:String):Void {
+        var entry:Dynamic = getSelectedEntry(view);
+        if (entry == null) {
+            hideCard(view);
+            return;
+        }
+        var cleanRow:String = stripHtml(asStr(entry.sIconName));
+        // If hovering Refresh button (doesn't start with "#"), show Galactic News & full route sheet on left!
+        if (cleanRow.indexOf("#") != 0) {
+            hideCard(view);
+            return;
+        }
+        var goodIdx:Int = matchGoodFromText(cleanRow);
+        if (goodIdx < 0 || goodIdx >= 20) {
+            hideCard(view);
+            return;
+        }
+        lastGoodIdx = goodIdx;
+
+        // Parse route rank #1..#5 to pull exact Buy Hub (BuyPr) -> Sell Hub (SellPr) from body
+        var rankChar:String = cleanRow.charAt(1);
+        var cleanBody:String = stripHtml(body);
+        var routeLine:String = extractRouteHubLine(cleanBody, rankChar);
+
+        var profKg:Int = extractIntAfter(cleanRow, "+");
+        var tripProf:Int = extractIntAfter(cleanRow, "Trip: +");
+        var buyP:Int = extractFirstParenInt(routeLine);
+        var sellP:Int = extractLastParenInt(routeLine);
+        if (buyP <= 0) buyP = BASE_PRICES[goodIdx];
+        if (sellP <= 0) sellP = Math.round(buyP * 1.4);
+
+        var foot1:String = routeLine.length > 0 ? routeLine : ("BUY: " + BEST_BUY[goodIdx] + " -> SELL: " + TOP_SELL[goodIdx]);
+        var foot2:String = "PROFIT/KG: +" + fmtNum(profKg) + " cr/kg   |   FULL-HOLD TRIP: +" + fmtNum(tripProf) + " cr";
+        var foot3:String = "Click route to jump straight to its Buy / Sell Order Desk";
+
+        drawCard(view, goodIdx, buyP, sellP, profKg, tripProf, foot1, foot2, foot3, true, true, "+" + fmtNum(profKg) + "/kg", "+" + fmtNum(tripProf));
+    }
+
+    static function renderFromHoveredContract(view:Dynamic, body:String, isRush:Bool):Void {
+        var entry:Dynamic = getSelectedEntry(view);
+        if (entry == null) {
+            hideCard(view);
+            return;
+        }
+        var cleanRow:String = stripHtml(asStr(entry.sIconName));
+        // Refresh / Abandon rows restore left status & feedback
+        if (cleanRow.indexOf("Refresh") >= 0 || cleanRow.indexOf("Abandon") >= 0) {
+            hideCard(view);
+            return;
+        }
+
+        var cleanBody:String = stripHtml(body);
+        var isDeliver:Bool = (cleanRow.indexOf("Deliver") >= 0);
+
+        // Extract good index, quantity, destination hub, bonus, and time from row (or body for active rush deliver)
+        var sourceTxt:String = cleanRow;
+        if (isDeliver && isRush) {
+            sourceTxt = cleanBody;
+        }
+        var goodIdx:Int = matchGoodFromText(sourceTxt);
+        if (goodIdx < 0 || goodIdx >= 20) {
+            hideCard(view);
+            return;
+        }
+        lastGoodIdx = goodIdx;
+
+        var qty:Int = extractQtyBeforeX(sourceTxt);
+        if (qty <= 0) qty = 1;
+        var bonus:Int = extractIntAfter(sourceTxt, "+");
+        if (bonus < 0) bonus = 0;
+
+        var hubIdx:Int = matchHubFromAfterArrow(sourceTxt);
+        if (hubIdx < 0) hubIdx = matchHubFromText(sourceTxt);
+        if (hubIdx < 0) hubIdx = 0;
+
+        var timeStr:String = isRush ? "48 hours (RUSH)" : "72 hours (3 days)";
+        var leftHrs:Int = extractHoursLeft(cleanRow);
+        if (isDeliver && leftHrs > 0) {
+            timeStr = leftHrs + " hours remaining";
+        } else if (isDeliver && leftHrs == 0) {
+            timeStr = "Active delivery";
+        }
+
+        var cargoSpace:String = extractLineAfter(cleanBody, "Cargo:");
+        if (cargoSpace.length == 0 || cargoSpace.indexOf("/") < 0) {
+            cargoSpace = extractLineAfter(cleanBody, "Ship Cargo:");
+        }
+        if (cargoSpace.length == 0) cargoSpace = "Home Ship Hold";
+
+        drawMissionCard(view, goodIdx, qty, hubIdx, bonus, timeStr, cargoSpace, isRush, isDeliver);
+    }
+
+    static function drawMissionCard(
+        view:Dynamic,
+        goodIdx:Int,
+        qty:Int,
+        hubIdx:Int,
+        bonus:Int,
+        timeStr:String,
+        cargoSpace:String,
+        isRush:Bool,
+        isDeliver:Bool
+    ):Void {
+        var card:Sprite = getOrCreateCard(view);
+        while (card.numChildren > 0) card.removeChildAt(0);
+        card.visible = true;
+        if (view.PageContents_mc != null) view.PageContents_mc.visible = false;
+
+        var g:Graphics = card.graphics;
+        g.clear();
+
+        var bandCol:Int = isRush ? 0xF59E0B : 0xFDE047;
+        var tagCol:Int = isRush ? 0xFCA5A5 : 0xFDE047;
+        var sysName:String = HUB_SYSTEMS[hubIdx];
+        var locName:String = HUB_LOCATIONS[hubIdx];
+        var planetName:String = HUB_PLANETS[hubIdx];
+        var totalKg:Int = Math.round(qty * UNIT_KG[goodIdx]);
+        var goodName:String = NAMES[goodIdx];
+
+        // 1. Dark Mission Board Frame
+        g.beginFill(0x111827, 0.96);
+        g.lineStyle(1.5, bandCol, 0.85);
+        g.drawRoundRect(0, 0, CARD_W, CARD_H, 6, 6);
+        g.endFill();
+
+        // 2. Top Solid Banner ("MISSION INFO" / "HIGH-STAKES RUSH INFO")
+        g.lineStyle();
+        g.beginFill(bandCol, 0.96);
+        g.drawRect(1, 1, CARD_W - 2, 42);
+        g.endFill();
+
+        var hdrLabel:String = isDeliver
+            ? (isRush ? "ACTIVE RUSH CONTRACT" : "ACTIVE CARGO CONTRACT")
+            : (isRush ? "HIGH-STAKES RUSH INFO" : "MISSION INFO");
+        addText(card, hdrLabel, 18, 8, CARD_W - 36, 28, 22, 0x0F172A, TextFormatAlign.LEFT);
+
+        // 3. Title + Category + Left-bar Contract Brief
+        var titleStr:String = "DELIVER " + qty + "x " + goodName.toUpperCase() + " TO " + locName.toUpperCase();
+        addWrappedText(card, titleStr, 20, 52, CARD_W - 40, 52, 20, 0xF8FAFC);
+
+        addText(card, isRush ? "HIGH-STAKES RUSH CARGO" : "CARGO", 20, 108, 360, 20, 14, tagCol, TextFormatAlign.LEFT);
+
+        // Vertical accent bar next to contract brief (exact Mission Board style!)
+        g.beginFill(bandCol, 0.9);
+        g.drawRect(20, 134, 4, 52);
+        g.endFill();
+
+        var issuer:String = isRush ? "Maren Vance  |  Trade Guild Rush Dispatch" : "Galactic Exchange  |  Trade Guild Contract";
+        var brief:String = qty + "x " + goodName + " (" + totalKg + " kg), delivered to " + locName + ", " + planetName + " in " + sysName + " system.";
+        addText(card, issuer, 34, 132, CARD_W - 54, 20, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addWrappedText(card, brief, 34, 152, CARD_W - 54, 40, 14, 0xE2E8F0);
+
+        // 4. Recessed 3D Studio Cargo Preview (y=198..388, h=190)
+        var vpX:Float = 20;
+        var vpY:Float = 198;
+        var vpW:Float = CARD_W - 40;
+        var vpH:Float = 190;
+        g.beginFill(0x0C121E, 1.0);
+        g.lineStyle(1.0, 0x263B56, 1.0);
+        g.drawRoundRect(vpX, vpY, vpW, vpH, 5, 5);
+        g.endFill();
+
+        var bd:BitmapData = getThumb(goodIdx);
+        if (bd != null) {
+            var bmp = new Bitmap(bd, PixelSnapping.AUTO, true);
+            var sc:Float = (vpH - 6) / 256.0;
+            bmp.scaleX = sc;
+            bmp.scaleY = sc;
+            bmp.x = vpX + Math.round((vpW - (576.0 * sc)) * 0.5);
+            bmp.y = vpY + 3;
+            card.addChild(bmp);
+        }
+
+        // 5. Horizontal Divider + 2-Column Mission Spec Grid (exact Mission Board layout!)
+        g.lineStyle(1.2, 0x334155, 0.9);
+        g.moveTo(16, 402);
+        g.lineTo(CARD_W - 16, 402);
+
+        var col1X:Float = 22;
+        var col2X:Float = 358;
+        var colW:Float = 312;
+
+        // Row 1
+        addText(card, "TARGET LOCATION", col1X, 416, colW, 18, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, locName,           col1X, 436, colW, 24, 18, 0xF8FAFC, TextFormatAlign.LEFT);
+
+        addText(card, "CARGO",                         col2X, 416, colW, 18, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, totalKg + " kg (" + qty + "x)",  col2X, 436, colW, 24, 18, 0x7DD3FC, TextFormatAlign.LEFT);
+        addText(card, "of " + goodName,                col2X, 460, colW, 20, 14, 0xCBD5E1, TextFormatAlign.LEFT);
+
+        // Row 2
+        addText(card, "TARGET PLANET", col1X, 492, colW, 18, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, planetName,      col1X, 512, colW, 24, 18, 0xF8FAFC, TextFormatAlign.LEFT);
+
+        addText(card, "TARGET SYSTEM", col2X, 492, colW, 18, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, sysName,         col2X, 512, colW, 24, 18, 0xF8FAFC, TextFormatAlign.LEFT);
+
+        // Row 3
+        addText(card, "YOUR CARGO SPACE", col1X, 558, colW, 18, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, cargoSpace,         col1X, 578, colW, 24, 18, 0x86EFAC, TextFormatAlign.LEFT);
+        addText(card, "Current / Total",  col1X, 602, colW, 18, 13, 0x64748B, TextFormatAlign.LEFT);
+
+        addText(card, "DELIVERY TIME", col2X, 558, colW, 18, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, timeStr,         col2X, 578, colW, 24, 18, isRush ? 0xFCA5A5 : 0xF8FAFC, TextFormatAlign.LEFT);
+        addText(card, isRush ? "2x Bonus + Rare Crate" : "Bonus + Market Sale", col2X, 602, colW, 18, 13, 0x94A3B8, TextFormatAlign.LEFT);
+
+        // 6. Bottom Solid REWARD Bar (exact Mission Board footer!)
+        g.lineStyle();
+        g.beginFill(bandCol, 0.96);
+        g.drawRect(1, CARD_H - 68, CARD_W - 2, 67);
+        g.endFill();
+
+        addText(card, "REWARD", 22, CARD_H - 52, 220, 34, 26, 0x0F172A, TextFormatAlign.LEFT);
+        var rewardStr:String = "+" + fmtNum(bonus) + " cr" + (isRush ? " + CRATE" : "");
+        addText(card, rewardStr, CARD_W - 380, CARD_H - 52, 358, 34, 26, 0x0F172A, TextFormatAlign.RIGHT);
+    }
+
+    static function extractQtyBeforeX(s:String):Int {
+        var n:Int = s.length;
+        for (i in 1...n) {
+            if (s.charAt(i) == "x") {
+                var prevC:Int = s.charCodeAt(i - 1);
+                if (prevC >= 48 && prevC <= 57) {
+                    var start:Int = i - 1;
+                    while (start > 0 && s.charCodeAt(start - 1) >= 48 && s.charCodeAt(start - 1) <= 57) {
+                        start -= 1;
+                    }
+                    var val:Int = 0;
+                    for (k in start...i) val = val * 10 + (s.charCodeAt(k) - 48);
+                    if (val > 0) return val;
+                }
+            }
+        }
+        return -1;
+    }
+
+    static function extractHoursLeft(s:String):Int {
+        var idx:Int = s.indexOf("h left");
+        if (idx <= 0) return -1;
+        var end:Int = idx;
+        var start:Int = end - 1;
+        while (start >= 0 && s.charCodeAt(start) >= 48 && s.charCodeAt(start) <= 57) start -= 1;
+        start += 1;
+        if (start >= end) return -1;
+        var val:Int = 0;
+        for (k in start...end) val = val * 10 + (s.charCodeAt(k) - 48);
+        return val;
+    }
+
+    static function matchHubFromAfterArrow(s:String):Int {
+        var arrow:Int = s.indexOf("->");
+        if (arrow < 0) return -1;
+        return matchHubFromText(s.substring(arrow + 2));
+    }
+
+    static function matchHubFromText(s:String):Int {
+        for (i in 0...8) {
+            if (s.indexOf(HUB_SYSTEMS[i]) >= 0 || s.indexOf(HUB_LOCATIONS[i]) >= 0) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     static function renderOrderDesk(view:Dynamic, body:String):Void {
         var cleanBody:String = stripHtml(body);
-        var goodIdx:Int = matchGoodFromBody(cleanBody);
+        var firstLine:String = cleanBody;
+        var nl:Int = cleanBody.indexOf("\n");
+        if (nl >= 0) firstLine = cleanBody.substring(0, nl);
+        var goodIdx:Int = matchGoodFromText(firstLine);
         if (goodIdx < 0) goodIdx = lastGoodIdx;
         if (goodIdx < 0 || goodIdx >= 20) goodIdx = 0;
         lastGoodIdx = goodIdx;
@@ -319,7 +847,7 @@ class ExchangeTradeCard {
         var footLine2:String = "CREDITS: " + (credits.length > 0 ? credits : "--")
             + "   |   FREE CARGO: " + (freeCargo.length > 0 ? freeCargo : "--");
 
-        drawCard(view, goodIdx, buyP, sellP, stk, own, footLine1, footLine2, feedback, true);
+        drawCard(view, goodIdx, buyP, sellP, stk, own, footLine1, footLine2, feedback, true, false, "", "");
     }
 
     static function drawCard(
@@ -332,7 +860,10 @@ class ExchangeTradeCard {
         foot1:String,
         foot2:String,
         foot3:String,
-        isOrderDesk:Bool
+        highlightFooter:Bool,
+        isRouteMode:Bool,
+        tile3Override:String,
+        tile4Override:String
     ):Void {
         var card:Sprite = getOrCreateCard(view);
         while (card.numChildren > 0) card.removeChildAt(0);
@@ -340,13 +871,18 @@ class ExchangeTradeCard {
         if (view.PageContents_mc != null) view.PageContents_mc.visible = false;
 
         var baseP:Int = BASE_PRICES[goodIdx];
-        var pct:Int = baseP > 0 ? Math.round((buyP * 100.0) / baseP) : 100;
+        var refPrice:Int = isRouteMode ? sellP : buyP;
+        var pct:Int = baseP > 0 ? Math.round((refPrice * 100.0) / baseP) : 100;
         var deltaPct:Int = pct - 100;
 
         var accentColor:Int = 0x38BDF8;
         var badgeText:String = "STEADY";
-        var adviceText:String = "BALANCED";
-        if (pct <= 86) {
+        var adviceText:String = "FAIR MARKET";
+        if (isRouteMode) {
+            accentColor = 0x4ADE80;
+            badgeText = "TOP ROUTE (+" + (deltaPct > 0 ? deltaPct : 25) + "%)";
+            adviceText = "HIGH ARBITRAGE";
+        } else if (pct <= 86) {
             accentColor = 0xF87171;
             badgeText = "DEMAND DOWN (" + deltaPct + "%)";
             adviceText = "CHEAP BUY";
@@ -373,34 +909,31 @@ class ExchangeTradeCard {
         g.drawRoundRect(0, 0, CARD_W, CARD_H, 8, 8);
         g.endFill();
 
-        // Top color-coded status accent bar
         g.lineStyle();
         g.beginFill(accentColor, 0.95);
         g.drawRect(2, 2, CARD_W - 4, 4);
         g.endFill();
 
-        // NASA-punk corner L-brackets
         drawCornerBracket(g, 6, 10, 14, 1, 1, accentColor);
         drawCornerBracket(g, CARD_W - 6, 10, 14, -1, 1, accentColor);
         drawCornerBracket(g, 6, CARD_H - 6, 14, 1, -1, 0x475569);
         drawCornerBracket(g, CARD_W - 6, CARD_H - 6, 14, -1, -1, 0x475569);
 
-        // 2. Header: Category + Mass + Title + Demand Badge
+        // 2. Header
         var isCrate:Bool = (goodIdx < 12);
         var catText:String = isCrate ? "BULK TRADE CRATE" : "RESOURCE / PART";
         var catColor:Int = isCrate ? 0x38BDF8 : 0xC084FC;
 
-        addText(card, catText + "   |   MASS: " + MASSES[goodIdx], 20, 14, 410, 22, 14, catColor, true, TextFormatAlign.LEFT);
-        addText(card, NAMES[goodIdx], 20, 36, 430, 36, 26, 0xF8FAFC, true, TextFormatAlign.LEFT);
+        addText(card, catText + "   |   MASS: " + MASSES[goodIdx], 20, 14, 410, 22, 14, catColor, TextFormatAlign.LEFT);
+        addText(card, NAMES[goodIdx], 20, 36, 430, 36, 26, 0xF8FAFC, TextFormatAlign.LEFT);
 
-        // Demand status pill on top-right
         g.beginFill(accentColor, 0.18);
         g.lineStyle(1.2, accentColor, 0.9);
         g.drawRoundRect(CARD_W - 234, 18, 214, 34, 6, 6);
         g.endFill();
-        addText(card, badgeText, CARD_W - 230, 24, 206, 24, 14, accentColor, true, TextFormatAlign.CENTER);
+        addText(card, badgeText, CARD_W - 230, 24, 206, 24, 14, accentColor, TextFormatAlign.CENTER);
 
-        // 3. Recessed 3D Studio Viewport (x=20, y=80, w=644, h=250)
+        // 3. Recessed 3D Studio Viewport
         var vpX:Float = 20;
         var vpY:Float = 80;
         var vpW:Float = CARD_W - 40;
@@ -423,7 +956,6 @@ class ExchangeTradeCard {
             card.addChild(bmp);
         }
 
-        // Viewport corner reticle ticks overlay
         var overlay = new Sprite();
         var og:Graphics = overlay.graphics;
         drawCornerBracket(og, vpX + 10, vpY + 10, 12, 1, 1, 0x38BDF8);
@@ -432,23 +964,30 @@ class ExchangeTradeCard {
         drawCornerBracket(og, vpX + vpW - 10, vpY + vpH - 10, 12, -1, -1, 0x38BDF8);
         card.addChild(overlay);
 
-        addText(card, "GALACTIC BASE: " + fmtNum(baseP) + " cr", vpX + vpW - 226, vpY + vpH - 26, 216, 20, 13, 0x94A3B8, false, TextFormatAlign.RIGHT);
+        addText(card, "GALACTIC BASE: " + fmtNum(baseP) + " cr", vpX + vpW - 226, vpY + vpH - 26, 216, 20, 13, 0x94A3B8, TextFormatAlign.RIGHT);
 
-        // 4. Four Live Telemetry Tiles (y=342, h=74)
+        // 4. Four Live Telemetry Tiles
         var tileY:Float = 342;
         var tileH:Float = 74;
         var gap:Float = 8;
         var tileW:Float = (vpW - gap * 3) / 4.0;
 
-        drawStatTile(card, g, vpX + (tileW + gap) * 0, tileY, tileW, tileH, "LIVE BUY",  fmtNum(buyP) + " cr", 0xFDE047);
-        drawStatTile(card, g, vpX + (tileW + gap) * 1, tileY, tileW, tileH, "LIVE SELL", fmtNum(sellP) + " cr", 0x86EFAC);
-        drawStatTile(card, g, vpX + (tileW + gap) * 2, tileY, tileW, tileH, "HUB STOCK", fmtNum(stk) + " u",   0x7DD3FC);
-        drawStatTile(card, g, vpX + (tileW + gap) * 3, tileY, tileW, tileH, "IN HOLD",   fmtNum(own) + " u",   0xF8FAFC);
+        if (isRouteMode) {
+            drawStatTile(card, g, vpX + (tileW + gap) * 0, tileY, tileW, tileH, "BUY LOW",   fmtNum(buyP) + " cr", 0xFDE047);
+            drawStatTile(card, g, vpX + (tileW + gap) * 1, tileY, tileW, tileH, "SELL HIGH", fmtNum(sellP) + " cr", 0x86EFAC);
+            drawStatTile(card, g, vpX + (tileW + gap) * 2, tileY, tileW, tileH, "PROFIT/KG", tile3Override, 0x4ADE80);
+            drawStatTile(card, g, vpX + (tileW + gap) * 3, tileY, tileW, tileH, "TRIP EST",  tile4Override, 0xF8FAFC);
+        } else {
+            drawStatTile(card, g, vpX + (tileW + gap) * 0, tileY, tileW, tileH, "LIVE BUY",  fmtNum(buyP) + " cr", 0xFDE047);
+            drawStatTile(card, g, vpX + (tileW + gap) * 1, tileY, tileW, tileH, "LIVE SELL", fmtNum(sellP) + " cr", 0x86EFAC);
+            drawStatTile(card, g, vpX + (tileW + gap) * 2, tileY, tileW, tileH, "HUB STOCK", fmtNum(stk) + " u",   0x7DD3FC);
+            drawStatTile(card, g, vpX + (tileW + gap) * 3, tileY, tileW, tileH, "IN HOLD",   fmtNum(own) + " u",   0xF8FAFC);
+        }
 
-        // 5. Supply / Demand Price Gauge Bar (y=428, h=56)
+        // 5. Supply / Demand Price Gauge Bar
         var barY:Float = 428;
-        addText(card, "PRICE INDEX VS GALACTIC BASE", vpX, barY, 340, 20, 13, 0x94A3B8, true, TextFormatAlign.LEFT);
-        addText(card, pct + "% OF BASE  (" + adviceText + ")", vpX + 320, barY, vpW - 320, 20, 13, accentColor, true, TextFormatAlign.RIGHT);
+        addText(card, isRouteMode ? "SELL HUB PRICE VS GALACTIC BASE" : "PRICE INDEX VS GALACTIC BASE", vpX, barY, 340, 20, 13, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, pct + "% OF BASE  (" + adviceText + ")", vpX + 320, barY, vpW - 320, 20, 13, accentColor, TextFormatAlign.RIGHT);
 
         var trackY:Float = barY + 24;
         var trackH:Float = 12;
@@ -471,11 +1010,11 @@ class ExchangeTradeCard {
         g.moveTo(baseTickX, trackY - 3);
         g.lineTo(baseTickX, trackY + trackH + 3);
 
-        addText(card, "DEMAND DOWN (BUY)", vpX, trackY + 15, 175, 18, 12, 0xF87171, false, TextFormatAlign.LEFT);
-        addText(card, "100% BASE", baseTickX - 60, trackY + 15, 120, 18, 12, 0x94A3B8, false, TextFormatAlign.CENTER);
-        addText(card, "DEMAND UP (SELL)", vpX + vpW - 175, trackY + 15, 175, 18, 12, 0x4ADE80, false, TextFormatAlign.RIGHT);
+        addText(card, "DEMAND DOWN (BUY)", vpX, trackY + 15, 175, 18, 12, 0xF87171, TextFormatAlign.LEFT);
+        addText(card, "100% BASE", baseTickX - 60, trackY + 15, 120, 18, 12, 0x94A3B8, TextFormatAlign.CENTER);
+        addText(card, "DEMAND UP (SELL)", vpX + vpW - 175, trackY + 15, 175, 18, 12, 0x4ADE80, TextFormatAlign.RIGHT);
 
-        // 6. Lore & Trade Route Intel Box (y=492, h=126)
+        // 6. Lore & Trade Route Intel Box
         var infoY:Float = 492;
         var infoH:Float = 126;
         g.beginFill(0x101A2B, 0.95);
@@ -483,29 +1022,29 @@ class ExchangeTradeCard {
         g.drawRoundRect(vpX, infoY, vpW, infoH, 6, 6);
         g.endFill();
 
-        addWrappedText(card, LORE[goodIdx], vpX + 14, infoY + 10, vpW - 28, 48, 16, 0xE2E8F0, false);
+        addWrappedText(card, LORE[goodIdx], vpX + 14, infoY + 10, vpW - 28, 48, 16, 0xE2E8F0);
 
         g.lineStyle(1.0, 0x1E334D, 0.9);
         g.moveTo(vpX + 14, infoY + 64);
         g.lineTo(vpX + vpW - 14, infoY + 64);
 
-        addText(card, "BEST BUY:", vpX + 14, infoY + 72, 110, 22, 14, 0x94A3B8, true, TextFormatAlign.LEFT);
-        addText(card, BEST_BUY[goodIdx], vpX + 124, infoY + 72, vpW - 138, 22, 15, 0x86EFAC, true, TextFormatAlign.LEFT);
+        addText(card, "BEST BUY:", vpX + 14, infoY + 72, 110, 22, 14, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, BEST_BUY[goodIdx], vpX + 124, infoY + 72, vpW - 138, 22, 15, 0x86EFAC, TextFormatAlign.LEFT);
 
-        addText(card, "TOP SELL:", vpX + 14, infoY + 96, 110, 22, 14, 0x94A3B8, true, TextFormatAlign.LEFT);
-        addText(card, TOP_SELL[goodIdx], vpX + 124, infoY + 96, vpW - 138, 22, 15, 0xFDE047, true, TextFormatAlign.LEFT);
+        addText(card, "TOP SELL:", vpX + 14, infoY + 96, 110, 22, 14, 0x94A3B8, TextFormatAlign.LEFT);
+        addText(card, TOP_SELL[goodIdx], vpX + 124, infoY + 96, vpW - 138, 22, 15, 0xFDE047, TextFormatAlign.LEFT);
 
-        // 7. Dynamic Context Footer (y=628, h=76)
+        // 7. Dynamic Context Footer
         var footY:Float = 628;
         var footH:Float = 76;
         g.beginFill(0x0E1726, 0.98);
-        g.lineStyle(1.0, isOrderDesk ? accentColor : 0x223650, isOrderDesk ? 0.75 : 1.0);
+        g.lineStyle(1.0, highlightFooter ? accentColor : 0x223650, highlightFooter ? 0.75 : 1.0);
         g.drawRoundRect(vpX, footY, vpW, footH, 6, 6);
         g.endFill();
 
-        addText(card, foot1, vpX + 14, footY + 7,  vpW - 28, 22, 15, isOrderDesk ? 0xFDE047 : 0x7DD3FC, true, TextFormatAlign.LEFT);
-        addText(card, foot2, vpX + 14, footY + 29, vpW - 28, 20, 14, 0xE2E8F0, false, TextFormatAlign.LEFT);
-        addText(card, foot3, vpX + 14, footY + 50, vpW - 28, 20, 13, isOrderDesk ? 0x86EFAC : 0x94A3B8, false, TextFormatAlign.LEFT);
+        addText(card, foot1, vpX + 14, footY + 7,  vpW - 28, 22, 15, highlightFooter ? 0xFDE047 : 0x7DD3FC, TextFormatAlign.LEFT);
+        addText(card, foot2, vpX + 14, footY + 29, vpW - 28, 20, 14, 0xE2E8F0, TextFormatAlign.LEFT);
+        addText(card, foot3, vpX + 14, footY + 50, vpW - 28, 20, 13, highlightFooter ? 0x86EFAC : 0x94A3B8, TextFormatAlign.LEFT);
     }
 
     static function drawStatTile(
@@ -516,8 +1055,8 @@ class ExchangeTradeCard {
         g.lineStyle(1.0, 0x243854, 1.0);
         g.drawRoundRect(x, y, w, h, 5, 5);
         g.endFill();
-        addText(card, label, x + 8, y + 10, w - 16, 18, 13, 0x94A3B8, true, TextFormatAlign.CENTER);
-        addText(card, val,   x + 6, y + 32, w - 12, 32, 22, valColor, true, TextFormatAlign.CENTER);
+        addText(card, label, x + 8, y + 10, w - 16, 18, 13, 0x94A3B8, TextFormatAlign.CENTER);
+        addText(card, val,   x + 6, y + 32, w - 12, 32, 22, valColor, TextFormatAlign.CENTER);
     }
 
     static function drawCornerBracket(g:Graphics, x:Float, y:Float, arm:Float, dx:Int, dy:Int, col:Int):Void {
@@ -529,7 +1068,7 @@ class ExchangeTradeCard {
 
     static function addText(
         parent:Sprite, txt:String, x:Float, y:Float, w:Float, h:Float,
-        size:Int, color:Int, bold:Bool, align:TextFormatAlign
+        size:Int, color:Int, align:TextFormatAlign
     ):TextField {
         var tf = new TextField();
         tf.x = x;
@@ -550,7 +1089,7 @@ class ExchangeTradeCard {
 
     static function addWrappedText(
         parent:Sprite, txt:String, x:Float, y:Float, w:Float, h:Float,
-        size:Int, color:Int, bold:Bool
+        size:Int, color:Int
     ):TextField {
         var tf = new TextField();
         tf.x = x;
@@ -616,6 +1155,43 @@ class ExchangeTradeCard {
         return neg ? -val : val;
     }
 
+    static function extractRouteHubLine(body:String, rankChar:String):String {
+        var lines:Array<String> = body.split("\n");
+        var marker:String = rankChar + ".";
+        for (i in 0...lines.length) {
+            var t:String = trimStr(lines[i]);
+            if (t.indexOf(marker) == 0 && (i + 1) < lines.length) {
+                return trimStr(lines[i + 1]);
+            }
+        }
+        return "";
+    }
+
+    static function extractFirstParenInt(s:String):Int {
+        var p:Int = 0;
+        while (p < s.length) {
+            var open:Int = s.indexOf("(", p);
+            if (open < 0) return -1;
+            var v:Int = extractIntAfter(s.substring(open), "(");
+            if (v > 0) return v;
+            p = open + 1;
+        }
+        return -1;
+    }
+
+    static function extractLastParenInt(s:String):Int {
+        var lastVal:Int = -1;
+        var p:Int = 0;
+        while (p < s.length) {
+            var open:Int = s.indexOf("(", p);
+            if (open < 0) break;
+            var v:Int = extractIntAfter(s.substring(open), "(");
+            if (v > 0) lastVal = v;
+            p = open + 1;
+        }
+        return lastVal;
+    }
+
     static function extractLineAfter(s:String, marker:String):String {
         var idx:Int = s.indexOf(marker);
         if (idx < 0) return "";
@@ -639,19 +1215,15 @@ class ExchangeTradeCard {
         return "";
     }
 
-    static function matchGoodFromBody(cleanBody:String):Int {
-        var firstLine:String = cleanBody;
-        var nl:Int = cleanBody.indexOf("\n");
-        if (nl >= 0) firstLine = cleanBody.substring(0, nl);
-        var cr:Int = firstLine.indexOf("\r");
-        if (cr >= 0) firstLine = firstLine.substring(0, cr);
+    static function matchGoodFromText(txt:String):Int {
+        if (txt == null || txt.length == 0) return -1;
         var bestIdx:Int = -1;
         var bestLen:Int = 0;
         for (i in 0...20) {
-            var nm:String = NAMES[i];
-            if (firstLine.indexOf(nm) >= 0 && nm.length > bestLen) {
+            var key:String = MATCH_KEYS[i];
+            if (txt.indexOf(key) >= 0 && key.length > bestLen) {
                 bestIdx = i;
-                bestLen = nm.length;
+                bestLen = key.length;
             }
         }
         return bestIdx;

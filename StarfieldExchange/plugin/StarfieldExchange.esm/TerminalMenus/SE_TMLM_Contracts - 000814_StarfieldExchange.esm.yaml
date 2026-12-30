@@ -16,9 +16,10 @@ BodyTexts:
     TargetLanguage: English
     Value: |-
       Hub: <Token.Name=CurHubTok>
+      Ship Cargo: <Token.Name=ShipUsed>/<Token.Name=ShipMax> kg
       Active Contract: <Token.Name=ActConStateTok>
 
-      Select any contract on the right to accept, deliver, refresh, or abandon (Tap TAB = Back).
+      Hover any contract on the right for its Mission Info card. Click to accept, deliver, refresh, or abandon (Tap TAB = Back).
 
       <Token.Name=FeedbackTok>
   UseTemplatedText: False

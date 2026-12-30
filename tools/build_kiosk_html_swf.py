@@ -841,9 +841,7 @@ def patch_abc(abc: bytes):
     edits = [
         ("KioskBodyTextEntry.SetData (body HTML)", *build_settext_html_replacement("KioskBodyTextEntry.SetData", t_body, multinames)),
         ("GenesisTerminalShared.SetAndScaleTextfieldText (row HTML)", *build_settext_html_replacement("SetAndScaleTextfieldText", t_btn, multinames)),
-        ("KioskView.SetData (opt-in 2-col layout)", *build_conditional_layout_replacement("KioskView.SetData", t_kv, multinames, public_qnames, strings)),
         ("KioskView.SetBodyText (dynamic TextField width)", *build_body_width_replacement("KioskView.SetBodyText", t_sbt, t_btn, multinames)),
-        ("KioskButtonListEntry.Label (DEFAULT_TEXT_SIZE=25)", *build_button_default_size_replacement("KioskButtonListEntry.Label", t_lbl, multinames, 25)),
     ]
     edits.sort(key=lambda x: x[1], reverse=True)
     buf = bytearray(abc)
@@ -862,8 +860,8 @@ def patch_abc(abc: bytes):
         assert any(op == 0x4F and a[0].endswith("SetText") and a[1] == 3 for _, _, op, a in pops), \
             f"Post-check failed: {name} missing SetText(3)"
 
-    # Verify EVERY branch target in BOTH KioskView.SetData and KioskView.SetBodyText!
-    for mname in ("KioskView.SetData", "KioskView.SetBodyText"):
+    # Verify EVERY branch target in KioskView.SetBodyText!
+    for mname in ("KioskView.SetBodyText",):
         mops = decode_avm2_ops(p_bodies[mname]["code"], p_mns)
         valid_starts = {s for s, _e, _op, _a in mops}
         for bs, be, bop, bargs in mops:
@@ -874,16 +872,6 @@ def patch_abc(abc: bytes):
                 d, cases = bargs
                 for off in (d, *cases):
                     assert (bs + off) in valid_starts, f"Invalid lookupswitch target {bs + off} from {bs} in {mname}!"
-
-    kv_ops = decode_avm2_ops(p_bodies["KioskView.SetData"]["code"], p_mns)
-    assert sum(1 for _, _, op, a in kv_ops if op == 0x66 and a[0].endswith("bUseKioskLongEntry")) == 3, \
-        "Post-check failed: KioskView.SetData should have 3 bUseKioskLongEntry checks (entry class + ShowBody + HideBody)"
-
-    lbl_ops = decode_avm2_ops(p_bodies["KioskButtonListEntry.Label"]["code"], p_mns)
-    assert not any(op == 0x66 and a[0].endswith("DEFAULT_TEXT_SIZE") for _, _, op, a in lbl_ops), \
-        "Post-check failed: KioskButtonListEntry.Label still references DEFAULT_TEXT_SIZE"
-    assert any(op == 0x24 and a == (25,) for _, _, op, a in lbl_ops), \
-        "Post-check failed: KioskButtonListEntry.Label missing pushbyte 25"
 
     sbt_ops = decode_avm2_ops(p_bodies["KioskView.SetBodyText"]["code"], p_mns)
     assert any(op == 0x61 and a[0] == "width" for _, _, op, a in sbt_ops), \
@@ -1123,73 +1111,38 @@ def extend_symbol_class(td: bytes) -> bytes:
 # ============================================================================
 
 def rewrite_sprite(sid: int, td: bytes) -> bytes:
-    """Rewrite inner PlaceObject matrices for the 2-column split-pane layout."""
-    hdr = td[:4]
+    """Append Mod-Only Frame 3 to Sprite 66/67 while leaving Frame 1 & Frame 2 100% VANILLA."""
+    hdr = bytearray(td[:4])
+    orig_frames = struct.unpack_from("<H", hdr, 2)[0]
+    assert orig_frames == 2, f"Sprite {sid}: expected 2 vanilla frames, got {orig_frames}"
+    struct.pack_into("<H", hdr, 2, 3)
+
     stags = parse_tags(td, 4)
     out = bytearray(hdr)
-    frame = 1
 
-    # Frame -> depth -> (sx, sy, tx, ty)
-    # Only touch Frame 2 of Sprite 67/66 (LONG_ENTRY_CLASS) and Sprite 33/32.
-    # Leave Frame 1 of Sprite 67/66 and ALL of Sprite 73/74 100% VANILLA!
-    rules = {
-        67: {  # KioskButtonListContainer_30 (Frame 1 = vanilla; Frame 2 = opt-in 2-col)
-            2: {1: (1.0, 1.0, 0.0, 0.0)},
-        },
-        66: {  # KioskButtonList (Frame 1 = vanilla; Frame 2 = opt-in 2-col)
-            2: {
-                1: (0.725, 2.13, 0.0, 0.0),     # mask   -> 1053 x 714 px
-                2: (3.24, 25.48, 10.0, 0.0),    # border -> 1043 x 714 px
-            },
-        },
-        33: {  # KioskButtonListLongEntry (1,036 x 68 px buttons, opt-in only)
-            1: {
-                1: (3.4533, 0.739130, 0.0, 0.0),
-                3: (1.4349, 0.906667, 0.0, 0.0),
-                5: (1.4349, 0.906667, 0.0, 0.0),
-                7: (1.4349, 0.906667, 0.0, 0.0),
-                12: (1.0, 1.0, 26.0, 19.0),     # 26 px left padding, vertically centered
-            },
-        },
-        32: {  # Label_mc (remove vanilla +37.6 px offset so padding is symmetrical)
-            1: {
-                1: (1.0, 1.0, 0.0, 0.0),
-            },
-        },
+    # Frame 3 Move tags ONLY (never reached by vanilla Frame 1 or Frame 2 terminals!)
+    frame3_moves = {
+        67: [  # KioskButtonListContainer_30: uniform 0.72 scale -> 1,045 x 54 px crisp 24.5px buttons at (0,0)
+            (1, (0.72, 0.72, 0.0, 0.0)),
+        ],
+        66: [  # KioskButtonList: tall 992px local (= 714px rendered @ 0.72 scale) mask, border & scrollbar
+            (1, (1.0, 2.96, 0.0, 0.0)),          # ClipDepth mask -> 992 px local
+            (2, (4.5125, 35.4, 10.0, 0.0)),      # Border_mc -> 992 px local
+            (5, (1.0, 1.44, 0.0, 0.0)),          # ScrollBar -> 992 px local
+        ],
     }
 
-    # Extra PlaceObject2 Move tags to insert right before ShowFrame on Frame 2
-    frame2_moves = {
-        66: (5, (1.0, 1.035, 0.0, 0.0)),  # Tall 714px scrollbar ONLY on Frame 2 (opt-in)
-    }
-
-    sprite_rules = rules[sid]
-    applied = 0
-
+    moves = frame3_moves[sid]
     for tt, is_long, data in stags:
-        if tt == 1:  # ShowFrame
-            if frame == 2 and sid in frame2_moves:
-                mv_depth, mv_mat = frame2_moves[sid]
+        if tt == 0:  # End tag: append Frame 3 right before End
+            for mv_depth, mv_mat in moves:
                 out.extend(make_place_object2_move(mv_depth, mv_mat))
-                applied += 1
-            out.extend(encode_tag(tt, data, force_long=is_long))
-            frame += 1
-        elif tt in (26, 70):
-            depth = get_place_depth(tt, data)
-            fmap = sprite_rules.get(frame, {})
-            if depth in fmap:
-                _d, new_data = replace_place_matrix(tt, data, fmap[depth])
-                out.extend(encode_tag(tt, new_data))
-                applied += 1
-            else:
-                out.extend(encode_tag(tt, data, force_long=is_long))
-        else:
-            out.extend(encode_tag(tt, data, force_long=is_long))
+            out.extend(encode_tag(1, b""))  # ShowFrame for Frame 3
+        out.extend(encode_tag(tt, data, force_long=is_long))
 
     rebuilt = bytes(out)
-    # Self-verify rebuilt sprite inner tag stream cleanly to exact EOF
     verify_tags = parse_tags(rebuilt, 4)
-    print(f"  Sprite {sid:2d}: {applied:2d} geometry edits, {len(verify_tags)} inner tags verified to EOF")
+    print(f"  Sprite {sid:2d}: appended Mod-Only Frame 3 ({len(moves)} moves, Frames 1-2 100% vanilla), {len(verify_tags)} inner tags verified to EOF")
     return rebuilt
 
 
@@ -1347,24 +1300,22 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
     tags = parse_tags(body, prefix_len)
     out = bytearray(body[:prefix_len])
     patched_abc = False
-    target_sprites = {67, 66, 33, 32}
+    target_sprites = {67, 66}
     patched_sprites = set()
-    target_ets = {31, 34}
-    patched_ets = set()
     extended_sym = False
 
     print("Preparing Exchange Tactical Preview Card assets & DoABC:")
     card_abc = compile_exchange_trade_card_abc()
     thumbs = load_exchange_thumbnails()
 
-    print("Applying dynamic DoABC patches:")
+    print("Applying dynamic DoABC patches (vanilla sprites/EditTexts 100% untouched):")
     for tt, is_long, td in tags:
         if tt == 82 and not patched_abc:
             # 1) Embed all 20 shaded 3D studio thumbnails (DefineBitsJPEG2, CID 500..519)
             for i, jpg in enumerate(thumbs):
                 out.extend(encode_tag(21, struct.pack("<H", THUMB_BASE_CID + i) + jpg, force_long=True))
-            # 2) Inject ExchangeTradeCard DoABC BEFORE KioskView DoABC so ExchangeTradeCard is defined first
-            card_abc_hdr = struct.pack("<I", 1) + b"ExchangeTradeCard\x00"
+            # 2) Inject ExchangeTradeCard DoABC BEFORE KioskView DoABC (flags=0 -> immediate init on load)
+            card_abc_hdr = struct.pack("<I", 0) + b"ExchangeTradeCard\x00"
             out.extend(encode_tag(82, card_abc_hdr + card_abc, force_long=True))
             # 3) Write patched KioskView DoABC
             z = td.index(b"\x00", 4)
@@ -1374,13 +1325,6 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
         elif tt == 76 and not extended_sym:
             out.extend(encode_tag(tt, extend_symbol_class(td), force_long=True))
             extended_sym = True
-        elif tt == 37:
-            cid = struct.unpack_from("<H", td, 0)[0]
-            if cid in target_ets:
-                out.extend(encode_tag(tt, rewrite_edittext(td)))
-                patched_ets.add(cid)
-            else:
-                out.extend(encode_tag(tt, td, force_long=is_long))
         elif tt == 39:
             sid = struct.unpack_from("<H", td, 0)[0]
             if sid in target_sprites:
@@ -1393,7 +1337,6 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
 
     assert patched_abc, "DoABC tag not patched!"
     assert extended_sym, "SymbolClass tag not extended!"
-    assert patched_ets == target_ets, f"Missing EditTexts: {target_ets - patched_ets}"
     assert patched_sprites == target_sprites, f"Missing sprites: {target_sprites - patched_sprites}"
 
     patched_body = bytes(out)

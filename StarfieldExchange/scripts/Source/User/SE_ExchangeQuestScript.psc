@@ -215,6 +215,7 @@ Bool bPendingCatalogOpen = false
 Int PendingCatalogTicks = 0
 Int[] CatalogBeforeInv
 Int[] CatalogActivePrice
+Int[] LastTopRouteGood
 
 ; ============================================================================
 ; Init, Save Reload & 24h Dynamic Market Simulation
@@ -1815,9 +1816,13 @@ Function PopulateBestRoutes(ObjectReference t, SpaceshipReference akHome = None)
         g += 1
     EndWhile
 
+    If LastTopRouteGood == None || LastTopRouteGood.Length != 5
+        LastTopRouteGood = new Int[5]
+    EndIf
     Int r = 0
     While r < 5
         If topProf[r] > 0
+            LastTopRouteGood[r] = topGood[r]
             SetTok(t, "R" + r + "Good", GoodTokens[topGood[r]])
             SetTok(t, "R" + r + "BuyHub", HubTokens[topBuyH[r]])
             SetTok(t, "R" + r + "SellHub", HubTokens[topSellH[r]])
@@ -1979,6 +1984,18 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
     ElseIf auiMenuItemID >= 410 && auiMenuItemID <= 417
         ViewHubIndex = auiMenuItemID - 410
         PopulateHubSheet(tRef, ViewHubIndex)
+    ElseIf auiMenuItemID >= 420 && auiMenuItemID <= 424
+        Int rSlot = auiMenuItemID - 420
+        If LastTopRouteGood != None && rSlot < LastTopRouteGood.Length
+            SelectedGood = LastTopRouteGood[rSlot]
+            LastFeedbackCode = 0
+            Int refHubR = DetectCurrentHubIndex(p)
+            If refHubR < 0
+                refHubR = 0
+            EndIf
+            PopulateOrderDeskTokens(tRef, p, refHubR)
+            SetTok(tRef, "FeedbackTok", GetFeedbackMessage())
+        EndIf
     ElseIf auiMenuItemID == 501
         DeliverActiveContract(p)
         PopulateSubpageTokens(tRef, p)
