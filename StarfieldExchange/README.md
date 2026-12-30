@@ -2,9 +2,13 @@
 
 **Starfield Exchange** is a standalone, zero-SFSE (**Creation Kit + Papyrus + Spriggit YAML**) dynamic commodity market and trade-route mod for *Starfield*.
 
-## Features (v1.5)
+## Features (v1.6)
 
-- **3D Visual Commodity Catalog:** Open Starfield's native 3D item catalog (`ShowCraftingMenu()`) directly from the Exchange Home, Trade Desk, or Broker Desk — browse all 20 goods with **3D rotating models**, full item descriptions, Mass, Value, filterable `TRADE CRATES` & `RESOURCES & PARTS` categories, and **4 live dynamic regional Credit tiers** (`Cheap Export`, `Fair Market`, `High Demand`, `News Surge`). Purchased heavy Trade Crates automatically transfer into your **Home Ship Cargo Hold** when you close the viewer.
+- **Unified Tactical Trade UI (Real-Time Hover Preview Card):** Hover or arrow over any commodity in **Regional Bulk Trade Crates (12)** or **Vanilla Resources & Parts (8)** to instantly populate a high-contrast **Dark Starfield HUD Tactical Preview Card** on the left (pops cleanly on all 7 faction OS themes):
+  - **20 Shaded 3D-Style Studio Renders:** Bespoke dark-studio renders for every Trade Crate, mineral, and manufactured component embedded directly into our custom Kiosk SWF.
+  - **Live Telemetry & Supply/Demand Gauge Bar:** Exact-to-the-credit `LIVE BUY`, `LIVE SELL`, `HUB STOCK`, and `IN HOLD` tiles + visual price index bar vs Galactic Base (`DEMAND DOWN` red-coral for cheap buys, `DEMAND UP` emerald green for high-demand/surge sells).
+  - **Lore & Route Intel:** Commodity description + `BEST BUY` -> `TOP SELL` hub recommendations.
+  - **Seamless Order Desk Continuity:** Clicking any row opens `Commodity Order Desk` (`Buy 1 / 5 / 10 / Max`, `Sell 1 / 5 / All`) with the same Tactical Preview Card locked on the left alongside live `Avg Cost`, `Credits`, `Free Cargo`, and trade confirmation feedback.
 
 - **Trade Guild Broker (`Maren Vance`) & Deployable Physical Kiosk:** Deploy, rotate (90° increments), relocate, or pack up a freestanding Mission Board **Galactic Exchange Kiosk** + Essential Broker NPC **Maren Vance** anywhere (Ship, Outpost, Dream Home, or Restored Frontier Base) with a 1-click **Broker NPC ON/OFF** toggle. Activating either the kiosk or Maren opens the **2-Column Broker Desk OS** in your chosen faction theme (also accessible from the Exchange Slate under **Broker Desk & Kiosk**).
 - **5-Step Trade Guild Operations (Native Missions Journal):** Progress through 5 Trade Guild ops with native Starfield Missions objectives, credit payouts, and permanent perks:

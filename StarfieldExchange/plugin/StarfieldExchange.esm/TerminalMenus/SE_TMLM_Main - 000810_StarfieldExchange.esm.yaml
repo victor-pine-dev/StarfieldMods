@@ -88,12 +88,6 @@ MenuItems:
     Submenu: 000816:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b><font color="#7DD3FC">3D Visual Commodity Catalog</font></b>  |  <font color="#CBD5E1">3D rotating item previews, descriptions, Mass & live tiered BUY</font>'
-  ID: 104
-  Target:
-    MutagenObjectType: TerminalMenuItemForceRedraw
-- Text:
-    TargetLanguage: English
     Value: '<b><font color="#FDE047">Broker Desk & Kiosk</font></b>  |  <font color="#CBD5E1">Maren Vance, 5-Step Trade Guild Ops, Rush Contracts & Kiosk Deploy</font>'
   Flags:
   - OverrideItemText

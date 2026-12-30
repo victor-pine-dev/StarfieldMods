@@ -35,7 +35,17 @@ Pure Python stdlib (zero external dependencies).
 """
 from pathlib import Path
 import struct
+import subprocess
 import zlib
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+TOOLS_DIR = REPO_ROOT / "tools"
+ASSETS_EXCHANGE_DIR = TOOLS_DIR / "assets" / "exchange"
+AS3_SRC = TOOLS_DIR / "as3" / "ExchangeTradeCard.hx"
+HAXE_EXE = REPO_ROOT / ".tools" / "haxe" / "haxe.exe"
+CARD_SWF_OUT = REPO_ROOT / ".tools" / "ExchangeTradeCard.swf"
+THUMB_BASE_CID = 500
+THUMB_COUNT = 20
 
 STARFIELD_DATA = Path(r"D:\SteamLibrary\steamapps\common\Starfield\Data")
 BA2_PATH = STARFIELD_DATA / "Starfield - Interface.ba2"
@@ -437,7 +447,9 @@ def parse_abc_methods(abc: bytes):
     bodies = {}
     for _ in range(r.u30()):
         midx = r.u30()
+        ms_start = r.p
         max_stack = r.u30()
+        ms_end = r.p
         r.u30()
         r.u30()
         r.u30()
@@ -457,6 +469,8 @@ def parse_abc_methods(abc: bytes):
         name = owner.get(midx, methods[midx])
         bodies[name] = {
             "max_stack": max_stack,
+            "ms_start": ms_start,
+            "ms_end": ms_end,
             "exc_count": exc_count,
             "cl_start": cl_start,
             "code_start": code_start,
@@ -875,7 +889,233 @@ def patch_abc(abc: bytes):
     assert any(op == 0x61 and a[0] == "width" for _, _, op, a in sbt_ops), \
         "Post-check failed: SetBodyText missing setproperty width"
 
-    return patched_abc, total_delta
+    # Phase 2: Append ExchangeTradeCard public QNames + wire KioskView.SetData & onKioskListPlayFocusSound hooks
+    patched_abc = append_abc_public_qnames(patched_abc, ["ExchangeTradeCard", "onSetData", "onFocusChanged"])
+    patched_abc = inject_trade_card_hooks(patched_abc)
+
+    return patched_abc, len(patched_abc) - len(abc)
+
+
+def append_abc_public_qnames(abc: bytes, names: list[str]) -> bytes:
+    """Append new UTF-8 strings + public package QNames to the END of an ABC constant pool (0 existing indices shifted)."""
+    r = ABCReader(abc)
+    r.u16()
+    r.u16()
+    for _ in range(max(0, r.u30() - 1)):
+        r.u30()
+    for _ in range(max(0, r.u30() - 1)):
+        r.u30()
+    for _ in range(max(0, r.u30() - 1)):
+        r.p += 8
+
+    str_cnt_start = r.p
+    str_cnt = r.u30()
+    str_cnt_end = r.p
+    strings = [""]
+    for _ in range(max(0, str_cnt - 1)):
+        strings.append(r.raw_bytes(r.u30()).decode("utf-8", "replace"))
+    str_end = r.p
+
+    ns_cnt = r.u30()
+    pub_pkg_ns_idx = None
+    for idx in range(1, ns_cnt):
+        kind = r.u8()
+        nm_idx = r.u30()
+        nm_s = strings[nm_idx] if nm_idx < len(strings) else ""
+        if kind == 22 and nm_s == "" and pub_pkg_ns_idx is None:
+            pub_pkg_ns_idx = idx
+    if pub_pkg_ns_idx is None:
+        raise RuntimeError("Could not locate public package namespace (kind=22, name='') in DoABC")
+
+    for _ in range(max(0, r.u30() - 1)):
+        for _ in range(r.u30()):
+            r.u30()
+
+    mn_cnt_start = r.p
+    mn_cnt = r.u30()
+    mn_cnt_end = r.p
+    for _ in range(max(0, mn_cnt - 1)):
+        kind = r.u8()
+        if kind in (0x07, 0x0D):
+            r.u30(); r.u30()
+        elif kind in (0x0F, 0x10):
+            r.u30()
+        elif kind in (0x11, 0x12):
+            pass
+        elif kind in (0x09, 0x0E):
+            r.u30(); r.u30()
+        elif kind in (0x1B, 0x1C):
+            r.u30()
+        elif kind == 0x1D:
+            r.u30()
+            for _ in range(r.u30()):
+                r.u30()
+        else:
+            raise ValueError(f"Unsupported multiname kind {hex(kind)}")
+    mn_end = r.p
+
+    # Determine which strings need adding
+    str_to_idx = {s: i for i, s in enumerate(strings)}
+    add_str_bytes = bytearray()
+    added_str_count = 0
+    resolved_str_idx = {}
+    for nm in names:
+        if nm in str_to_idx:
+            resolved_str_idx[nm] = str_to_idx[nm]
+        else:
+            new_idx = len(strings) + added_str_count
+            raw = nm.encode("utf-8")
+            add_str_bytes.extend(encode_u30(len(raw)) + raw)
+            resolved_str_idx[nm] = new_idx
+            added_str_count += 1
+
+    # Always append QNames (0x07, pub_pkg_ns_idx, str_idx) for the requested names
+    add_mn_bytes = bytearray()
+    for nm in names:
+        add_mn_bytes.append(0x07)
+        add_mn_bytes.extend(encode_u30(pub_pkg_ns_idx))
+        add_mn_bytes.extend(encode_u30(resolved_str_idx[nm]))
+
+    new_str_cnt = (str_cnt if str_cnt > 0 else 1) + added_str_count
+    new_mn_cnt = (mn_cnt if mn_cnt > 0 else 1) + len(names)
+
+    # Apply replacements from back to front so offsets stay exact
+    buf = bytearray(abc)
+    buf[mn_end:mn_end] = add_mn_bytes
+    buf[mn_cnt_start:mn_cnt_end] = encode_u30(new_mn_cnt)
+    buf[str_end:str_end] = add_str_bytes
+    buf[str_cnt_start:str_cnt_end] = encode_u30(new_str_cnt)
+
+    out = bytes(buf)
+    _s, _m, pq, _b = parse_abc_methods(out)
+    for nm in names:
+        assert nm in pq, f"Failed to append public QName {nm!r}"
+    print(f"  Appended {added_str_count} string(s) & {len(names)} public QName(s) to Kiosk DoABC")
+    return out
+
+
+def inject_trade_card_hooks(abc: bytes) -> bytes:
+    """Inject static calls to ExchangeTradeCard.onSetData & onFocusChanged right before returnvoid."""
+    _s, mns, pq, bodies = parse_abc_methods(abc)
+    mn_cls = encode_u30(pq["ExchangeTradeCard"])
+    mn_set = encode_u30(pq["onSetData"])
+    mn_foc = encode_u30(pq["onFocusChanged"])
+
+    # Hook payloads (inserted directly before final 0x47 returnvoid so branches jumping to returnvoid also invoke hook)
+    hook_set = b"\x60" + mn_cls + b"\xd0\xd1\x4f" + mn_set + b"\x02"
+    hook_foc = b"\x60" + mn_cls + b"\xd0\x4f" + mn_foc + b"\x01"
+
+    edits = []
+    for label, mname, payload, min_stack in (
+        ("KioskView.SetData (ExchangeTradeCard.onSetData hook)", "KioskView.SetData", hook_set, 4),
+        ("KioskView.onKioskListPlayFocusSound (ExchangeTradeCard.onFocusChanged hook)", "KioskView.onKioskListPlayFocusSound", hook_foc, 3),
+    ):
+        info = bodies[mname]
+        code = info["code"]
+        assert code.endswith(b"\x47"), f"{label}: expected trailing returnvoid (0x47)"
+        ops = decode_avm2_ops(code, mns)
+        ins_pos = len(code) - 1  # right before final 0x47
+        ins_len = len(payload)
+
+        # No branch can cross ins_pos since ins_pos is the very last instruction (0x47); branches TO ins_pos stay at ins_pos!
+        for bs, be, bop, bargs in ops:
+            if bop in BRANCH_OPS:
+                tgt = be + bargs[0]
+                if tgt > ins_pos:
+                    raise RuntimeError(f"{label}: branch at {bs} targets past returnvoid ({tgt})")
+
+        new_code = code[:ins_pos] + payload + code[ins_pos:]
+        repl_code = encode_u30(len(new_code)) + new_code
+        edits.append((label, info["cl_start"], info["code_end"], repl_code))
+
+        if info["max_stack"] < min_stack:
+            edits.append((f"{mname} max_stack={min_stack}", info["ms_start"], info["ms_end"], encode_u30(min_stack)))
+
+    edits.sort(key=lambda x: x[1], reverse=True)
+    buf = bytearray(abc)
+    for label, s, e, repl in edits:
+        buf[s:e] = repl
+        print(f"  Applied (hook): {label} (delta={len(repl) - (e - s):+d} B)")
+
+    out = bytes(buf)
+    _ps, p_mns, _pq, p_bodies = parse_abc_methods(out)
+    for mname, min_stack, expected_fn in (
+        ("KioskView.SetData", 4, "onSetData"),
+        ("KioskView.onKioskListPlayFocusSound", 3, "onFocusChanged"),
+    ):
+        binfo = p_bodies[mname]
+        assert binfo["max_stack"] >= min_stack, f"{mname} max_stack too low: {binfo['max_stack']}"
+        mops = decode_avm2_ops(binfo["code"], p_mns)
+        valid_starts = {s for s, _e, _op, _a in mops}
+        for bs, be, bop, bargs in mops:
+            if bop in BRANCH_OPS:
+                tgt = be + bargs[0]
+                assert tgt in valid_starts, f"Invalid branch target {tgt} from {bs} in {mname}!"
+        assert any(op == 0x4F and a[0].endswith(expected_fn) for _, _, op, a in mops), \
+            f"{mname} missing {expected_fn} hook call"
+    return out
+
+
+def compile_exchange_trade_card_abc() -> bytes:
+    """Compile tools/as3/ExchangeTradeCard.hx via Haxe and return its raw DoABC bytecode."""
+    if not AS3_SRC.exists():
+        raise FileNotFoundError(f"Missing {AS3_SRC}")
+    if not HAXE_EXE.exists():
+        raise FileNotFoundError(f"Missing portable Haxe compiler at {HAXE_EXE}")
+    CARD_SWF_OUT.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        str(HAXE_EXE),
+        "-cp", str(AS3_SRC.parent),
+        "-main", "ExchangeTradeCard",
+        "-swf", str(CARD_SWF_OUT),
+        "-swf-version", "11.1",
+        "-D", "no-traces",
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"Haxe compile failed:\n{res.stdout}\n{res.stderr}")
+    raw = CARD_SWF_OUT.read_bytes()
+    body = zlib.decompress(raw[8:]) if raw[:3] == b"CWS" else raw[8:]
+    tags = parse_tags(body, swf_tags_offset(body))
+    abcs = [td for tt, _, td in tags if tt == 82]
+    if len(abcs) != 1:
+        raise RuntimeError(f"Expected 1 DoABC tag in {CARD_SWF_OUT}, found {len(abcs)}")
+    td = abcs[0]
+    z = td.index(b"\x00", 4)
+    abc_bytes = td[z + 1:]
+    minor, major = struct.unpack_from("<HH", abc_bytes, 0)
+    assert (minor, major) == (16, 46), f"Unexpected Haxe ABC version {major}.{minor}"
+    _s, _m, _pq, hbodies = parse_abc_methods(abc_bytes)
+    assert "ExchangeTradeCard [static].onSetData" in hbodies, "Missing ExchangeTradeCard.onSetData"
+    assert "ExchangeTradeCard [static].onFocusChanged" in hbodies, "Missing ExchangeTradeCard.onFocusChanged"
+    print(f"  Compiled ExchangeTradeCard.hx -> DoABC ({len(abc_bytes):,} B, ABC {major}.{minor}, {len(hbodies)} methods)")
+    return abc_bytes
+
+
+def load_exchange_thumbnails() -> list[bytes]:
+    thumbs = []
+    for i in range(THUMB_COUNT):
+        p = ASSETS_EXCHANGE_DIR / f"g{i}.jpg"
+        if not p.exists():
+            raise FileNotFoundError(f"Missing studio thumbnail {p}")
+        data = p.read_bytes()
+        assert data[:2] == b"\xFF\xD8" and data[-2:] == b"\xFF\xD9", f"Invalid JPEG framing in {p}"
+        thumbs.append(data)
+    print(f"  Loaded {len(thumbs)} studio commodity thumbnails ({sum(len(x) for x in thumbs) / 1024:.1f} KB total)")
+    return thumbs
+
+
+def extend_symbol_class(td: bytes) -> bytes:
+    """Append ExchangeThumb_0..19 bindings (CIDs 500..519) to existing SymbolClass tag."""
+    cnt = struct.unpack_from("<H", td, 0)[0]
+    out = bytearray()
+    out.extend(struct.pack("<H", cnt + THUMB_COUNT))
+    out.extend(td[2:])
+    for i in range(THUMB_COUNT):
+        out.extend(struct.pack("<H", THUMB_BASE_CID + i))
+        out.extend(f"ExchangeThumb_{i}".encode("ascii") + b"\x00")
+    print(f"  SymbolClass: extended {cnt} -> {cnt + THUMB_COUNT} symbols (added ExchangeThumb_0..{THUMB_COUNT - 1})")
+    return bytes(out)
 
 
 # ============================================================================
@@ -1111,14 +1351,29 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
     patched_sprites = set()
     target_ets = {31, 34}
     patched_ets = set()
+    extended_sym = False
+
+    print("Preparing Exchange Tactical Preview Card assets & DoABC:")
+    card_abc = compile_exchange_trade_card_abc()
+    thumbs = load_exchange_thumbnails()
 
     print("Applying dynamic DoABC patches:")
     for tt, is_long, td in tags:
         if tt == 82 and not patched_abc:
+            # 1) Embed all 20 shaded 3D studio thumbnails (DefineBitsJPEG2, CID 500..519)
+            for i, jpg in enumerate(thumbs):
+                out.extend(encode_tag(21, struct.pack("<H", THUMB_BASE_CID + i) + jpg, force_long=True))
+            # 2) Inject ExchangeTradeCard DoABC BEFORE KioskView DoABC so ExchangeTradeCard is defined first
+            card_abc_hdr = struct.pack("<I", 1) + b"ExchangeTradeCard\x00"
+            out.extend(encode_tag(82, card_abc_hdr + card_abc, force_long=True))
+            # 3) Write patched KioskView DoABC
             z = td.index(b"\x00", 4)
             new_abc, _delta = patch_abc(td[z + 1:])
             out.extend(encode_tag(tt, td[:z + 1] + new_abc, force_long=True))
             patched_abc = True
+        elif tt == 76 and not extended_sym:
+            out.extend(encode_tag(tt, extend_symbol_class(td), force_long=True))
+            extended_sym = True
         elif tt == 37:
             cid = struct.unpack_from("<H", td, 0)[0]
             if cid in target_ets:
@@ -1137,6 +1392,7 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
             out.extend(encode_tag(tt, td, force_long=is_long))
 
     assert patched_abc, "DoABC tag not patched!"
+    assert extended_sym, "SymbolClass tag not extended!"
     assert patched_ets == target_ets, f"Missing EditTexts: {target_ets - patched_ets}"
     assert patched_sprites == target_sprites, f"Missing sprites: {target_sprites - patched_sprites}"
 
@@ -1144,9 +1400,13 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
     new_file_len = len(patched_body) + 8
     struct.pack_into("<I", header, 4, new_file_len)
 
-    # Full outer SWF tag stream EOF verification
+    # Full outer SWF tag stream EOF verification + verify embedded JPEGs & both DoABC tags
     final_tags = parse_tags(patched_body, prefix_len)
-    print(f"Verified {len(final_tags)} outer SWF tags cleanly to EOF; FileLength={new_file_len:,} bytes")
+    jpeg_cids = [struct.unpack_from("<H", td, 0)[0] for tt, _, td in final_tags if tt == 21]
+    assert jpeg_cids == list(range(THUMB_BASE_CID, THUMB_BASE_CID + THUMB_COUNT)), f"Unexpected JPEG CIDs: {jpeg_cids}"
+    abc_tags = [td for tt, _, td in final_tags if tt == 82]
+    assert len(abc_tags) == 2, f"Expected 2 DoABC tags, found {len(abc_tags)}"
+    print(f"Verified {len(final_tags)} outer SWF tags cleanly to EOF (2 DoABC, {len(jpeg_cids)} JPEGs); FileLength={new_file_len:,} bytes")
     return bytes(header) + zlib.compress(patched_body, level=6)
 
 

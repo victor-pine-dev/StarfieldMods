@@ -19,12 +19,12 @@ BodyTexts:
       Credits: <Token.Name=PlayCr> cr
       Free Cargo: <Token.Name=ShipFree> kg
 
-      Select any Resource on the right to open its Buy / Sell Order Desk (Tap TAB = Back).
+      Hover any Resource on the right for its live Tactical Preview Card. Click to Buy or Sell (Tap TAB = Back).
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
-    Value: '<b>Iron</b>  |  BUY: <font color="#FDE047"><Token.Name=G12Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G12Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G12Stk></font>  |  Own: <Token.Name=G12Own>'
+    Value: '<b>Iron</b>  |  BUY: <font color="#FDE047"><Token.Name=G12Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G12Sell></font>  |  <Token.Name=G12Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G12Stk></font>  Own: <Token.Name=G12Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -34,7 +34,7 @@ MenuItems:
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b>Aluminum</b>  |  BUY: <font color="#FDE047"><Token.Name=G13Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G13Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G13Stk></font>  |  Own: <Token.Name=G13Own>'
+    Value: '<b>Aluminum</b>  |  BUY: <font color="#FDE047"><Token.Name=G13Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G13Sell></font>  |  <Token.Name=G13Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G13Stk></font>  Own: <Token.Name=G13Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -44,7 +44,7 @@ MenuItems:
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b>Titanium</b>  |  BUY: <font color="#FDE047"><Token.Name=G14Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G14Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G14Stk></font>  |  Own: <Token.Name=G14Own>'
+    Value: '<b>Titanium</b>  |  BUY: <font color="#FDE047"><Token.Name=G14Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G14Sell></font>  |  <Token.Name=G14Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G14Stk></font>  Own: <Token.Name=G14Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -54,7 +54,7 @@ MenuItems:
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b>Uranium</b>  |  BUY: <font color="#FDE047"><Token.Name=G15Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G15Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G15Stk></font>  |  Own: <Token.Name=G15Own>'
+    Value: '<b>Uranium</b>  |  BUY: <font color="#FDE047"><Token.Name=G15Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G15Sell></font>  |  <Token.Name=G15Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G15Stk></font>  Own: <Token.Name=G15Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -64,7 +64,7 @@ MenuItems:
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b>Helium-3</b>  |  BUY: <font color="#FDE047"><Token.Name=G16Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G16Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G16Stk></font>  |  Own: <Token.Name=G16Own>'
+    Value: '<b>Helium-3</b>  |  BUY: <font color="#FDE047"><Token.Name=G16Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G16Sell></font>  |  <Token.Name=G16Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G16Stk></font>  Own: <Token.Name=G16Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -74,7 +74,7 @@ MenuItems:
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b>Zero Wire</b>  |  BUY: <font color="#FDE047"><Token.Name=G17Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G17Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G17Stk></font>  |  Own: <Token.Name=G17Own>'
+    Value: '<b>Zero Wire</b>  |  BUY: <font color="#FDE047"><Token.Name=G17Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G17Sell></font>  |  <Token.Name=G17Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G17Stk></font>  Own: <Token.Name=G17Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -84,7 +84,7 @@ MenuItems:
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b>Tau Grade Rheostat</b>  |  BUY: <font color="#FDE047"><Token.Name=G18Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G18Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G18Stk></font>  |  Own: <Token.Name=G18Own>'
+    Value: '<b>Tau Grade Rheostat</b>  |  BUY: <font color="#FDE047"><Token.Name=G18Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G18Sell></font>  |  <Token.Name=G18Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G18Stk></font>  Own: <Token.Name=G18Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -94,7 +94,7 @@ MenuItems:
     Submenu: 000819:StarfieldExchange.esm
 - Text:
     TargetLanguage: English
-    Value: '<b>Vytinium Fuel Rod</b>  |  BUY: <font color="#FDE047"><Token.Name=G19Buy> cr</font>  |  SELL: <font color="#86EFAC"><Token.Name=G19Sell> cr</font>  |  Stk: <font color="#7DD3FC"><Token.Name=G19Stk></font>  |  Own: <Token.Name=G19Own>'
+    Value: '<b>Vytinium Fuel Rod</b>  |  BUY: <font color="#FDE047"><Token.Name=G19Buy></font> / SELL: <font color="#86EFAC"><Token.Name=G19Sell></font>  |  <Token.Name=G19Tag>  |  Stk: <font color="#7DD3FC"><Token.Name=G19Stk></font>  Own: <Token.Name=G19Own>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
