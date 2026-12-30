@@ -56,7 +56,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
-    Value: '<b><font color="#7DD3FC">Future Directives Board</font></b>  |  <font color="#CBD5E1">Frontier synergy & v2 Dream Home roadmap</font>'
+    Value: '<b><font color="#7DD3FC">Trade Network & Charter Brief</font></b>  |  <font color="#CBD5E1">Live Frontier synergies, escort status & Guild perks</font>'
   Flags:
   - OverrideItemText
   - CreatesNewWindow
@@ -68,6 +68,12 @@ MenuItems:
     TargetLanguage: English
     Value: '<b>Deploy / Relocate Kiosk & Maren</b>  |  <font color="#CBD5E1">Place physical kiosk here (Ship, Outpost, Home)</font>'
   ID: 711
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Rotate Physical Kiosk 90 deg</b>  |  <font color="#CBD5E1">Turn deployed kiosk screen to face any direction</font>'
+  ID: 714
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:

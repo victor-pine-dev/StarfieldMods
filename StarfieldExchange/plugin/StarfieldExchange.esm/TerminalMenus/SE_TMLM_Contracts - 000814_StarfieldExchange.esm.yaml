@@ -15,8 +15,11 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Hub: <Token.Name=CurHubTok>  |  Active Contract: <Token.Name=ActConStateTok>
-      Select any contract row below to accept, deliver, refresh, or abandon  (Tap TAB = Back).
+      Hub: <Token.Name=CurHubTok>
+      Active Contract: <Token.Name=ActConStateTok>
+
+      Select any contract on the right to accept, deliver, refresh, or abandon (Tap TAB = Back).
+
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:

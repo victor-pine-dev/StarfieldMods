@@ -15,12 +15,19 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      <b><font color="#D97706">NEWS:</font></b> <b><font color="#0284C7"><Token.Name=NewsTitleTok></font></b> - <Token.Name=NewsDescTok>
-      1. <Token.Name=R0Good>: <Token.Name=R0BuyHub> -> <Token.Name=R0SellHub> | <font color="#16A34A"><b>+<Token.Name=R0ProfKg> cr/kg</b></font> (Trip: +<Token.Name=R0TripProf> cr)
-      2. <Token.Name=R1Good>: <Token.Name=R1BuyHub> -> <Token.Name=R1SellHub> | <font color="#16A34A"><b>+<Token.Name=R1ProfKg> cr/kg</b></font> (Trip: +<Token.Name=R1TripProf> cr)
-      3. <Token.Name=R2Good>: <Token.Name=R2BuyHub> -> <Token.Name=R2SellHub> | <font color="#16A34A"><b>+<Token.Name=R2ProfKg> cr/kg</b></font> (Trip: +<Token.Name=R2TripProf> cr)
-      4. <Token.Name=R3Good>: <Token.Name=R3BuyHub> -> <Token.Name=R3SellHub> | <font color="#16A34A"><b>+<Token.Name=R3ProfKg> cr/kg</b></font> (Trip: +<Token.Name=R3TripProf> cr)
-      5. <Token.Name=R4Good>: <Token.Name=R4BuyHub> -> <Token.Name=R4SellHub> | <font color="#16A34A"><b>+<Token.Name=R4ProfKg> cr/kg</b></font> (Trip: +<Token.Name=R4TripProf> cr)
+      <b><font color="#D97706">NEWS:</font></b> <b><font color="#0284C7"><Token.Name=NewsTitleTok></font></b>
+      <Token.Name=NewsDescTok>
+
+      <b>1. <Token.Name=R0Good></b> (<font color="#16A34A"><b>+<Token.Name=R0ProfKg> cr/kg</b></font>, Trip +<Token.Name=R0TripProf> cr)
+        <Token.Name=R0BuyHub> (<Token.Name=R0BuyPr>) -> <Token.Name=R0SellHub> (<Token.Name=R0SellPr>)
+      <b>2. <Token.Name=R1Good></b> (<font color="#16A34A"><b>+<Token.Name=R1ProfKg> cr/kg</b></font>, Trip +<Token.Name=R1TripProf> cr)
+        <Token.Name=R1BuyHub> (<Token.Name=R1BuyPr>) -> <Token.Name=R1SellHub> (<Token.Name=R1SellPr>)
+      <b>3. <Token.Name=R2Good></b> (<font color="#16A34A"><b>+<Token.Name=R2ProfKg> cr/kg</b></font>, Trip +<Token.Name=R2TripProf> cr)
+        <Token.Name=R2BuyHub> (<Token.Name=R2BuyPr>) -> <Token.Name=R2SellHub> (<Token.Name=R2SellPr>)
+      <b>4. <Token.Name=R3Good></b> (<font color="#16A34A"><b>+<Token.Name=R3ProfKg> cr/kg</b></font>, Trip +<Token.Name=R3TripProf> cr)
+        <Token.Name=R3BuyHub> (<Token.Name=R3BuyPr>) -> <Token.Name=R3SellHub> (<Token.Name=R3SellPr>)
+      <b>5. <Token.Name=R4Good></b> (<font color="#16A34A"><b>+<Token.Name=R4ProfKg> cr/kg</b></font>, Trip +<Token.Name=R4TripProf> cr)
+        <Token.Name=R4BuyHub> (<Token.Name=R4BuyPr>) -> <Token.Name=R4SellHub> (<Token.Name=R4SellPr>)
   UseTemplatedText: False
 MenuItems:
 - Text:

@@ -23,7 +23,8 @@ BodyTexts:
       - Op 2 Relief Crates Sold: <Token.Name=Op2Cnt> / 4
       - Op 3 Bulk Contracts Done: <Token.Name=ConDone> / 2
       - Op 4 Shadow Tech Sold: <Token.Name=Op4Cnt> / 2
-      - Op 5 Profit: <Token.Name=NetProfit> cr | Bases: <Token.Name=FRSitesCnt>
+      - Op 5 Profit: <Token.Name=NetProfit> cr
+        Restored Bases: <Token.Name=FRSitesCnt>
 
       <b><font color="#16A34A">[ PERMANENT PERKS ]</font></b>
       - Op 1: Insider Tips (+1,500 cr)

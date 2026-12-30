@@ -15,8 +15,11 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Hub: <Token.Name=CurHubTok>  |  Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
-      Click any Trade Crate row below to open its Buy / Sell Order Desk  (Tap TAB = Back).
+      Hub: <Token.Name=CurHubTok>
+      Credits: <Token.Name=PlayCr> cr
+      Free Cargo: <Token.Name=ShipFree> kg
+
+      Select any Trade Crate on the right to open its Buy / Sell Order Desk (Tap TAB = Back).
   UseTemplatedText: False
 MenuItems:
 - Text:

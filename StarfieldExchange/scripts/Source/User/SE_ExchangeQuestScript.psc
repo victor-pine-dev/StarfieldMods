@@ -1992,6 +1992,9 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
     ElseIf auiMenuItemID == 713
         ToggleBrokerNPC(p)
         PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 714
+        RotateKiosk90()
+        PopulateSubpageTokens(tRef, p)
     ElseIf auiMenuItemID == 721
         If TryAdvanceGuildOp(p)
             LastFeedbackCode = 28
@@ -2182,7 +2185,7 @@ Function DeployKioskAndBroker(Actor akPlayer)
     DeployedKioskRef = akPlayer.PlaceAtMe(SE_PhysicalKiosk, 1, true, false, false)
     If DeployedKioskRef != None
         DeployedKioskRef.MoveTo(akPlayer, offX, offY, 0.0, false)
-        DeployedKioskRef.SetAngle(0.0, 0.0, ang + 180.0)
+        DeployedKioskRef.SetAngle(0.0, 0.0, ang)
         DeployedKioskRef.EnableNoWait(false)
     EndIf
 
@@ -2192,6 +2195,17 @@ Function DeployKioskAndBroker(Actor akPlayer)
 
     LastFeedbackCode = 23
     Debug.Notification("Exchange Kiosk deployed! Activate the kiosk or Maren Vance anytime.")
+EndFunction
+
+Function RotateKiosk90()
+    If DeployedKioskRef == None
+        Debug.Notification("Deploy the Physical Exchange Kiosk first before rotating it.")
+        Return
+    EndIf
+    Float curZ = DeployedKioskRef.GetAngleZ()
+    DeployedKioskRef.SetAngle(0.0, 0.0, curZ + 90.0)
+    LastFeedbackCode = 23
+    Debug.Notification("Rotated Physical Exchange Kiosk 90 degrees.")
 EndFunction
 
 Function SpawnBrokerNearKiosk(Float afBaseAngle)

@@ -4,7 +4,7 @@
 
 ## Features (v1.4)
 
-- **Trade Guild Broker (`Maren Vance`) & Deployable Physical Kiosk:** Deploy, relocate, or pack up a physical **Galactic Exchange Kiosk** + Essential Broker NPC **Maren Vance** anywhere (Ship, Outpost, Dream Home, or Restored Frontier Base) with a 1-click **Broker NPC ON/OFF** toggle. Activating either the kiosk or Maren opens the **2-Column Broker Desk OS** in your chosen faction theme (also accessible from the Exchange Slate under **Broker Desk & Kiosk**).
+- **Trade Guild Broker (`Maren Vance`) & Deployable Physical Kiosk:** Deploy, rotate (90° increments), relocate, or pack up a freestanding Mission Board **Galactic Exchange Kiosk** + Essential Broker NPC **Maren Vance** anywhere (Ship, Outpost, Dream Home, or Restored Frontier Base) with a 1-click **Broker NPC ON/OFF** toggle. Activating either the kiosk or Maren opens the **2-Column Broker Desk OS** in your chosen faction theme (also accessible from the Exchange Slate under **Broker Desk & Kiosk**).
 - **5-Step Trade Guild Operations (Native Missions Journal):** Progress through 5 Trade Guild ops with native Starfield Missions objectives, credit payouts, and permanent perks:
   1. **Maiden Freight Run** (2 profitable trades `>= 2,000 cr`) -> Insider Tips (`+1,500 cr`)
   2. **Emergency Relief Convoy** (Sell `4x` MedTech/Provisions at a high-demand hub) -> **VIP Broker Fee Cut (`-1%` fee)** (`+3,500 cr`)
@@ -13,7 +13,7 @@
   5. **Galactic Charter Mogul** (`100,000 cr` profit, or `2+` Frontier bases & `50,000 cr`) -> **Guild Master Dividend (`+3%` sell margin & contract bonus)** (`+20,000 cr`)
 - **Paid Market Rumor Leads (`500 cr`, `12h` cooldown):** Force a fresh `+40%` Galactic News surge in `Best Routes`.
 - **High-Stakes Rush Contracts (Op 3+):** Timed `48h` rush deliveries paying **2x bonus credits** + a rare resource crate (`Titanium`, `Zero Wire`, or `Vytinium Fuel Rod`).
-- **Future Directives Board:** Full-width strategic briefing linking live Frontier Restoration synergies and upcoming **v2 Dream Home Contractor** plans.
+- **Trade Network & Charter Brief:** Full-width strategic briefing showing live Frontier Restoration synergies, security escort status, broker services, and Trade Guild Charter progress.
 - **Full-Screen Wide-Row Kiosk OS (7 Themes):** Reusable **Galactic Exchange Slate** in Aid inventory (Favorites `1–9`), instant desktop-first warm opening, **2-column split-pane layout**, step-by-step **`TAB` Back** navigation, and **7 selectable faction themes** (Constellation, UC, Ryujin, Freestar, NASA, Crimson Fleet, Slayton Aerospace).
 - **8 Star System Trade Hubs:** Alpha Centauri, Sol, Cheyenne, Volii, Valo, Porrima, Kryx, and Narion — trade directly in/out of your **Home Ship Cargo Hold** from orbit or landed.
 - **20 Tradeable Commodities:** 12 custom regional bulk Trade Crates (8–25 kg) + 8 vanilla resources/components, displaying live gold `BUY`, mint `SELL`, cyan `Stk`, and `Own` directly on every clickable row.

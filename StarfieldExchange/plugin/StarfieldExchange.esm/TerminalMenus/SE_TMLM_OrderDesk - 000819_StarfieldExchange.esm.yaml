@@ -15,10 +15,18 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      <Token.Name=SelGoodTok> (<Token.Name=SelWt> kg)  |  <Token.Name=SelTagTok>
-      Hub: <Token.Name=CurHubTok>  |  Stock: <Token.Name=SelStk>  |  Owned: <Token.Name=SelOwn>
-      Buy: <Token.Name=SelBuy> cr  |  Sell: <Token.Name=SelSell> cr  |  Avg Cost: <Token.Name=SelAvgCost> cr (Est: <Token.Name=SelUnitProf> cr/u)
-      Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
+      <b><Token.Name=SelGoodTok></b> (<Token.Name=SelWt> kg)
+      Demand: <Token.Name=SelTagTok>
+      Hub: <Token.Name=CurHubTok>
+      Hub Stock: <Token.Name=SelStk>
+      Owned: <Token.Name=SelOwn>
+
+      Buy Price: <Token.Name=SelBuy> cr
+      Sell Price: <Token.Name=SelSell> cr
+      Avg Cost: <Token.Name=SelAvgCost> cr (Est: <Token.Name=SelUnitProf> cr/u)
+      Credits: <Token.Name=PlayCr> cr
+      Free Cargo: <Token.Name=ShipFree> kg
+
       <Token.Name=FeedbackTok>
   UseTemplatedText: False
 MenuItems:

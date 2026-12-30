@@ -15,8 +15,10 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Select any star system row below to open its full live Buy / Sell price sheet remotely.
-      <font color="#DC2626"><b>Cheap</b></font> = local specialty exports (buy here)  |  <font color="#16A34A"><b>Pays High</b></font> = top-demand imports (sell here)
+      Select any star system on the right to inspect its full live Buy / Sell price sheet remotely.
+
+      <font color="#DC2626"><b>Cheap</b></font> = local specialty exports (buy here)
+      <font color="#16A34A"><b>Pays High</b></font> = top-demand imports (sell here)
   UseTemplatedText: False
 MenuItems:
 - Text:

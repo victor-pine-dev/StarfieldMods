@@ -15,10 +15,15 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      <Token.Name=CurHubTok>  |  <Token.Name=DockTok>
-      Credits: <Token.Name=PlayCr> cr  |  Free Cargo: <Token.Name=ShipFree> kg
-      <b><font color="#D97706">[ RESULT ]</font></b> <Token.Name=FeedbackTok>
-      Pick Bulk Trade Crates, Vanilla Resources, or quick-sell all crates in your hold.
+      Hub: <Token.Name=CurHubTok>
+      Status: <Token.Name=DockTok>
+      Credits: <Token.Name=PlayCr> cr
+      Free Cargo: <Token.Name=ShipFree> kg
+
+      <b><font color="#D97706">[ RESULT ]</font></b>
+      <Token.Name=FeedbackTok>
+
+      Pick Bulk Trade Crates, Vanilla Resources, or quick-sell all crates in your hold on the right.
   UseTemplatedText: False
 MenuItems:
 - Text:
