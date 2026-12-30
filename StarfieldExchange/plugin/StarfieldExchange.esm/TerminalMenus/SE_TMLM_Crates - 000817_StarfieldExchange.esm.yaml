@@ -6,6 +6,8 @@ Name:
   Value: REGIONAL BULK TRADE CRATES
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: REGIONAL BULK TRADE CRATES

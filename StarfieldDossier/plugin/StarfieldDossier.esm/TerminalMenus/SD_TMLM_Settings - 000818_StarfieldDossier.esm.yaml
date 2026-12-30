@@ -6,6 +6,8 @@ Name:
   Value: THEME & ALERT SETTINGS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: DOSSIER SETTINGS & COLOR THEMES

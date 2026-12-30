@@ -6,6 +6,8 @@ Name:
   Value: COMMODITY ORDER DESK
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: COMMODITY ORDER DESK

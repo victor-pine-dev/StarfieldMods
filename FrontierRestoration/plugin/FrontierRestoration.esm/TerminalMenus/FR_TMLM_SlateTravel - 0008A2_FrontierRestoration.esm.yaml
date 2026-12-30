@@ -6,6 +6,8 @@ Name:
   Value: FAST TRAVEL & MAP MARKERS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: FAST TRAVEL & MAP MARKERS

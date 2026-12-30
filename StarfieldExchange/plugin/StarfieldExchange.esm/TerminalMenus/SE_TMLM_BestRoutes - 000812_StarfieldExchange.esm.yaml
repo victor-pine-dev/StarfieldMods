@@ -6,6 +6,8 @@ Name:
   Value: BEST TRADE ROUTES & NEWS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: BEST TRADE ROUTES & NEWS

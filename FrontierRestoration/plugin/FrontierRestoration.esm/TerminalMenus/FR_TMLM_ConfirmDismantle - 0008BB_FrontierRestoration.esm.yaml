@@ -6,6 +6,8 @@ Name:
   Value: CONFIRM SITE DISMANTLE
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: CONFIRM SITE DISMANTLE

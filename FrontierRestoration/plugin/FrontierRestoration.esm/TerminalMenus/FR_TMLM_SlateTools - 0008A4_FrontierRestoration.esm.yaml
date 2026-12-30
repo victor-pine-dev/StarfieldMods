@@ -6,6 +6,8 @@ Name:
   Value: FIELD TOOLS & RELAYS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: FIELD TOOLS & RELAYS

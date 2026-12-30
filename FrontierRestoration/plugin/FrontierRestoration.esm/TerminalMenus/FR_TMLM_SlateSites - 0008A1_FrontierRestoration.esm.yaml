@@ -6,6 +6,8 @@ Name:
   Value: ALL RESTORED SITES
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: ALL RESTORED SITES

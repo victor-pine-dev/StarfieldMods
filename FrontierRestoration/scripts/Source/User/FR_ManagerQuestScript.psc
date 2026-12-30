@@ -201,7 +201,11 @@ EndFunction
 
 Event OnQuestInit()
     EnsureInitialized()
-    RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
+    Actor pInit = Game.GetPlayer()
+    If pInit != None
+        RegisterForRemoteEvent(pInit, "OnPlayerLoadGame")
+        RegisterForRemoteEvent(pInit, "OnLocationChange")
+    EndIf
     EnsureStarterKit()
     SyncMapTracking()
     SyncEmpireGlobals()
@@ -214,7 +218,11 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     EnsureStarterKit()
     SyncMapTracking()
     SyncEmpireGlobals()
-    RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
+    Actor pLoad = Game.GetPlayer()
+    If pLoad != None
+        RegisterForRemoteEvent(pLoad, "OnPlayerLoadGame")
+        RegisterForRemoteEvent(pLoad, "OnLocationChange")
+    EndIf
     If HiddenTerminalRef != None
         UnregisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
         HiddenTerminalRef.DisableNoWait(false)
@@ -227,7 +235,33 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     If HiddenSiteTermRef != None
         RegisterForRemoteEvent(HiddenSiteTermRef, "OnTerminalMenuItemRun")
     EndIf
+    StartTimer(1.5, 9)
 EndEvent
+
+Event Actor.OnLocationChange(Actor akSender, Location akOldLoc, Location akNewLoc)
+    StartTimer(1.5, 9)
+EndEvent
+
+Function PreWarmHiddenTerminals()
+    Actor p = Game.GetPlayer()
+    If p == None || Utility.IsGameMenuPaused()
+        Return
+    EndIf
+    Cell pCell = p.GetParentCell()
+    If pCell == None
+        Return
+    EndIf
+    If HiddenSlateTermRef != None && (HiddenSlateTermRef.IsDisabled() || !HiddenSlateTermRef.Is3DLoaded() || HiddenSlateTermRef.GetParentCell() != pCell || HiddenSlateTermRef.GetDistance(p) > 150.0)
+        HiddenSlateTermRef.MoveTo(p, 0.0, 0.0, -0.4, false)
+        HiddenSlateTermRef.SetScale(0.001)
+        HiddenSlateTermRef.EnableNoWait(false)
+    EndIf
+    If HiddenSiteTermRef != None && (HiddenSiteTermRef.IsDisabled() || !HiddenSiteTermRef.Is3DLoaded() || HiddenSiteTermRef.GetParentCell() != pCell || HiddenSiteTermRef.GetDistance(p) > 150.0)
+        HiddenSiteTermRef.MoveTo(p, 0.0, 0.0, -0.4, false)
+        HiddenSiteTermRef.SetScale(0.001)
+        HiddenSiteTermRef.EnableNoWait(false)
+    EndIf
+EndFunction
 
 Function SyncMapTracking()
     EnsureInitialized()
@@ -821,13 +855,17 @@ Function RequestOpenCommandSlate(Actor akPlayer)
 
     If Utility.IsGameMenuPaused()
         Debug.Notification("Frontier Command OS ready - close Inventory to open! (Tip: Favorite the slate for 1-key open.)")
+        StartTimer(0.05, 1)
+    Else
+        OpenSlateTerminalOS(akPlayer)
     EndIf
-    StartTimer(0.05, 1)
 EndFunction
 
 Event OnTimer(Int aiTimerID)
     If aiTimerID == 1
         OpenSlateTerminalOS(Game.GetPlayer())
+    ElseIf aiTimerID == 9
+        PreWarmHiddenTerminals()
     ElseIf aiTimerID == 2
         ; Keep cached terminals warm & 3D-loaded at 0.001 scale for instant reopen
     ElseIf aiTimerID == 3
@@ -1057,30 +1095,20 @@ Function LaunchHiddenTerminal(Actor akPlayer, Int aiMode, Int aiTheme, Form akTe
         termRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
         termRef.SetScale(0.001)
         termRef.EnableNoWait(false)
-        termRef.WaitFor3DLoad()
+        If !termRef.Is3DLoaded()
+            termRef.WaitFor3DLoad()
+        EndIf
     EndIf
 
-    Bool isPrimed = bSiteTokensPrimed
-    If aiMode == 1
-        isPrimed = bSlateTokensPrimed
-    EndIf
-
-    Bool ok = false
-    If !isPrimed
-        PopulateAllTerminalTokens(termRef, akPlayer)
-        SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
+    PopulateDesktopTokens(termRef, akPlayer, aiMode)
+    SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
+    Bool ok = termRef.Activate(akPlayer, true)
+    If ok
+        PopulateSubpageTokens(termRef, akPlayer)
         If aiMode == 1
             bSlateTokensPrimed = true
         Else
             bSiteTokensPrimed = true
-        EndIf
-        ok = termRef.Activate(akPlayer, true)
-    Else
-        PopulateDesktopTokens(termRef, akPlayer, aiMode)
-        SetTokenDataSafe(termRef, "ChkMsgTok", FR_Tok_ChkWaiting)
-        ok = termRef.Activate(akPlayer, true)
-        If ok
-            PopulateSubpageTokens(termRef, akPlayer)
         EndIf
     EndIf
 

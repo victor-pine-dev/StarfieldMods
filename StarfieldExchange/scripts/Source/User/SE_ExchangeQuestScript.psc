@@ -233,12 +233,39 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     RefreshFrontierSynergy()
     SyncExchangeGlobals()
     SyncGuildObjectives()
+    StartTimer(1.5, 9)
 EndEvent
+
+Event Actor.OnLocationChange(Actor akSender, Location akOldLoc, Location akNewLoc)
+    StartTimer(1.5, 9)
+EndEvent
+
+Function PreWarmHiddenTerminals()
+    Actor p = Game.GetPlayer()
+    If p == None || Utility.IsGameMenuPaused()
+        Return
+    EndIf
+    Cell pCell = p.GetParentCell()
+    If pCell == None
+        Return
+    EndIf
+    If HiddenTerminalRef != None && (HiddenTerminalRef.IsDisabled() || !HiddenTerminalRef.Is3DLoaded() || HiddenTerminalRef.GetParentCell() != pCell || HiddenTerminalRef.GetDistance(p) > 150.0)
+        HiddenTerminalRef.MoveTo(p, 0.0, 0.0, -0.4, false)
+        HiddenTerminalRef.SetScale(0.001)
+        HiddenTerminalRef.EnableNoWait(false)
+    EndIf
+    If HiddenBrokerRef != None && (HiddenBrokerRef.IsDisabled() || !HiddenBrokerRef.Is3DLoaded() || HiddenBrokerRef.GetParentCell() != pCell || HiddenBrokerRef.GetDistance(p) > 150.0)
+        HiddenBrokerRef.MoveTo(p, 0.0, 0.0, -0.4, false)
+        HiddenBrokerRef.SetScale(0.001)
+        HiddenBrokerRef.EnableNoWait(false)
+    EndIf
+EndFunction
 
 Function RegisterHooks()
     Actor p = Game.GetPlayer()
     If p != None
         RegisterForRemoteEvent(p, "OnPlayerLoadGame")
+        RegisterForRemoteEvent(p, "OnLocationChange")
     EndIf
     If HiddenTerminalRef != None
         RegisterForRemoteEvent(HiddenTerminalRef, "OnTerminalMenuItemRun")
@@ -1287,13 +1314,17 @@ Function RequestOpenExchange(Actor akPlayer)
 
     If Utility.IsGameMenuPaused()
         Debug.Notification("Galactic Exchange ready - close Inventory to open! (Tip: Favorite it for instant open.)")
+        StartTimer(0.05, 1)
+    Else
+        OpenTerminalOS(akPlayer)
     EndIf
-    StartTimer(0.05, 1)
 EndFunction
 
 Event OnTimer(Int aiTimerID)
     If aiTimerID == 1
         OpenTerminalOS(Game.GetPlayer())
+    ElseIf aiTimerID == 9
+        PreWarmHiddenTerminals()
     EndIf
 EndEvent
 
@@ -1354,25 +1385,21 @@ Function OpenTerminalOS(Actor akPlayer)
         HiddenTerminalRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
         HiddenTerminalRef.SetScale(0.001)
         HiddenTerminalRef.EnableNoWait(false)
-        HiddenTerminalRef.WaitFor3DLoad()
+        If !HiddenTerminalRef.Is3DLoaded()
+            HiddenTerminalRef.WaitFor3DLoad()
+        EndIf
     EndIf
 
     Int hub = DetectCurrentHubIndex(akPlayer)
     SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
     LastFeedbackCode = 0
-    RefreshFrontierSynergy()
 
-    Bool ok = false
-    If !bTokensPrimed
-        PopulateAllTokensFast(HiddenTerminalRef, akPlayer, hub, home)
+    PopulateDesktopTokensFast(HiddenTerminalRef, akPlayer, hub, home)
+    Bool ok = HiddenTerminalRef.Activate(akPlayer, true)
+    If ok
+        RefreshFrontierSynergy()
+        PopulateSubpageOnlyFast(HiddenTerminalRef, akPlayer, hub, home)
         bTokensPrimed = true
-        ok = HiddenTerminalRef.Activate(akPlayer, true)
-    Else
-        PopulateDesktopTokensFast(HiddenTerminalRef, akPlayer, hub, home)
-        ok = HiddenTerminalRef.Activate(akPlayer, true)
-        If ok
-            PopulateSubpageOnlyFast(HiddenTerminalRef, akPlayer, hub, home)
-        EndIf
     EndIf
 
     If !ok
@@ -2117,26 +2144,23 @@ Function OpenBrokerOS(Actor akPlayer)
         HiddenBrokerRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
         HiddenBrokerRef.SetScale(0.001)
         HiddenBrokerRef.EnableNoWait(false)
-        HiddenBrokerRef.WaitFor3DLoad()
+        If !HiddenBrokerRef.Is3DLoaded()
+            HiddenBrokerRef.WaitFor3DLoad()
+        EndIf
     EndIf
 
     Int hub = DetectCurrentHubIndex(akPlayer)
     SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
     LastFeedbackCode = 0
-    RefreshFrontierSynergy()
 
-    Bool ok = false
-    If !bBrokerTokensPrimed
-        PopulateAllTokensFast(HiddenBrokerRef, akPlayer, hub, home)
+    PopulateDesktopTokensFast(HiddenBrokerRef, akPlayer, hub, home)
+    SetTok(HiddenBrokerRef, "FeedbackTok", GetFeedbackMessage())
+    PopulateBrokerTokens(HiddenBrokerRef)
+    Bool ok = HiddenBrokerRef.Activate(akPlayer, true)
+    If ok
+        RefreshFrontierSynergy()
+        PopulateSubpageOnlyFast(HiddenBrokerRef, akPlayer, hub, home)
         bBrokerTokensPrimed = true
-        ok = HiddenBrokerRef.Activate(akPlayer, true)
-    Else
-        PopulateDesktopTokensFast(HiddenBrokerRef, akPlayer, hub, home)
-        PopulateBrokerTokens(HiddenBrokerRef)
-        ok = HiddenBrokerRef.Activate(akPlayer, true)
-        If ok
-            PopulateSubpageOnlyFast(HiddenBrokerRef, akPlayer, hub, home)
-        EndIf
     EndIf
 
     If !ok
@@ -2152,13 +2176,12 @@ Function DeployKioskAndBroker(Actor akPlayer)
     PackUpKioskAndBroker(false)
 
     Float ang = akPlayer.GetAngleZ()
-    Float[] kOff = new Float[3]
-    kOff[0] = Math.Sin(ang) * 1.8
-    kOff[1] = Math.Cos(ang) * 1.8
-    kOff[2] = 0.0
+    Float offX = 1.6 * Math.Sin(ang)
+    Float offY = 1.6 * Math.Cos(ang)
 
-    DeployedKioskRef = akPlayer.PlaceAtMe(SE_PhysicalKiosk, 1, true, false, false, kOff, None, false)
+    DeployedKioskRef = akPlayer.PlaceAtMe(SE_PhysicalKiosk, 1, true, false, false)
     If DeployedKioskRef != None
+        DeployedKioskRef.MoveTo(akPlayer, offX, offY, 0.0, false)
         DeployedKioskRef.SetAngle(0.0, 0.0, ang + 180.0)
         DeployedKioskRef.EnableNoWait(false)
     EndIf
@@ -2185,14 +2208,13 @@ Function SpawnBrokerNearKiosk(Float afBaseAngle)
         DeployedBrokerRef = None
     EndIf
 
-    Float bAng = afBaseAngle + 35.0
-    Float[] bOff = new Float[3]
-    bOff[0] = Math.Sin(bAng) * 1.5
-    bOff[1] = Math.Cos(bAng) * 1.5
-    bOff[2] = 0.0
+    Float bAng = afBaseAngle + 55.0
+    Float bOffX = 1.4 * Math.Sin(bAng)
+    Float bOffY = 1.4 * Math.Cos(bAng)
 
-    DeployedBrokerRef = DeployedKioskRef.PlaceAtMe(SE_NPC_Broker, 1, true, false, false, bOff, None, true)
+    DeployedBrokerRef = DeployedKioskRef.PlaceAtMe(SE_NPC_Broker, 1, true, false, false)
     If DeployedBrokerRef != None
+        DeployedBrokerRef.MoveTo(DeployedKioskRef, bOffX, bOffY, 0.0, false)
         DeployedBrokerRef.SetAngle(0.0, 0.0, afBaseAngle + 180.0)
         DeployedBrokerRef.BlockActivation(true, false)
         If SE_LinkKioskHome != None

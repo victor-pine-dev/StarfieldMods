@@ -6,6 +6,8 @@ Name:
   Value: CONTRACTOR CHECKOUT
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: CONTRACTOR CHECKOUT

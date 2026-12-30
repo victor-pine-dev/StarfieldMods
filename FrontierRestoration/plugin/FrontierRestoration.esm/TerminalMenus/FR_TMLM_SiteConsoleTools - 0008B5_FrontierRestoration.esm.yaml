@@ -6,6 +6,8 @@ Name:
   Value: CONSOLE, MAP & DISMANTLE
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: CONSOLE, MAP & DISMANTLE

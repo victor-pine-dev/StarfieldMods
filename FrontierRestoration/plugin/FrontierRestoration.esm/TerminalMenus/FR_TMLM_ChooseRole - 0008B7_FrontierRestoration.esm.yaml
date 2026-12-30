@@ -6,6 +6,8 @@ Name:
   Value: 'STEP 2: CHOOSE FACILITY ROLE'
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: 'STEP 2: CHOOSE FACILITY ROLE'

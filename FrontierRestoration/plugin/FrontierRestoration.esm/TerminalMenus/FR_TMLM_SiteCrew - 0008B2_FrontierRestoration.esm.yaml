@@ -6,6 +6,8 @@ Name:
   Value: CREW GROWTH & WORK ORDERS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: CREW GROWTH & WORK ORDERS

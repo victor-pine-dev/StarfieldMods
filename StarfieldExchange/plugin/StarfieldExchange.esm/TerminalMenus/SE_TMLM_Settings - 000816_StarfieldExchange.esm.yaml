@@ -6,6 +6,8 @@ Name:
   Value: FIELD GUIDE & OS SETTINGS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: EXCHANGE GUIDE & COLOR THEMES

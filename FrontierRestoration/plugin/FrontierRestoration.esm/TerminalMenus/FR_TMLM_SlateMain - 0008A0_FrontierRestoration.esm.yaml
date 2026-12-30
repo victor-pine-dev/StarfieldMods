@@ -6,6 +6,8 @@ Name:
   Value: FRONTIER COMMAND OS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: FRONTIER COMMAND OS

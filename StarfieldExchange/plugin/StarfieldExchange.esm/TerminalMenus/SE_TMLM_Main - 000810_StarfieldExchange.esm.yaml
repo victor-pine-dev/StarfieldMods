@@ -6,6 +6,8 @@ Name:
   Value: GALACTIC COMMODITY EXCHANGE
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: GALACTIC COMMODITY EXCHANGE

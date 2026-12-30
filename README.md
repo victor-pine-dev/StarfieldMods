@@ -26,8 +26,8 @@ To rebuild only `Data\Interface\GenesisTerminalKiosk_AssetLibrary.swf`:
 python .\tools\build_kiosk_html_swf.py
 ```
 
-The script dynamically parses `DoABC` in `Starfield - Interface.ba2` (surviving minor game updates) and transforms Kiosk interactive screens into a **2-column Mission-Board split-pane layout**:
-- **Left column (`709 × 714 px`, `655 px` text @ `26 px`):** Details, live status, wallet, news, and feedback.
+The script dynamically parses `DoABC` in `Starfield - Interface.ba2` (surviving minor game updates) and enables an **opt-in 2-column Mission-Board split-pane layout** ONLY for menus marked with `MenuButtonStyle: [UseLongKioskEntry]` (leaving all vanilla Starfield door terminals and vanilla kiosks **100% untouched**):
+- **Left column (`709 × 710 px`, `655 px` text @ `26 px`):** Details, live status, wallet, news, and feedback.
 - **Right column (`1,036 × 68 px` buttons @ `25 px`):** Tall scrollable list of color-coded clickable rows with symmetrical `26 px` padding and balanced outer margins.
 - **Read-only full-page docs** (`Core Stats`, `Traits`, `Magazines`, `Factions`, `Career`, etc.) stay centered at full `1,390 px` width (`26 px` font).
 

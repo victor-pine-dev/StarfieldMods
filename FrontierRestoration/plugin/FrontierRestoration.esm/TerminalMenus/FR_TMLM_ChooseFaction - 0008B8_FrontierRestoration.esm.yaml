@@ -6,6 +6,8 @@ Name:
   Value: 'STEP 3: HIRE CREW & GUARDS'
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: 'STEP 3: HIRE CREW & GUARDS'

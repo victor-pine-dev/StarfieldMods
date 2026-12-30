@@ -6,6 +6,8 @@ Name:
   Value: TRADE GUILD BROKER DESK
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: MAREN VANCE - TRADE GUILD LIAISON

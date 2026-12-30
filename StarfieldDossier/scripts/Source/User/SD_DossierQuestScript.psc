@@ -151,7 +151,28 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     EnsureInitialized()
     EnsureStarterSlate()
     RegisterHooks()
+    StartTimer(1.5, 9)
 EndEvent
+
+Event Actor.OnLocationChange(Actor akSender, Location akOldLoc, Location akNewLoc)
+    StartTimer(1.5, 9)
+EndEvent
+
+Function PreWarmHiddenTerminal()
+    Actor p = Game.GetPlayer()
+    If p == None || HiddenTerminalRef == None || Utility.IsGameMenuPaused()
+        Return
+    EndIf
+    Cell pCell = p.GetParentCell()
+    If pCell == None
+        Return
+    EndIf
+    If HiddenTerminalRef.IsDisabled() || !HiddenTerminalRef.Is3DLoaded() || HiddenTerminalRef.GetParentCell() != pCell || HiddenTerminalRef.GetDistance(p) > 150.0
+        HiddenTerminalRef.MoveTo(p, 0.0, 0.0, -0.4, false)
+        HiddenTerminalRef.SetScale(0.001)
+        HiddenTerminalRef.EnableNoWait(false)
+    EndIf
+EndFunction
 
 Function EnsureInitialized()
     If LastCompAffinity == None || LastCompAffinity.Length != 4
@@ -179,6 +200,7 @@ Function RegisterHooks()
     Actor player = Game.GetPlayer()
     If player != None
         RegisterForRemoteEvent(player, "OnPlayerLoadGame")
+        RegisterForRemoteEvent(player, "OnLocationChange")
     EndIf
 
     If SarahRef != None
@@ -328,13 +350,17 @@ Function RequestOpenDossier(Actor akPlayer)
 
     If Utility.IsGameMenuPaused()
         Debug.Notification("Personal Dossier ready - close Inventory to open! (Tip: Favorite it for 1-key instant open.)")
+        StartTimer(0.05, 1)
+    Else
+        OpenTerminalOS(akPlayer)
     EndIf
-    StartTimer(0.05, 1)
 EndFunction
 
 Event OnTimer(Int aiTimerID)
     If aiTimerID == 1
         OpenTerminalOS(Game.GetPlayer())
+    ElseIf aiTimerID == 9
+        PreWarmHiddenTerminal()
     ElseIf aiTimerID == 2
         ; Keep cached terminal warm & 3D-loaded at 0.001 scale for instant reopen
     EndIf
@@ -466,20 +492,16 @@ Function OpenTerminalOS(Actor akPlayer)
         HiddenTerminalRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
         HiddenTerminalRef.SetScale(0.001)
         HiddenTerminalRef.EnableNoWait(false)
-        HiddenTerminalRef.WaitFor3DLoad()
+        If !HiddenTerminalRef.Is3DLoaded()
+            HiddenTerminalRef.WaitFor3DLoad()
+        EndIf
     EndIf
 
-    Bool ok = false
-    If !bTokensPrimed
-        PopulateTerminalTokens(HiddenTerminalRef, akPlayer)
+    PopulateDesktopTokens(HiddenTerminalRef, akPlayer)
+    Bool ok = HiddenTerminalRef.Activate(akPlayer, true)
+    If ok
+        PopulateSubpageTokens(HiddenTerminalRef, akPlayer)
         bTokensPrimed = true
-        ok = HiddenTerminalRef.Activate(akPlayer, true)
-    Else
-        PopulateDesktopTokens(HiddenTerminalRef, akPlayer)
-        ok = HiddenTerminalRef.Activate(akPlayer, true)
-        If ok
-            PopulateSubpageTokens(HiddenTerminalRef, akPlayer)
-        EndIf
     EndIf
 
     If !ok

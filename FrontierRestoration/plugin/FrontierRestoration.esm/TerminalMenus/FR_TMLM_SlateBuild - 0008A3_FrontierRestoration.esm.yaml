@@ -6,6 +6,8 @@ Name:
   Value: FIELD BUILD (AT YOUR FEET)
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: FIELD BUILD (AT YOUR FEET)

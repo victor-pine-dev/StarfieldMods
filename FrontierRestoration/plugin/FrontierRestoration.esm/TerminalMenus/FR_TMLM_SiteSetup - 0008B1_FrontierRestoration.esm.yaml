@@ -6,6 +6,8 @@ Name:
   Value: SETUP STEPS & INCOME
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: SETUP STEPS & INCOME

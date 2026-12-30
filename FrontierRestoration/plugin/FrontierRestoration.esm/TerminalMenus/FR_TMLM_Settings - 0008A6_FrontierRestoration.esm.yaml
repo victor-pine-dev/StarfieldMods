@@ -6,6 +6,8 @@ Name:
   Value: OS SETTINGS & THEMES
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: FRONTIER OS SETTINGS & THEMES

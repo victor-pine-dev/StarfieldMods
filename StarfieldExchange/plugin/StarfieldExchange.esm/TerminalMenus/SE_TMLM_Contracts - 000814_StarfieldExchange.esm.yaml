@@ -6,6 +6,8 @@ Name:
   Value: BULK HAUL CONTRACTS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: BULK HAUL CONTRACTS

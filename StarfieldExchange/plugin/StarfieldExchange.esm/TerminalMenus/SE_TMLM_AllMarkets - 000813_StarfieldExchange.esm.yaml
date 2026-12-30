@@ -6,6 +6,8 @@ Name:
   Value: GALACTIC MARKET DIRECTORY
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: GALACTIC MARKET DIRECTORY

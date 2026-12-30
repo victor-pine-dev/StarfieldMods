@@ -11,18 +11,23 @@ or other menus, zero Bethesda binaries stored in git):
      - KioskBodyTextEntry.SetData (+1 B): Enable Scaleform HTML colors in Kiosk body text.
      - GenesisTerminalShared [static].SetAndScaleTextfieldText (+1 B): Enable Scaleform
        HTML colors inside clickable Kiosk button rows.
-     - KioskView.SetData (0 B): Force 1,036 px wide KioskButtonListLongEntry table rows.
+     - KioskView.SetData (dynamic conditional layout, branches adjusted): Keep vanilla door
+       terminals & vanilla kiosks (bUseKioskLongEntry == false) 100% vanilla; activate the
+       2-column split-pane layout ONLY for opt-in menus (MenuButtonStyle: UseLongKioskEntry).
      - KioskView.SetBodyText (+11 B, branches adjusted): Set tf.width = PageContentMask.width
        dynamically so text wraps cleanly inside BOTH the narrow left column (2-col pages)
-       and the full-width centered document pane (read-only pages).
+       and the full-width centered document pane (read-only / vanilla pages).
      - KioskButtonListEntry.Label (0 B): Override DEFAULT_TEXT_SIZE (34 -> 25 px) for crisp rows.
 
-  2) 2-Column Mission-Board Split-Pane Geometry (1920x1080 stage):
-     - Interactive pages (Frame 1 ShowBodyText / Short):
-       LEFT  (x=55..764,  709x714 px, 655 px text @ 26 px, 6 px leading): Details & live status.
+  2) Opt-In 2-Column Mission-Board Split-Pane Geometry (1920x1080 stage):
+     - Vanilla Kiosks / Door Terminals (bUseKioskLongEntry == false):
+       100% untouched vanilla geometry, centered short buttons (Sprite 66/67 Frame 1,
+       Sprite 73/74 untouched).
+     - Opt-In Mod Menus (MenuButtonStyle: UseLongKioskEntry -> Frame 2 of Sprite 66/67):
+       LEFT  (x=55..764,  709x710 px, 655 px text @ 26 px, 6 px leading): Details & live status.
        RIGHT (x=780..1816, 1,036x68 px buttons @ 25 px, 26 px symmetrical padding).
      - Read-only doc pages (Frame 2 ShowLargeBodyText / Long):
-       Full-width 1,390x650 px centered at x=236 (@ 26 px).
+       Full-width 1,390x564 px centered at x=236 (@ 26 px).
 
 Self-verifies all outer SWF tags, every modified DefineSprite inner tag stream to exact EOF,
 and re-parses the patched DoABC bytecode + branch targets before writing.
@@ -326,13 +331,18 @@ def parse_abc_methods(abc: bytes):
             r.u30()
 
     multinames = ["*"]
+    public_qnames = {}
     for _ in range(max(0, r.u30() - 1)):
+        idx = len(multinames)
         kind = r.u8()
         if kind in (0x07, 0x0D):
             ns, nm = r.u30(), r.u30()
             ns_s = nss[ns][0] if ns < len(nss) else ""
+            ns_k = nss[ns][1] if ns < len(nss) else 0
             nm_s = strings[nm] if nm < len(strings) else ""
             multinames.append(f"{ns_s}:{nm_s}" if ns_s else nm_s)
+            if kind == 0x07 and ns_s == "" and ns_k == 22 and nm_s not in public_qnames:
+                public_qnames[nm_s] = idx
         elif kind in (0x0F, 0x10):
             nm = r.u30()
             multinames.append(strings[nm] if nm < len(strings) else "")
@@ -454,7 +464,7 @@ def parse_abc_methods(abc: bytes):
             "code": code,
         }
 
-    return strings, multinames, bodies
+    return strings, multinames, public_qnames, bodies
 
 
 def decode_avm2_ops(code: bytes, multinames):
@@ -534,22 +544,174 @@ def build_settext_html_replacement(label: str, info: dict, multinames):
     return info["cl_start"], info["code_end"], repl, delta
 
 
-def build_long_entry_replacement(label: str, info: dict, multinames):
+def _push_int(val: int) -> bytes:
+    if -128 <= val <= 127:
+        return bytes((0x24, val & 0xFF))
+    return b"\x25" + encode_u30(val)
+
+
+def build_conditional_layout_replacement(label: str, info: dict, multinames, public_qnames: dict, strings):
+    """Inject opt-in 2-column split-pane layout into KioskView.SetData ONLY when bUseKioskLongEntry is true.
+
+    Leaves vanilla door terminals and vanilla kiosks (bUseKioskLongEntry == false) 100% vanilla.
+    All injected ops stay within max_stack <= 2.
+    """
+    if info["exc_count"] != 0:
+        raise RuntimeError(f"{label}: unexpected exception handlers ({info['exc_count']})")
+    if info["max_stack"] < 2:
+        raise RuntimeError(f"{label}: max_stack={info['max_stack']} too small")
+
+    req = (
+        "PageContents_mc",
+        "PageContentMask",
+        "PageIndicator",
+        "KioskButtonListContainer_mc",
+        "x",
+        "y",
+        "width",
+        "height",
+        "getChildAt",
+        "gotoAndStop",
+    )
+    mn = {}
+    for name in req:
+        if name not in public_qnames:
+            raise RuntimeError(f"{label}: missing public QName {name!r} in DoABC")
+        mn[name] = encode_u30(public_qnames[name])
+
     code = info["code"]
     ops = decode_avm2_ops(code, multinames)
-    hits = []
-    for i in range(len(ops) - 2):
-        s0, _e0, op0, _a0 = ops[i]
-        _s1, _e1, op1, a1 = ops[i + 1]
-        _s2, e2, op2, _a2 = ops[i + 2]
-        if op0 == 0xD1 and op1 == 0x66 and a1[0].endswith("bUseKioskLongEntry") and op2 == 0x12:
-            hits.append((s0, e2))
-    if len(hits) != 1:
-        raise RuntimeError(f"{label}: expected 1 bUseKioskLongEntry branch, found {len(hits)}")
-    s, e = hits[0]
-    new_code = code[:s] + (b"\x02" * (e - s)) + code[e:]
-    assert len(new_code) == len(code)
-    return info["code_start"], info["code_end"], new_code, 0
+
+    # Locate bUseKioskLongEntry multiname bytes directly from KioskView.SetData
+    long_mns = {code[s + 1:e] for s, e, op, a in ops if op == 0x66 and a[0].endswith("bUseKioskLongEntry")}
+    if len(long_mns) != 1:
+        raise RuntimeError(f"{label}: expected 1 bUseKioskLongEntry property, found {len(long_mns)}")
+    mn_buse = next(iter(long_mns))
+
+    # Locate pushstring "Long" bytes directly from KioskView.SetData
+    long_str_ops = [
+        code[s:e]
+        for s, e, op, a in ops
+        if op == 0x2C and a[0] < len(strings) and strings[a[0]] == "Long"
+    ]
+    if len(long_str_ops) != 1:
+        raise RuntimeError(f"{label}: expected 1 pushstring 'Long', found {len(long_str_ops)}")
+    push_long = long_str_ops[0]
+
+    # Locate the 3 splice offsets dynamically:
+    # A: the `jump` right after PageContents_mc.gotoAndStop("Long") in SHOW_LARGE_BODY_TEXT
+    # B: `getlocal_0; getlocal_1; getproperty sBody; callpropvoid SetBodyText(1)`
+    # C: `getlocal_0; getproperty PageIndicator` right after HIDE_BODY_TEXT
+    pos_a = pos_b = pos_c = None
+    for i in range(len(ops) - 3):
+        s0, _e0, op0, a0 = ops[i]
+        s1, _e1, op1, a1 = ops[i + 1]
+        s2, _e2, op2, a2 = ops[i + 2]
+        s3, _e3, op3, a3 = ops[i + 3]
+        if op0 == 0x2C and a0[0] < len(strings) and strings[a0[0]] == "Long" and op1 == 0x4F and a1[0].endswith("gotoAndStop") and op2 == 0x10:
+            pos_a = s2
+        if op0 == 0xD0 and op1 == 0xD1 and op2 == 0x66 and a2[0].endswith("sBody") and op3 == 0x4F and a3[0].endswith("SetBodyText"):
+            pos_b = s0
+        if op0 == 0x4F and a0[0].endswith("gotoAndStop") and op1 == 0xD0 and op2 == 0x66 and a2[0].endswith("PageIndicator"):
+            pos_c = s1
+
+    if pos_a is None or pos_b is None or pos_c is None or not (pos_a < pos_b < pos_c):
+        raise RuntimeError(f"{label}: failed to locate splice points (A={pos_a}, B={pos_b}, C={pos_c})")
+
+    def set_prop(obj_name: str, prop_name: str, val: int) -> bytes:
+        return b"\xd0\x66" + mn[obj_name] + _push_int(val) + b"\x61" + mn[prop_name]
+
+    def set_bg_width(val: int) -> bytes:
+        # this.PageContents_mc.getChildAt(0).width = val  (max_stack = 2!)
+        return b"\xd0\x66" + mn["PageContents_mc"] + b"\x24\x00\x46" + mn["getChildAt"] + b"\x01" + _push_int(val) + b"\x61" + mn["width"]
+
+    def make_if_long(then_body: bytes, else_body: bytes) -> bytes:
+        # if (data.bUseKioskLongEntry) { then_body } else { else_body }
+        jump_over_else = b"\x10" + encode_s24(len(else_body))
+        then_full = then_body + jump_over_else
+        cond = b"\xd1\x66" + mn_buse + b"\x12" + encode_s24(len(then_full))
+        return cond + then_full + else_body
+
+    # Block A: SHOW_LARGE_BODY_TEXT (read-only full-width docs) -> reset full-width centered layout
+    block_a = (
+        set_prop("PageContents_mc", "x", 236)
+        + set_prop("PageContents_mc", "y", 156)
+        + set_bg_width(1453)
+        + set_prop("PageContentMask", "width", 1390)
+        + set_prop("PageContentMask", "height", 564)
+        + set_prop("PageIndicator", "x", 1188)
+    )
+
+    # Block B: SHOW_BODY_TEXT -> 2-column split-pane ONLY if bUseKioskLongEntry, else 100% vanilla
+    b_then = (
+        b"\xd0\x66" + mn["PageContents_mc"] + push_long + b"\x4f" + mn["gotoAndStop"] + b"\x01"
+        + set_prop("PageContents_mc", "x", 55)
+        + set_prop("PageContents_mc", "y", 156)
+        + set_bg_width(709)
+        + set_prop("PageContentMask", "width", 655)
+        + set_prop("PageContentMask", "height", 648)
+        + set_prop("PageIndicator", "x", 520)
+        + set_prop("KioskButtonListContainer_mc", "x", 770)
+        + set_prop("KioskButtonListContainer_mc", "y", 165)
+    )
+    b_else = (
+        set_prop("PageContents_mc", "x", 236)
+        + set_prop("PageContents_mc", "y", 156)
+        + set_bg_width(1453)
+        + set_prop("PageContentMask", "width", 1390)
+        + set_prop("PageContentMask", "height", 242)
+        + set_prop("PageIndicator", "x", 1188)
+        + set_prop("KioskButtonListContainer_mc", "x", 591)
+        + set_prop("KioskButtonListContainer_mc", "y", 561)
+    )
+    block_b = make_if_long(b_then, b_else)
+
+    # Block C: HIDE_BODY_TEXT -> centered wide list if bUseKioskLongEntry, else exact vanilla (590, 337)
+    c_then = (
+        set_prop("KioskButtonListContainer_mc", "x", 432)
+        + set_prop("KioskButtonListContainer_mc", "y", 180)
+    )
+    c_else = (
+        set_prop("KioskButtonListContainer_mc", "x", 590)
+        + set_prop("KioskButtonListContainer_mc", "y", 337)
+    )
+    block_c = make_if_long(c_then, c_else)
+
+    splices = [(pos_a, block_a), (pos_b, block_b), (pos_c, block_c)]
+
+    def mapped_pos(orig_off: int) -> int:
+        return orig_off + sum(len(blk) for sp, blk in splices if sp <= orig_off)
+
+    # Assert no lookupswitch exists in KioskView.SetData
+    for _bs, _be, bop, _bargs in ops:
+        if bop == 0x1B:
+            raise RuntimeError(f"{label}: unexpected lookupswitch")
+
+    # Adjust every existing branch in KioskView.SetData to point to mapped_pos(orig_target)
+    buf = bytearray(code)
+    adjusted = 0
+    for bs, be, bop, bargs in ops:
+        if bop in BRANCH_OPS:
+            orig_tgt = be + bargs[0]
+            new_be = mapped_pos(bs) + (be - bs)
+            new_tgt = mapped_pos(orig_tgt)
+            new_off = new_tgt - new_be
+            if new_off != bargs[0]:
+                buf[bs + 1:be] = encode_s24(new_off)
+                adjusted += 1
+
+    # Splice blocks in reverse offset order
+    for sp, blk in reversed(splices):
+        buf[sp:sp] = blk
+
+    new_code = bytes(buf)
+    ins_total = sum(len(blk) for _, blk in splices)
+    assert len(new_code) == len(code) + ins_total
+    print(f"    (adjusted {adjusted} crossing branch offsets in {label}, inserted {ins_total} B across 3 blocks)")
+
+    repl = encode_u30(len(new_code)) + new_code
+    delta = len(repl) - (info["code_end"] - info["cl_start"])
+    return info["cl_start"], info["code_end"], repl, delta
 
 
 def build_body_width_replacement(label: str, info: dict, ss_info: dict, multinames):
@@ -653,7 +815,7 @@ def build_button_default_size_replacement(label: str, info: dict, multinames, ta
 
 
 def patch_abc(abc: bytes):
-    _strings, multinames, bodies = parse_abc_methods(abc)
+    strings, multinames, public_qnames, bodies = parse_abc_methods(abc)
     t_body = bodies.get("KioskBodyTextEntry.SetData")
     t_btn = bodies.get("GenesisTerminalShared [static].SetAndScaleTextfieldText")
     t_kv = bodies.get("KioskView.SetData")
@@ -665,7 +827,7 @@ def patch_abc(abc: bytes):
     edits = [
         ("KioskBodyTextEntry.SetData (body HTML)", *build_settext_html_replacement("KioskBodyTextEntry.SetData", t_body, multinames)),
         ("GenesisTerminalShared.SetAndScaleTextfieldText (row HTML)", *build_settext_html_replacement("SetAndScaleTextfieldText", t_btn, multinames)),
-        ("KioskView.SetData (wide table rows)", *build_long_entry_replacement("KioskView.SetData", t_kv, multinames)),
+        ("KioskView.SetData (opt-in 2-col layout)", *build_conditional_layout_replacement("KioskView.SetData", t_kv, multinames, public_qnames, strings)),
         ("KioskView.SetBodyText (dynamic TextField width)", *build_body_width_replacement("KioskView.SetBodyText", t_sbt, t_btn, multinames)),
         ("KioskButtonListEntry.Label (DEFAULT_TEXT_SIZE=25)", *build_button_default_size_replacement("KioskButtonListEntry.Label", t_lbl, multinames, 25)),
     ]
@@ -680,14 +842,28 @@ def patch_abc(abc: bytes):
     patched_abc = bytes(buf)
 
     # Post-patch ABC verification
-    _ps, p_mns, p_bodies = parse_abc_methods(patched_abc)
+    _ps, p_mns, _pq, p_bodies = parse_abc_methods(patched_abc)
     for name in ("KioskBodyTextEntry.SetData", "GenesisTerminalShared [static].SetAndScaleTextfieldText"):
         pops = decode_avm2_ops(p_bodies[name]["code"], p_mns)
         assert any(op == 0x4F and a[0].endswith("SetText") and a[1] == 3 for _, _, op, a in pops), \
             f"Post-check failed: {name} missing SetText(3)"
+
+    # Verify EVERY branch target in BOTH KioskView.SetData and KioskView.SetBodyText!
+    for mname in ("KioskView.SetData", "KioskView.SetBodyText"):
+        mops = decode_avm2_ops(p_bodies[mname]["code"], p_mns)
+        valid_starts = {s for s, _e, _op, _a in mops}
+        for bs, be, bop, bargs in mops:
+            if bop in BRANCH_OPS:
+                tgt = be + bargs[0]
+                assert tgt in valid_starts, f"Invalid branch target {tgt} from {bs} in {mname}!"
+            elif bop == 0x1B:
+                d, cases = bargs
+                for off in (d, *cases):
+                    assert (bs + off) in valid_starts, f"Invalid lookupswitch target {bs + off} from {bs} in {mname}!"
+
     kv_ops = decode_avm2_ops(p_bodies["KioskView.SetData"]["code"], p_mns)
-    assert not any(op == 0x66 and a[0].endswith("bUseKioskLongEntry") for _, _, op, a in kv_ops), \
-        "Post-check failed: KioskView.SetData still branches on bUseKioskLongEntry"
+    assert sum(1 for _, _, op, a in kv_ops if op == 0x66 and a[0].endswith("bUseKioskLongEntry")) == 3, \
+        "Post-check failed: KioskView.SetData should have 3 bUseKioskLongEntry checks (entry class + ShowBody + HideBody)"
 
     lbl_ops = decode_avm2_ops(p_bodies["KioskButtonListEntry.Label"]["code"], p_mns)
     assert not any(op == 0x66 and a[0].endswith("DEFAULT_TEXT_SIZE") for _, _, op, a in lbl_ops), \
@@ -695,17 +871,7 @@ def patch_abc(abc: bytes):
     assert any(op == 0x24 and a == (25,) for _, _, op, a in lbl_ops), \
         "Post-check failed: KioskButtonListEntry.Label missing pushbyte 25"
 
-    # Verify EVERY branch target in KioskView.SetBodyText lands on a real instruction start!
     sbt_ops = decode_avm2_ops(p_bodies["KioskView.SetBodyText"]["code"], p_mns)
-    valid_starts = {s for s, _e, _op, _a in sbt_ops}
-    for bs, be, bop, bargs in sbt_ops:
-        if bop in BRANCH_OPS:
-            tgt = be + bargs[0]
-            assert tgt in valid_starts, f"Invalid branch target {tgt} from {bs} in SetBodyText!"
-        elif bop == 0x1B:
-            d, cases = bargs
-            for off in (d, *cases):
-                assert (bs + off) in valid_starts, f"Invalid lookupswitch target {bs + off} from {bs}!"
     assert any(op == 0x61 and a[0] == "width" for _, _, op, a in sbt_ops), \
         "Post-check failed: SetBodyText missing setproperty width"
 
@@ -724,39 +890,19 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
     frame = 1
 
     # Frame -> depth -> (sx, sy, tx, ty)
+    # Only touch Frame 2 of Sprite 67/66 (LONG_ENTRY_CLASS) and Sprite 33/32.
+    # Leave Frame 1 of Sprite 67/66 and ALL of Sprite 73/74 100% VANILLA!
     rules = {
-        74: {  # KioskView
-            1: {
-                5: (1.0, 1.0, 770.0, 165.0),   # Right: KioskButtonListContainer_mc (x = 780..1816)
-                7: (1.0, 1.0, 55.0, 156.0),    # Left:  PageContents_mc (text edge = 55+35 = 90 px)
-            },
-            3: {
-                5: (1.0, 1.0, 432.0, 180.0),   # HideBodyText: centered list
-            },
-        },
-        73: {  # PageContents_36 (keep depth 5 at vanilla 35.0, 38.0 on both frames!)
-            1: {
-                1: (0.488, 1.85, 0.0, 0.0),    # bg panel -> 709 x 714 px (x = 55..764)
-                3: (0.471, 0.98, 35.0, 37.5),  # mask     -> 655 x 648 px (x = 90..745)
-                9: (1.0, 1.0, 520.0, 675.0),   # page dots
-            },
-        },
-        67: {  # KioskButtonListContainer_30
-            1: {1: (1.0, 1.0, 0.0, 0.0)},
+        67: {  # KioskButtonListContainer_30 (Frame 1 = vanilla; Frame 2 = opt-in 2-col)
             2: {1: (1.0, 1.0, 0.0, 0.0)},
         },
-        66: {  # KioskButtonList
-            1: {
+        66: {  # KioskButtonList (Frame 1 = vanilla; Frame 2 = opt-in 2-col)
+            2: {
                 1: (0.725, 2.13, 0.0, 0.0),     # mask   -> 1053 x 714 px
                 2: (3.24, 25.48, 10.0, 0.0),    # border -> 1043 x 714 px
-                5: (1.0, 1.035, 0.0, 0.0),      # scrollbar -> 714 px tall
-            },
-            2: {
-                1: (0.725, 2.13, 0.0, 0.0),
-                2: (3.24, 25.48, 10.0, 0.0),
             },
         },
-        33: {  # KioskButtonListLongEntry (1,036 x 68 px buttons)
+        33: {  # KioskButtonListLongEntry (1,036 x 68 px buttons, opt-in only)
             1: {
                 1: (3.4533, 0.739130, 0.0, 0.0),
                 3: (1.4349, 0.906667, 0.0, 0.0),
@@ -774,7 +920,7 @@ def rewrite_sprite(sid: int, td: bytes) -> bytes:
 
     # Extra PlaceObject2 Move tags to insert right before ShowFrame on Frame 2
     frame2_moves = {
-        74: (7, (1.0, 1.0, 236.0, 156.0)),  # Full-width read-only docs centered at x=236
+        66: (5, (1.0, 1.035, 0.0, 0.0)),  # Tall 714px scrollbar ONLY on Frame 2 (opt-in)
     }
 
     sprite_rules = rules[sid]
@@ -961,7 +1107,7 @@ def patch_kiosk_swf(raw: bytes) -> bytes:
     tags = parse_tags(body, prefix_len)
     out = bytearray(body[:prefix_len])
     patched_abc = False
-    target_sprites = {74, 73, 67, 66, 33, 32}
+    target_sprites = {67, 66, 33, 32}
     patched_sprites = set()
     target_ets = {31, 34}
     patched_ets = set()

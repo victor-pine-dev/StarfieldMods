@@ -6,6 +6,8 @@ Name:
   Value: ORDER CONSTRUCTION BEACON
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: ORDER CONSTRUCTION BEACON

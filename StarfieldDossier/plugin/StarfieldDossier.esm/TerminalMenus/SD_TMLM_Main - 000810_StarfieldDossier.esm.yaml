@@ -6,6 +6,8 @@ Name:
   Value: PERSONAL DOSSIER
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: STARFIELD PERSONAL DOSSIER

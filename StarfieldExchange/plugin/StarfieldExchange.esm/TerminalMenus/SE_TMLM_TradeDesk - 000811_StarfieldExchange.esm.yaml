@@ -6,6 +6,8 @@ Name:
   Value: LOCAL TRADE DESK
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: LOCAL TRADE DESK

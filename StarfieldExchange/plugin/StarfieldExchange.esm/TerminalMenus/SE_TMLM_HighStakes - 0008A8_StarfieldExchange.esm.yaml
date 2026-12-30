@@ -6,6 +6,8 @@ Name:
   Value: HIGH-STAKES RUSH CONTRACTS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: BROKER 48H RUSH DELIVERIES

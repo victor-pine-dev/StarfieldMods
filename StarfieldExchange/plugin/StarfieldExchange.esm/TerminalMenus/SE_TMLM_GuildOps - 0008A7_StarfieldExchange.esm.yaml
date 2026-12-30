@@ -6,6 +6,8 @@ Name:
   Value: TRADE GUILD OPERATIONS
 ShowBodyText: Document
 Style: Kiosk
+MenuButtonStyle:
+- UseLongKioskEntry
 INAM:
   TargetLanguage: English
   Value: 5-STEP TRADE GUILD PROGRESSION
