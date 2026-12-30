@@ -1,0 +1,23 @@
+FormKey: 00092A:StarfieldExchange.esm
+EditorID: SE_COBJ_G10_T3
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Unregistered military salvage & grey-market tech (14 kg). Cheap Export: Kryx. Top Demand: Volii & Alpha Centauri. [Live Market: HIGH DEMAND (+35%) - 3780 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 3
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008EA:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 3780
+CreatedObject: 00082A:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 110
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

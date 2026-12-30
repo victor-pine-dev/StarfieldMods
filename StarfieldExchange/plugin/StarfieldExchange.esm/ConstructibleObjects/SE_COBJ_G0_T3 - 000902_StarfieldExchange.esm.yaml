@@ -1,0 +1,23 @@
+FormKey: 000902:StarfieldExchange.esm
+EditorID: SE_COBJ_G0_T3
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Sterile medical biogels & diagnostic modules (12 kg). Cheap Export: Alpha Centauri. Top Demand: Cheyenne, Kryx & Sol. [Live Market: HIGH DEMAND (+35%) - 2160 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 3
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E0:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 2160
+CreatedObject: 000820:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 10
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

@@ -1,0 +1,23 @@
+FormKey: 000918:StarfieldExchange.esm
+EditorID: SE_COBJ_G6_T1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Neural-grade micro-actuators & bio-chips (8 kg). Cheap Export: Volii. Top Demand: Cheyenne, Kryx & Alpha Centauri. [Live Market: CHEAP EXPORT (-28%) - 1728 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 1
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E6:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1728
+CreatedObject: 000826:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 70
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

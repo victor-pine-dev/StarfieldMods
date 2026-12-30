@@ -1,0 +1,23 @@
+FormKey: 00090F:StarfieldExchange.esm
+EditorID: SE_COBJ_G3_T4
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Reinforced drill-grade structural alloys (22 kg). Cheap Export: Sol. Top Demand: Valo & Narion staryards. [Live Market: NEWS SURGE (+75%) - 2187 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 4
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E3:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 2187
+CreatedObject: 000823:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 40
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

@@ -1,0 +1,23 @@
+FormKey: 000947:StarfieldExchange.esm
+EditorID: SE_COBJ_G17_T4
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Bulk Pack (5x Zero Wire, 0.8 kg ea). High-conductivity electronics. Cheap Export: Narion. Top Demand: Volii & Valo. [Live Market: NEWS SURGE (+75%) - 960 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 4
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008F1:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 960
+CreatedObject: 246B65:Starfield.esm
+AmountProduced: 5
+MenuSortOrder: 180
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

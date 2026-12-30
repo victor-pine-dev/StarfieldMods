@@ -1,0 +1,23 @@
+FormKey: 00092E:StarfieldExchange.esm
+EditorID: SE_COBJ_G11_T3
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Precision grav-sensor lenses & flight optics (9 kg). Cheap Export: Narion. Top Demand: Volii & Valo. [Live Market: HIGH DEMAND (+35%) - 2902 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 3
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008EB:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 2902
+CreatedObject: 00082B:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 120
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

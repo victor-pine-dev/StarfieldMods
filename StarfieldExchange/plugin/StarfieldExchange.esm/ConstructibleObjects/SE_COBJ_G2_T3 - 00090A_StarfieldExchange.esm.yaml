@@ -1,0 +1,23 @@
+FormKey: 00090A:StarfieldExchange.esm
+EditorID: SE_COBJ_G2_T3
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Smelted Martian industrial ingots (25 kg). Cheap Export: Sol. Top Demand: Alpha Centauri, Valo & Narion. [Live Market: HIGH DEMAND (+35%) - 1282 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 3
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E2:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1282
+CreatedObject: 000822:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 30
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

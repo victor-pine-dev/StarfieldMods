@@ -1,0 +1,23 @@
+FormKey: 000904:StarfieldExchange.esm
+EditorID: SE_COBJ_G1_T1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'High-end textiles, optics & boutique electronics (10 kg). Cheap Export: Alpha Centauri. Top Demand: Porrima & Volii. [Live Market: CHEAP EXPORT (-28%) - 1296 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 1
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E1:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1296
+CreatedObject: 000821:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 20
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

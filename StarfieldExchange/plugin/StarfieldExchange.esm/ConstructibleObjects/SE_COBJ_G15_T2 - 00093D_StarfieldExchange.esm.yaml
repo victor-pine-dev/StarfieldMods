@@ -1,0 +1,23 @@
+FormKey: 00093D:StarfieldExchange.esm
+EditorID: SE_COBJ_G15_T2
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Bulk Pack (10x Uranium, 0.7 kg ea). Reactor fuel ore. Cheap Export: Sol. Top Demand: Narion & Volii. [Live Market: FAIR MARKET - 550 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 2
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008EF:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 550
+CreatedObject: 005589:Starfield.esm
+AmountProduced: 10
+MenuSortOrder: 160
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

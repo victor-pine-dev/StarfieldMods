@@ -1,0 +1,23 @@
+FormKey: 000931:StarfieldExchange.esm
+EditorID: SE_COBJ_G12_T2
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Bulk Pack (10x Iron, 0.5 kg ea). Industrial base metal. Cheap Export: Sol. Top Demand: Valo & Narion. [Live Market: FAIR MARKET - 200 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 2
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008EC:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 200
+CreatedObject: 00556E:Starfield.esm
+AmountProduced: 10
+MenuSortOrder: 130
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

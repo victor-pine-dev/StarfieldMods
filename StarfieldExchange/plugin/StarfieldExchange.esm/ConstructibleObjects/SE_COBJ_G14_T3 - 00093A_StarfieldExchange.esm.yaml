@@ -1,0 +1,23 @@
+FormKey: 00093A:StarfieldExchange.esm
+EditorID: SE_COBJ_G14_T3
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Bulk Pack (10x Titanium, 0.6 kg ea). High-tensile spacecraft metal. Cheap Export: Kryx & Sol. Top Demand: Valo & Narion. [Live Market: HIGH DEMAND (+35%) - 810 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 3
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008EE:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 810
+CreatedObject: 00556D:Starfield.esm
+AmountProduced: 10
+MenuSortOrder: 150
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

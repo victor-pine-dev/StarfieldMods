@@ -130,6 +130,11 @@ Group BrokerTokens
     Message Property SE_Tok_MsgRushBusy Auto Const
 EndGroup
 
+Group VisualCatalog
+    Form Property SE_Furn_ExchangeCatalog Auto Const
+    GlobalVariable[] Property TierGlobals Auto Const
+EndGroup
+
 Bool bSlateGranted = false
 Bool bMarketInit = false
 Int ThemeIndex = 6
@@ -203,6 +208,13 @@ Int[] RushOfferGood
 Int[] RushOfferDest
 Int[] RushOfferQty
 Int[] RushOfferBonus
+
+; v1.5 3D Visual Commodity Catalog state (appended save-safely)
+ObjectReference HiddenBenchRef
+Bool bPendingCatalogOpen = false
+Int PendingCatalogTicks = 0
+Int[] CatalogBeforeInv
+Int[] CatalogActivePrice
 
 ; ============================================================================
 ; Init, Save Reload & 24h Dynamic Market Simulation
@@ -1323,6 +1335,25 @@ EndFunction
 Event OnTimer(Int aiTimerID)
     If aiTimerID == 1
         OpenTerminalOS(Game.GetPlayer())
+    ElseIf aiTimerID == 2
+        If !bPendingCatalogOpen
+            PendingCatalogTicks = 0
+            Return
+        EndIf
+        If Utility.IsGameMenuPaused()
+            If PendingCatalogTicks < 120
+                PendingCatalogTicks += 1
+                StartTimer(0.15, 2)
+                Return
+            Else
+                bPendingCatalogOpen = false
+                PendingCatalogTicks = 0
+                Return
+            EndIf
+        EndIf
+        bPendingCatalogOpen = false
+        PendingCatalogTicks = 0
+        OpenVisualCatalog(Game.GetPlayer())
     ElseIf aiTimerID == 9
         PreWarmHiddenTerminals()
     EndIf
@@ -1897,9 +1928,19 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
         bBrokerTokensPrimed = false
     EndIf
 
+    If auiMenuItemID != 104 && bPendingCatalogOpen
+        bPendingCatalogOpen = false
+        PendingCatalogTicks = 0
+    EndIf
+
     If auiMenuItemID == 103
         QuickSellAllCrates(p)
         PopulateSubpageTokens(tRef, p)
+    ElseIf auiMenuItemID == 104
+        bPendingCatalogOpen = true
+        PendingCatalogTicks = 0
+        StartTimer(0.15, 2)
+        Debug.Notification("3D Visual Commodity Catalog armed - press TAB to close terminal and open 3D Viewer!")
     ElseIf auiMenuItemID >= 200 && auiMenuItemID <= 219
         SelectedGood = auiMenuItemID - 200
         LastFeedbackCode = 0
@@ -2626,3 +2667,160 @@ Function PopulateBrokerTokens(ObjectReference t)
         i += 1
     EndWhile
 EndFunction
+
+; ============================================================================
+; v1.5 3D Visual Commodity Catalog (CreateObject Workbench UI)
+; ============================================================================
+
+Function OpenVisualCatalog(Actor akPlayer)
+    EnsureInitialized()
+    If akPlayer == None || SE_Furn_ExchangeCatalog == None
+        Debug.Notification("3D Visual Commodity Catalog unavailable.")
+        Return
+    EndIf
+
+    Int hub = DetectCurrentHubIndex(akPlayer)
+    If CatalogBeforeInv == None || CatalogBeforeInv.Length != 12
+        CatalogBeforeInv = new Int[12]
+    EndIf
+    If CatalogActivePrice == None || CatalogActivePrice.Length != 12
+        CatalogActivePrice = new Int[12]
+    EndIf
+
+    ; Sync live dynamic price tier globals (1=Cheap 72%, 2=Fair 100%, 3=High 135%, 4=Surge 175%)
+    Int g = 0
+    While g < 20
+        Int tier = 2
+        If hub >= 0
+            Int baseP = BasePrices[g]
+            Int liveP = GetBuyPrice(g, hub)
+            Int pct = 100
+            If baseP > 0
+                pct = (liveP * 100) / baseP
+            EndIf
+            If pct <= 86
+                tier = 1
+            ElseIf pct <= 117
+                tier = 2
+            ElseIf pct <= 155
+                tier = 3
+            Else
+                tier = 4
+            EndIf
+        EndIf
+        If TierGlobals != None && g < TierGlobals.Length && TierGlobals[g] != None
+            TierGlobals[g].SetValue(tier as Float)
+        EndIf
+        If g < 12
+            Form cf = CommodityForms[g]
+            If cf != None
+                CatalogBeforeInv[g] = akPlayer.GetItemCount(cf)
+            Else
+                CatalogBeforeInv[g] = 0
+            EndIf
+            Int tPct = 100
+            If tier == 1
+                tPct = 72
+            ElseIf tier == 3
+                tPct = 135
+            ElseIf tier == 4
+                tPct = 175
+            EndIf
+            CatalogActivePrice[g] = (BasePrices[g] * tPct) / 100
+        EndIf
+        g += 1
+    EndWhile
+
+    If HiddenBenchRef == None
+        HiddenBenchRef = akPlayer.PlaceAtMe(SE_Furn_ExchangeCatalog, 1, true, true, false)
+    EndIf
+    If HiddenBenchRef == None
+        Debug.Notification("Could not open 3D Visual Commodity Catalog here.")
+        Return
+    EndIf
+
+    HiddenBenchRef.MoveTo(akPlayer, 0.0, 0.0, -0.4, false)
+    HiddenBenchRef.SetScale(0.001)
+    HiddenBenchRef.EnableNoWait(false)
+    If !HiddenBenchRef.Is3DLoaded()
+        HiddenBenchRef.WaitFor3DLoad()
+    EndIf
+
+    If hub < 0
+        Debug.Notification("3D Catalog: Deep space reference quotes (fly to any hub for live regional discounts).")
+    EndIf
+
+    RegisterForMenuOpenCloseEvent("IndustrialCraftingMenu")
+    HiddenBenchRef.ShowCraftingMenu()
+EndFunction
+
+Event OnMenuOpenCloseEvent(string asMenuName, bool abOpening)
+    If asMenuName != "IndustrialCraftingMenu" || abOpening
+        Return
+    EndIf
+    UnregisterForMenuOpenCloseEvent("IndustrialCraftingMenu")
+    If HiddenBenchRef != None
+        HiddenBenchRef.DisableNoWait(false)
+    EndIf
+
+    Actor p = Game.GetPlayer()
+    If p == None || CatalogBeforeInv == None || CatalogBeforeInv.Length != 12
+        Return
+    EndIf
+
+    SpaceshipReference home = Game.GetPlayerHomeSpaceShip()
+    Int hub = DetectCurrentHubIndex(p)
+    Int loadedToShip = 0
+    Int totalBought = 0
+
+    Int g = 0
+    While g < 12
+        Form f = CommodityForms[g]
+        If f != None
+            Int nowInv = p.GetItemCount(f)
+            Int delta = nowInv - CatalogBeforeInv[g]
+            If delta > 0
+                totalBought += delta
+                TotalTrades += 1
+                Int prevOwn = GetOwnedCountFast(g, p, home) - delta
+                If prevOwn < 0
+                    prevOwn = 0
+                EndIf
+                Int unitCost = CatalogActivePrice[g]
+                If (prevOwn + delta) > 0
+                    AvgCost[g] = ((prevOwn * AvgCost[g]) + (delta * unitCost)) / (prevOwn + delta)
+                EndIf
+                If hub >= 0
+                    SetStock(g, hub, GetStock(g, hub) - delta)
+                EndIf
+                If home != None
+                    Float freeKg = home.GetShipMaxCargoWeight() - home.GetWeightInContainer()
+                    Float wt = UnitWeights[g]
+                    If wt < 0.1
+                        wt = 0.1
+                    EndIf
+                    Int fit = (freeKg / wt) as Int
+                    If fit > delta
+                        fit = delta
+                    EndIf
+                    If fit > 0
+                        p.RemoveItem(f, fit, true)
+                        home.AddItem(f, fit, true)
+                        loadedToShip += fit
+                    EndIf
+                EndIf
+            EndIf
+        EndIf
+        g += 1
+    EndWhile
+
+    If totalBought > 0
+        MarketStateVersion += 1
+        bTokensPrimed = false
+        bBrokerTokensPrimed = false
+        SyncExchangeGlobals()
+        If loadedToShip > 0
+            Debug.Notification("Galactic Exchange: Loaded " + loadedToShip + " purchased Trade Crate(s) into Home Ship Hold!")
+        EndIf
+    EndIf
+EndEvent

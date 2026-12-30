@@ -1,0 +1,23 @@
+FormKey: 000921:StarfieldExchange.esm
+EditorID: SE_COBJ_G8_T2
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Pre-stressed starship hull plating (24 kg). Cheap Export: Valo. Top Demand: Narion & Kryx. [Live Market: FAIR MARKET - 1700 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 2
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E8:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1700
+CreatedObject: 000828:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 90
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

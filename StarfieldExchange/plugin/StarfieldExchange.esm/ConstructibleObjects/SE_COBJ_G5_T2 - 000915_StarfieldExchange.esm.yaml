@@ -1,0 +1,23 @@
+FormKey: 000915:StarfieldExchange.esm
+EditorID: SE_COBJ_G5_T2
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Sealed ballistic munitions & tactical parts (16 kg). Cheap Export: Cheyenne. Top Demand: Kryx & Sol. [Live Market: FAIR MARKET - 1500 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 2
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E5:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1500
+CreatedObject: 000825:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 60
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

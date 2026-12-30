@@ -90,6 +90,12 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:
     TargetLanguage: English
+    Value: '<b><font color="#7DD3FC">Open 3D Visual Commodity Catalog</font></b>  |  <font color="#CBD5E1">3D rotating models, item details, Mass & live tiered BUY</font>'
+  ID: 104
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
     Value: '<b>Open Full Commodity Exchange</b>  |  <font color="#CBD5E1">Trade Desk, Best Routes, Markets & Haul Board</font>'
   Flags:
   - OverrideItemText

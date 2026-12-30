@@ -1,0 +1,23 @@
+FormKey: 000912:StarfieldExchange.esm
+EditorID: SE_COBJ_G4_T3
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Preserved ranch rations & hydroponic produce (15 kg). Cheap Export: Cheyenne. Top Demand: Sol & Porrima. [Live Market: HIGH DEMAND (+35%) - 1147 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 3
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E4:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1147
+CreatedObject: 000824:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 50
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

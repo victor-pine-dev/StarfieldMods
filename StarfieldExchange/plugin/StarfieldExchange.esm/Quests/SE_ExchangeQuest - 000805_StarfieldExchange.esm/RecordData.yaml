@@ -592,6 +592,32 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: SE_Tok_MsgRushBusy
       Object: 0008CD:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SE_Furn_ExchangeCatalog
+      Object: 0008D0:StarfieldExchange.esm
+    - MutagenObjectType: ScriptObjectListProperty
+      Name: TierGlobals
+      Objects:
+      - Object: 0008E0:StarfieldExchange.esm
+      - Object: 0008E1:StarfieldExchange.esm
+      - Object: 0008E2:StarfieldExchange.esm
+      - Object: 0008E3:StarfieldExchange.esm
+      - Object: 0008E4:StarfieldExchange.esm
+      - Object: 0008E5:StarfieldExchange.esm
+      - Object: 0008E6:StarfieldExchange.esm
+      - Object: 0008E7:StarfieldExchange.esm
+      - Object: 0008E8:StarfieldExchange.esm
+      - Object: 0008E9:StarfieldExchange.esm
+      - Object: 0008EA:StarfieldExchange.esm
+      - Object: 0008EB:StarfieldExchange.esm
+      - Object: 0008EC:StarfieldExchange.esm
+      - Object: 0008ED:StarfieldExchange.esm
+      - Object: 0008EE:StarfieldExchange.esm
+      - Object: 0008EF:StarfieldExchange.esm
+      - Object: 0008F0:StarfieldExchange.esm
+      - Object: 0008F1:StarfieldExchange.esm
+      - Object: 0008F2:StarfieldExchange.esm
+      - Object: 0008F3:StarfieldExchange.esm
   Versioning:
   - Break0
   ExtraBindDataVersion: 0

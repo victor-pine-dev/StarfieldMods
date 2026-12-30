@@ -1,0 +1,23 @@
+FormKey: 00091E:StarfieldExchange.esm
+EditorID: SE_COBJ_G7_T3
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Refined marine polymers & chemical catalysts (10 kg). Cheap Export: Volii. Top Demand: Cheyenne & Porrima. [Live Market: HIGH DEMAND (+35%) - 2632 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 3
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E7:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 2632
+CreatedObject: 000827:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 80
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

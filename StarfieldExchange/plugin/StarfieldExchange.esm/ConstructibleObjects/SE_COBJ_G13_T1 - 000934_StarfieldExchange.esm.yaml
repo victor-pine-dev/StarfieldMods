@@ -1,0 +1,23 @@
+FormKey: 000934:StarfieldExchange.esm
+EditorID: SE_COBJ_G13_T1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Bulk Pack (10x Aluminum, 0.5 kg ea). Lightweight airframe metal. Cheap Export: Sol. Top Demand: Valo & Alpha Centauri. [Live Market: CHEAP EXPORT (-28%) - 180 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 1
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008ED:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 180
+CreatedObject: 00557D:Starfield.esm
+AmountProduced: 10
+MenuSortOrder: 140
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

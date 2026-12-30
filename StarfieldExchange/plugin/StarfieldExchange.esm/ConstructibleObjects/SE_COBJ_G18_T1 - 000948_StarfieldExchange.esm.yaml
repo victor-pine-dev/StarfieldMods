@@ -1,0 +1,23 @@
+FormKey: 000948:StarfieldExchange.esm
+EditorID: SE_COBJ_G18_T1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Bulk Pack (5x Tau Grade Rheostat, 0.9 kg ea). Precision power regulator. Cheap Export: Valo. Top Demand: Kryx & Narion. [Live Market: CHEAP EXPORT (-28%) - 575 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 1
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008F2:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 575
+CreatedObject: 246B68:Starfield.esm
+AmountProduced: 5
+MenuSortOrder: 190
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

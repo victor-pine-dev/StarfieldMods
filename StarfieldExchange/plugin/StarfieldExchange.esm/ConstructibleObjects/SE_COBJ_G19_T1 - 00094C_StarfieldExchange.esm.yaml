@@ -1,0 +1,23 @@
+FormKey: 00094C:StarfieldExchange.esm
+EditorID: SE_COBJ_G19_T1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'High-output reactor fuel assembly (1.5 kg). Cheap Export: Volii. Top Demand: Narion & Alpha Centauri. [Live Market: CHEAP EXPORT (-28%) - 1008 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 1
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008F3:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1008
+CreatedObject: 203EB3:Starfield.esm
+AmountProduced: 1
+MenuSortOrder: 200
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

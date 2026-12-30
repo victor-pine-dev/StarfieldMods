@@ -1,0 +1,23 @@
+FormKey: 000925:StarfieldExchange.esm
+EditorID: SE_COBJ_G9_T2
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Small-batch Porrima resort vintages & spirits (12 kg). Cheap Export: Porrima. Top Demand: Alpha Centauri & Volii. [Live Market: FAIR MARKET - 1450 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 2
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008E9:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 1450
+CreatedObject: 000829:StarfieldExchange.esm
+AmountProduced: 1
+MenuSortOrder: 100
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D2:StarfieldExchange.esm

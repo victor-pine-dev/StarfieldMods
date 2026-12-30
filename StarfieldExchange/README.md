@@ -2,7 +2,9 @@
 
 **Starfield Exchange** is a standalone, zero-SFSE (**Creation Kit + Papyrus + Spriggit YAML**) dynamic commodity market and trade-route mod for *Starfield*.
 
-## Features (v1.4)
+## Features (v1.5)
+
+- **3D Visual Commodity Catalog:** Open Starfield's native 3D item catalog (`ShowCraftingMenu()`) directly from the Exchange Home, Trade Desk, or Broker Desk — browse all 20 goods with **3D rotating models**, full item descriptions, Mass, Value, filterable `TRADE CRATES` & `RESOURCES & PARTS` categories, and **4 live dynamic regional Credit tiers** (`Cheap Export`, `Fair Market`, `High Demand`, `News Surge`). Purchased heavy Trade Crates automatically transfer into your **Home Ship Cargo Hold** when you close the viewer.
 
 - **Trade Guild Broker (`Maren Vance`) & Deployable Physical Kiosk:** Deploy, rotate (90° increments), relocate, or pack up a freestanding Mission Board **Galactic Exchange Kiosk** + Essential Broker NPC **Maren Vance** anywhere (Ship, Outpost, Dream Home, or Restored Frontier Base) with a 1-click **Broker NPC ON/OFF** toggle. Activating either the kiosk or Maren opens the **2-Column Broker Desk OS** in your chosen faction theme (also accessible from the Exchange Slate under **Broker Desk & Kiosk**).
 - **5-Step Trade Guild Operations (Native Missions Journal):** Progress through 5 Trade Guild ops with native Starfield Missions objectives, credit payouts, and permanent perks:

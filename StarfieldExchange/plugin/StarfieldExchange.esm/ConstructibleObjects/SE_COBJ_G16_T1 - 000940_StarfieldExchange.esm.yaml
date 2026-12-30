@@ -1,0 +1,23 @@
+FormKey: 000940:StarfieldExchange.esm
+EditorID: SE_COBJ_G16_T1
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: 'Bulk Pack (10x Helium-3, 0.4 kg ea). Grav-drive fuel isotope. Cheap Export: Sol. Top Demand: Alpha Centauri & Porrima. [Live Market: CHEAP EXPORT (-28%) - 250 cr]'
+WorkbenchKeyword: 0008D1:StarfieldExchange.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: EqualTo
+  ComparisonValue: 1
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    FirstParameter: 0008F0:StarfieldExchange.esm
+ConstructableComponents:
+- Component: 00000F:Starfield.esm
+  RequiredCount: 250
+CreatedObject: 00558E:Starfield.esm
+AmountProduced: 10
+MenuSortOrder: 170
+LearnMethod: DefaultOrConditions
+RecipeFilters:
+- 0008D3:StarfieldExchange.esm

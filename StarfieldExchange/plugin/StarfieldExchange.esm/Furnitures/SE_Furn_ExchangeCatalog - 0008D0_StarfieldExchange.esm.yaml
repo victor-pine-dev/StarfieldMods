@@ -1,0 +1,14 @@
+FormKey: 0008D0:StarfieldExchange.esm
+EditorID: SE_Furn_ExchangeCatalog
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Galactic Exchange 3D Catalog
+Model:
+  File: SetDressing\mission_board_terminals\mission_board_terminals_gen.nif
+  LightLayer: 1
+Keywords:
+- 0008D1:StarfieldExchange.esm
+- 091FD4:Starfield.esm
+- 28DABC:Starfield.esm
+BenchType: Alchemy
