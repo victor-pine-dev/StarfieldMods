@@ -375,6 +375,87 @@ VirtualMachineAdapter:
       - Object: 1F0C3F:Starfield.esm
       - Object: 1F0C3E:Starfield.esm
       - Object: 1F0C3D:Starfield.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleIndep
+      Object: 000850:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleConst
+      Object: 000851:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleVanguard
+      Object: 000852:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleCitizen1
+      Object: 000853:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleClassOne
+      Object: 000854:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleSysDef
+      Object: 000855:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleDeputy
+      Object: 000856:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleRanger
+      Object: 000857:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleRyujin
+      Object: 000858:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleRyujinSr
+      Object: 000859:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleFleet
+      Object: 00085A:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleMantis
+      Object: 00085B:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleStarborn
+      Object: 00085C:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleGuildMaster
+      Object: 00085D:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_TitleNone
+      Object: 00085E:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniCivilian
+      Object: 000860:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniRanger
+      Object: 000861:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniVanguard
+      Object: 000862:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniSysDef
+      Object: 000863:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniConst
+      Object: 000864:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniRyujin
+      Object: 000865:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniFleet
+      Object: 000866:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniMantis
+      Object: 000867:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniStarborn
+      Object: 000868:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniMatchYes
+      Object: 000869:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniMatchNo
+      Object: 00086A:StarfieldDossier.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SD_Tok_UniDisguise
+      Object: 00086B:StarfieldDossier.esm
   Versioning:
   - Break0
   ExtraBindDataVersion: 0

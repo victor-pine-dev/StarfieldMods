@@ -1,0 +1,11 @@
+FormKey: 00086B:StarfieldDossier.esm
+EditorID: SD_Tok_UniDisguise
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">DISGUISED (Non-Member Uniform)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">DISGUISED (Non-Member Uniform)</font>'
+Flags: []
+BNAM: 4294967295

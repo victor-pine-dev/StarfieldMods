@@ -1,0 +1,11 @@
+FormKey: 000852:StarfieldDossier.esm
+EditorID: SD_Tok_TitleVanguard
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">UC Vanguard Captain</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">UC Vanguard Captain</font>'
+Flags: []
+BNAM: 4294967295

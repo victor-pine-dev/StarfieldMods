@@ -120,6 +120,36 @@ Group StatusTokens
     Message[] Property TraitDescTokens Auto Const
 EndGroup
 
+Group TitleAndUniformTokens
+    Message Property SD_Tok_TitleIndep Auto Const
+    Message Property SD_Tok_TitleConst Auto Const
+    Message Property SD_Tok_TitleVanguard Auto Const
+    Message Property SD_Tok_TitleCitizen1 Auto Const
+    Message Property SD_Tok_TitleClassOne Auto Const
+    Message Property SD_Tok_TitleSysDef Auto Const
+    Message Property SD_Tok_TitleDeputy Auto Const
+    Message Property SD_Tok_TitleRanger Auto Const
+    Message Property SD_Tok_TitleRyujin Auto Const
+    Message Property SD_Tok_TitleRyujinSr Auto Const
+    Message Property SD_Tok_TitleFleet Auto Const
+    Message Property SD_Tok_TitleMantis Auto Const
+    Message Property SD_Tok_TitleStarborn Auto Const
+    Message Property SD_Tok_TitleGuildMaster Auto Const
+    Message Property SD_Tok_TitleNone Auto Const
+    Message Property SD_Tok_UniCivilian Auto Const
+    Message Property SD_Tok_UniRanger Auto Const
+    Message Property SD_Tok_UniVanguard Auto Const
+    Message Property SD_Tok_UniSysDef Auto Const
+    Message Property SD_Tok_UniConst Auto Const
+    Message Property SD_Tok_UniRyujin Auto Const
+    Message Property SD_Tok_UniFleet Auto Const
+    Message Property SD_Tok_UniMantis Auto Const
+    Message Property SD_Tok_UniStarborn Auto Const
+    Message Property SD_Tok_UniMatchYes Auto Const
+    Message Property SD_Tok_UniMatchNo Auto Const
+    Message Property SD_Tok_UniDisguise Auto Const
+EndGroup
+
 Bool bSlateGranted = false
 Bool bShowFullMagChecklist = false
 Bool bAffinityAlertsDisabled = false
@@ -611,6 +641,8 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("NGPlus", ng)
     t.AddTextReplacementValue("Credits", credits)
     t.AddTextReplacementValue("TotalMags", totalMags)
+
+    PopulateTitleAndUniformTokens(t, p, ng)
 EndFunction
 
 Function PopulateSubpageTokens(ObjectReference t, Actor p)
@@ -956,6 +988,233 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     t.AddTextReplacementValue("ExTrades", exTrades)
     t.AddTextReplacementValue("ExContracts", exContracts)
     t.AddTextReplacementValue("ExGuildOp", exGuildOp)
+EndFunction
+
+Bool Function HasVanillaQuestDone(Int aiFormID)
+    Quest q = Game.GetFormFromFile(aiFormID, "Starfield.esm") as Quest
+    Return (q != None && q.IsCompleted())
+EndFunction
+
+Bool Function HasVanillaPerk(Actor p, Int aiFormID)
+    Perk pk = Game.GetFormFromFile(aiFormID, "Starfield.esm") as Perk
+    Return (pk != None && p.HasPerk(pk))
+EndFunction
+
+Bool Function WearsVanillaKw(Actor p, Int aiFormID)
+    Keyword kw = Game.GetFormFromFile(aiFormID, "Starfield.esm") as Keyword
+    Return (kw != None && p.WornHasKeyword(kw))
+EndFunction
+
+Bool Function WearsVanillaForm(Actor p, Int aiFormID)
+    Form f = Game.GetFormFromFile(aiFormID, "Starfield.esm")
+    Return (f != None && p.IsEquipped(f))
+EndFunction
+
+Function SetTokSafe(ObjectReference t, String asKey, Message akMsg)
+    If t != None && akMsg != None
+        t.AddTextReplacementData(asKey, akMsg)
+    EndIf
+EndFunction
+
+Function PopulateTitleAndUniformTokens(ObjectReference t, Actor p, Int aiNGPlus)
+    If t == None || p == None
+        Return
+    EndIf
+
+    ; --- 1. Check earned faction / quest / cross-mod titles ---
+    Bool isConst = (FAC_Constellation != None && p.GetFactionRank(FAC_Constellation) >= 0)
+    Bool isVanguard = (FAC_UCVanguard != None && p.GetFactionRank(FAC_UCVanguard) >= 0) || (FAC_PlayerVanguard != None && p.GetFactionRank(FAC_PlayerVanguard) >= 0) || (PERK_UCVanguard != None && p.HasPerk(PERK_UCVanguard))
+    Bool isCitizen1 = HasVanillaPerk(p, 0x00219A56)
+    Bool isClassOne = HasVanillaPerk(p, 0x002119C1) || HasVanillaQuestDone(0x001FC858) ; UC09
+    Bool isSysDef = (FAC_UCSysDef != None && p.GetFactionRank(FAC_UCSysDef) >= 0) || (PERK_UCSysDef != None && p.HasPerk(PERK_UCSysDef))
+    Bool isRangerMember = (FAC_FreestarRangers != None && p.GetFactionRank(FAC_FreestarRangers) >= 0) || HasVanillaQuestDone(0x002944B8) ; FC02
+    Bool isFullRanger = HasVanillaQuestDone(0x001A54F9) ; FC09
+    Bool isRyujin = (FAC_Ryujin != None && p.GetFactionRank(FAC_Ryujin) >= 0) || (PERK_Ryujin != None && p.HasPerk(PERK_Ryujin))
+    Bool isRyujinSr = HasVanillaQuestDone(0x0018B717) ; RI08
+    Bool isFleet = (PERK_CrimsonFleet != None && p.HasPerk(PERK_CrimsonFleet))
+    Bool isMantis = HasVanillaQuestDone(0x001CD001) ; MS04
+    Bool isStarborn = (PERK_Starborn != None && p.HasPerk(PERK_Starborn)) || aiNGPlus >= 1
+    Bool isGuildMaster = false
+    If Game.IsPluginInstalled("StarfieldExchange.esm")
+        GlobalVariable gGuild = Game.GetFormFromFile(0x0008A5, "StarfieldExchange.esm") as GlobalVariable
+        If gGuild != None && gGuild.GetValueInt() >= 5
+            isGuildMaster = true
+        EndIf
+    EndIf
+
+    Message ucTitle = SD_Tok_TitleNone
+    If isClassOne
+        ucTitle = SD_Tok_TitleClassOne
+    ElseIf isCitizen1
+        ucTitle = SD_Tok_TitleCitizen1
+    ElseIf isVanguard
+        ucTitle = SD_Tok_TitleVanguard
+    ElseIf isSysDef
+        ucTitle = SD_Tok_TitleSysDef
+    EndIf
+
+    Message fcTitle = SD_Tok_TitleNone
+    If isFullRanger
+        fcTitle = SD_Tok_TitleRanger
+    ElseIf isRangerMember
+        fcTitle = SD_Tok_TitleDeputy
+    EndIf
+
+    Message riTitle = SD_Tok_TitleNone
+    If isRyujinSr
+        riTitle = SD_Tok_TitleRyujinSr
+    ElseIf isRyujin
+        riTitle = SD_Tok_TitleRyujin
+    EndIf
+
+    Message constTitle = SD_Tok_TitleNone
+    If isConst
+        constTitle = SD_Tok_TitleConst
+    EndIf
+
+    Message specialTitle = SD_Tok_TitleNone
+    If isStarborn
+        specialTitle = SD_Tok_TitleStarborn
+    ElseIf isGuildMaster
+        specialTitle = SD_Tok_TitleGuildMaster
+    ElseIf isMantis
+        specialTitle = SD_Tok_TitleMantis
+    ElseIf isFleet
+        specialTitle = SD_Tok_TitleFleet
+    ElseIf isSysDef
+        specialTitle = SD_Tok_TitleSysDef
+    EndIf
+
+    ; --- 2. Detect currently worn uniform / spacesuit regalia ---
+    ; 0=Civilian, 1=Ranger, 2=Vanguard/UC, 3=SysDef, 4=Constellation, 5=Ryujin, 6=Fleet, 7=Mantis, 8=Starborn
+    Int wornCode = 0
+    If WearsVanillaKw(p, 0x0003B685) || WearsVanillaKw(p, 0x0030C1C4) || WearsVanillaForm(p, 0x00224FE9) || WearsVanillaForm(p, 0x0022856C) || WearsVanillaForm(p, 0x0013730B) || WearsVanillaForm(p, 0x00227CA0)
+        wornCode = 1 ; Freestar Ranger
+    ElseIf WearsVanillaKw(p, 0x000F4C08) || WearsVanillaForm(p, 0x0021C1FB) || WearsVanillaForm(p, 0x003329B4) || WearsVanillaForm(p, 0x003329BB) || WearsVanillaForm(p, 0x00398103) || WearsVanillaForm(p, 0x00398104)
+        wornCode = 3 ; UC SysDef
+    ElseIf WearsVanillaKw(p, 0x00248C17) || WearsVanillaKw(p, 0x0030C1F2) || WearsVanillaKw(p, 0x0030C1E1) || WearsVanillaKw(p, 0x0030C1DD) || WearsVanillaKw(p, 0x0030C1E4) || WearsVanillaForm(p, 0x003CAF7E) || WearsVanillaForm(p, 0x002C6E7F)
+        wornCode = 2 ; UC Vanguard / Military
+    ElseIf WearsVanillaKw(p, 0x0030C1BE)
+        wornCode = 7 ; Mantis
+    ElseIf WearsVanillaKw(p, 0x0030C1D1) || WearsVanillaForm(p, 0x0012E187)
+        wornCode = 8 ; Starborn
+    ElseIf WearsVanillaKw(p, 0x00157D42) || WearsVanillaKw(p, 0x0030C1B5) || WearsVanillaForm(p, 0x0001754D) || WearsVanillaForm(p, 0x001E2B18)
+        wornCode = 4 ; Constellation
+    ElseIf WearsVanillaKw(p, 0x002BA8A7) || WearsVanillaKw(p, 0x002871C4) || WearsVanillaForm(p, 0x001A52D1) || WearsVanillaForm(p, 0x002265B0)
+        wornCode = 5 ; Ryujin Corporate
+    ElseIf WearsVanillaKw(p, 0x0030C19F) || WearsVanillaKw(p, 0x0030C1A5) || WearsVanillaKw(p, 0x0030C1A2) || WearsVanillaKw(p, 0x0030C1A7) || WearsVanillaForm(p, 0x0022766B) || WearsVanillaForm(p, 0x0004B977)
+        wornCode = 6 ; Crimson Fleet
+    EndIf
+
+    Message uniTok = SD_Tok_UniCivilian
+    Message matchTok = SD_Tok_UniMatchNo
+    Message mainTitle = SD_Tok_TitleIndep
+
+    If wornCode == 1
+        uniTok = SD_Tok_UniRanger
+        If isFullRanger || isRangerMember
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = fcTitle
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    ElseIf wornCode == 2
+        uniTok = SD_Tok_UniVanguard
+        If isClassOne || isCitizen1 || isVanguard
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = ucTitle
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    ElseIf wornCode == 3
+        uniTok = SD_Tok_UniSysDef
+        If isSysDef
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = SD_Tok_TitleSysDef
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    ElseIf wornCode == 4
+        uniTok = SD_Tok_UniConst
+        If isConst
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = SD_Tok_TitleConst
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    ElseIf wornCode == 5
+        uniTok = SD_Tok_UniRyujin
+        If isRyujinSr || isRyujin
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = riTitle
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    ElseIf wornCode == 6
+        uniTok = SD_Tok_UniFleet
+        If isFleet
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = SD_Tok_TitleFleet
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    ElseIf wornCode == 7
+        uniTok = SD_Tok_UniMantis
+        If isMantis
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = SD_Tok_TitleMantis
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    ElseIf wornCode == 8
+        uniTok = SD_Tok_UniStarborn
+        If isStarborn
+            matchTok = SD_Tok_UniMatchYes
+            mainTitle = SD_Tok_TitleStarborn
+        Else
+            matchTok = SD_Tok_UniDisguise
+        EndIf
+    EndIf
+
+    ; If not in a matching faction uniform, pick highest earned title as headline
+    If mainTitle == SD_Tok_TitleIndep
+        If isClassOne
+            mainTitle = SD_Tok_TitleClassOne
+        ElseIf isFullRanger
+            mainTitle = SD_Tok_TitleRanger
+        ElseIf isStarborn
+            mainTitle = SD_Tok_TitleStarborn
+        ElseIf isGuildMaster
+            mainTitle = SD_Tok_TitleGuildMaster
+        ElseIf isRyujinSr
+            mainTitle = SD_Tok_TitleRyujinSr
+        ElseIf isCitizen1
+            mainTitle = SD_Tok_TitleCitizen1
+        ElseIf isVanguard
+            mainTitle = SD_Tok_TitleVanguard
+        ElseIf isRangerMember
+            mainTitle = SD_Tok_TitleDeputy
+        ElseIf isSysDef
+            mainTitle = SD_Tok_TitleSysDef
+        ElseIf isRyujin
+            mainTitle = SD_Tok_TitleRyujin
+        ElseIf isFleet
+            mainTitle = SD_Tok_TitleFleet
+        ElseIf isMantis
+            mainTitle = SD_Tok_TitleMantis
+        ElseIf isConst
+            mainTitle = SD_Tok_TitleConst
+        EndIf
+    EndIf
+
+    SetTokSafe(t, "MainTitleTok", mainTitle)
+    SetTokSafe(t, "UniformTok", uniTok)
+    SetTokSafe(t, "UniformMatchTok", matchTok)
+    SetTokSafe(t, "TitleUC", ucTitle)
+    SetTokSafe(t, "TitleFC", fcTitle)
+    SetTokSafe(t, "TitleRI", riTitle)
+    SetTokSafe(t, "TitleConst", constTitle)
+    SetTokSafe(t, "TitleSpecial", specialTitle)
 EndFunction
 
 Function SetFactionStatusToken(ObjectReference t, Actor p, String asToken, Faction akFac, Perk akPerk)

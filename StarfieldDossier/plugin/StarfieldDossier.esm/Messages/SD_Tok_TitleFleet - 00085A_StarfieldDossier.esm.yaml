@@ -1,0 +1,11 @@
+FormKey: 00085A:StarfieldDossier.esm
+EditorID: SD_Tok_TitleFleet
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">Crimson Fleet Captain</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">Crimson Fleet Captain</font>'
+Flags: []
+BNAM: 4294967295

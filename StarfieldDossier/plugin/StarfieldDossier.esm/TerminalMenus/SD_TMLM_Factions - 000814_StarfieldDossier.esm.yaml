@@ -13,7 +13,17 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      <b><font color="#D97706">[ MAJOR FACTIONS ]</font></b>
+      <b><font color="#0284C7">[ EARNED TITLES & ACTIVE UNIFORM ]</font></b>
+      - Active Title: <Token.Name=MainTitleTok>
+      - Worn Uniform / Gear: <Token.Name=UniformTok>
+      - Uniform Check: <Token.Name=UniformMatchTok>
+      - UC / Vanguard Title: <Token.Name=TitleUC>
+      - Freestar Rangers Title: <Token.Name=TitleFC>
+      - Ryujin Industries Title: <Token.Name=TitleRI>
+      - Constellation Title: <Token.Name=TitleConst>
+      - Special Standing: <Token.Name=TitleSpecial>
+
+      <b><font color="#D97706">[ MAJOR FACTIONS & BOUNTIES ]</font></b>
       - Constellation: <Token.Name=Fac0>
       - United Colonies: <Token.Name=Fac1>  |  Bounty: <Token.Name=BountyUC> cr
       - UC Vanguard: <Token.Name=Fac2>

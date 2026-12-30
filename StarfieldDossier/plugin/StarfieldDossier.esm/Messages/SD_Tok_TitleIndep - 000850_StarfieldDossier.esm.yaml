@@ -1,0 +1,11 @@
+FormKey: 000850:StarfieldDossier.esm
+EditorID: SD_Tok_TitleIndep
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#475569">Independent Captain</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#475569">Independent Captain</font>'
+Flags: []
+BNAM: 4294967295

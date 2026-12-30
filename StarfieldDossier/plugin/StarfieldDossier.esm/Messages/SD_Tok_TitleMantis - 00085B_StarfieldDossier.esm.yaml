@@ -1,0 +1,11 @@
+FormKey: 00085B:StarfieldDossier.esm
+EditorID: SD_Tok_TitleMantis
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">The Mantis</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">The Mantis</font>'
+Flags: []
+BNAM: 4294967295

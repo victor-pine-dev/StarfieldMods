@@ -1,0 +1,11 @@
+FormKey: 00085C:StarfieldDossier.esm
+EditorID: SD_Tok_TitleStarborn
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Starborn</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Starborn</font>'
+Flags: []
+BNAM: 4294967295

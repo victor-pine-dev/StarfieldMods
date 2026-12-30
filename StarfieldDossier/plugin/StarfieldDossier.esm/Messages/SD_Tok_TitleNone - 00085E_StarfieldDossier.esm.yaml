@@ -1,0 +1,11 @@
+FormKey: 00085E:StarfieldDossier.esm
+EditorID: SD_Tok_TitleNone
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#64748B">None</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#64748B">None</font>'
+Flags: []
+BNAM: 4294967295

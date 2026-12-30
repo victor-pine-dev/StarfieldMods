@@ -1,0 +1,11 @@
+FormKey: 000864:StarfieldDossier.esm
+EditorID: SD_Tok_UniConst
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Constellation Spacesuit / Gear</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Constellation Spacesuit / Gear</font>'
+Flags: []
+BNAM: 4294967295

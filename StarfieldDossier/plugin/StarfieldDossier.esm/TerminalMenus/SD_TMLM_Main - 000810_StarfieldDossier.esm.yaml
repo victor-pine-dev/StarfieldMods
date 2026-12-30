@@ -15,12 +15,17 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Level <Token.Name=Level>  |  NG+ <Token.Name=NGPlus>  |  <Token.Name=Credits> cr
+      Level <Token.Name=Level> (NG+ <Token.Name=NGPlus>)
       <b><font color="#0284C7">Next Level:</font></b> <b><font color="#16A34A"><Token.Name=XPToNext> XP to go</font></b> (<Token.Name=XPCur> / <Token.Name=XPSpan> XP, <Token.Name=XPPct>%)
-      Magazines Found: <Token.Name=TotalMags>  |  Theme: <Token.Name=ThemeName>
-      Companion Affinity Alerts: <Token.Name=AlertsState>
+      Title: <Token.Name=MainTitleTok>
+      Uniform: <Token.Name=UniformTok>
+      Dress Status: <Token.Name=UniformMatchTok>
+      Credits: <Token.Name=Credits> cr
+      Magazines Found: <Token.Name=TotalMags>
+      Theme: <Token.Name=ThemeName>
+      Companion Alerts: <Token.Name=AlertsState>
 
-      Choose a section on the right to view your live stats, traits, magazine bonuses, factions, companions, ship telemetry, or change your OS color theme.
+      Choose a section on the right to view your live stats, traits, magazine bonuses, factions, companions, ship telemetry, or OS settings.
   UseTemplatedText: False
 MenuItems:
 - Text:
