@@ -15,15 +15,24 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Slate Theme: <Token.Name=ThemeTok>  |  Auto-Match Site Faction: <Token.Name=AutoMatchTok>
+      Slate Theme: <Token.Name=ThemeTok>
+      Auto-Match Site Faction: <Token.Name=AutoMatchTok>
+      Dynamic Site Events: <Token.Name=DynEventsTok>
+
       When Auto-Match is ON, each console uses its crew's faction theme automatically.
-      Reopen the slate or console to apply a new color theme.
+      Dynamic Events add auto-resolving booms, slumps, raid checks, and +/-15% daily variance.
   UseTemplatedText: False
 MenuItems:
 - Text:
     TargetLanguage: English
     Value: '<b>Toggle Auto-Match Site Console Theme</b>  |  <Token.Name=AutoMatchTok>'
   ID: 901
+  Target:
+    MutagenObjectType: TerminalMenuItemForceRedraw
+- Text:
+    TargetLanguage: English
+    Value: '<b>Toggle Dynamic Site Events & Variance</b>  |  <Token.Name=DynEventsTok>'
+  ID: 902
   Target:
     MutagenObjectType: TerminalMenuItemForceRedraw
 - Text:

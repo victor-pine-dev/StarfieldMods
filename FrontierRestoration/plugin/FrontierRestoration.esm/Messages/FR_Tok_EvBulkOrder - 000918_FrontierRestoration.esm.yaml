@@ -1,0 +1,11 @@
+FormKey: 000918:FrontierRestoration.esm
+EditorID: FR_Tok_EvBulkOrder
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Priority Bulk Order (+60%)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#0284C7">Priority Bulk Order (+60%)</font>'
+Flags: []
+BNAM: 4294967295

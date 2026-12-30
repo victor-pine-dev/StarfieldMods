@@ -1,0 +1,11 @@
+FormKey: 000914:FrontierRestoration.esm
+EditorID: FR_Tok_EvFaultMit
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Minor Fault (-10%, module buffer)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Minor Fault (-10%, module buffer)</font>'
+Flags: []
+BNAM: 4294967295

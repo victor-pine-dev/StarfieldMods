@@ -1,0 +1,11 @@
+FormKey: 000913:FrontierRestoration.esm
+EditorID: FR_Tok_EvFault
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">Equip Fault (-35%, auto-repair)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#DC2626">Equip Fault (-35%, auto-repair)</font>'
+Flags: []
+BNAM: 4294967295

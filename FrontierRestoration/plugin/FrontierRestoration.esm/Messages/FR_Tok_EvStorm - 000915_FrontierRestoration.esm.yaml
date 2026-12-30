@@ -1,0 +1,11 @@
+FormKey: 000915:FrontierRestoration.esm
+EditorID: FR_Tok_EvStorm
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Transit Delay (-25%, auto-clears)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#D97706">Transit Delay (-25%, auto-clears)</font>'
+Flags: []
+BNAM: 4294967295

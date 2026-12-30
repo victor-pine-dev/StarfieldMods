@@ -123,6 +123,15 @@ Group StatusTokens
     Message Property FR_Tok_ChkWaiting Auto Const
     Message Property FR_Tok_ThemeCrimson Auto Const
     Message Property FR_Tok_ThemeSlayton Auto Const
+    Message Property FR_Tok_EvNormal Auto Const
+    Message Property FR_Tok_EvBoom Auto Const
+    Message Property FR_Tok_EvMorale Auto Const
+    Message Property FR_Tok_EvFault Auto Const
+    Message Property FR_Tok_EvFaultMit Auto Const
+    Message Property FR_Tok_EvStorm Auto Const
+    Message Property FR_Tok_EvRaidWon Auto Const
+    Message Property FR_Tok_EvRaidHit Auto Const
+    Message Property FR_Tok_EvBulkOrder Auto Const
 EndGroup
 
 Group EmpireGlobals
@@ -163,6 +172,33 @@ ObjectReference HiddenSiteTermRef
 Int HiddenSiteTheme = -1
 Bool bSlateTokensPrimed = false
 Bool bSiteTokensPrimed = false
+; v2.0 Dynamic Site Events toggle (appended save-safely)
+Bool bEnableDynamicEvents = true
+
+Bool Function IsDynamicEventsEnabled()
+    Return bEnableDynamicEvents
+EndFunction
+
+Message Function GetSiteEventToken(Int aiEventCode)
+    If aiEventCode == 1
+        Return FR_Tok_EvBoom
+    ElseIf aiEventCode == 2
+        Return FR_Tok_EvMorale
+    ElseIf aiEventCode == 3
+        Return FR_Tok_EvFault
+    ElseIf aiEventCode == 4
+        Return FR_Tok_EvFaultMit
+    ElseIf aiEventCode == 5
+        Return FR_Tok_EvStorm
+    ElseIf aiEventCode == 6
+        Return FR_Tok_EvRaidWon
+    ElseIf aiEventCode == 7
+        Return FR_Tok_EvRaidHit
+    ElseIf aiEventCode == 8
+        Return FR_Tok_EvBulkOrder
+    EndIf
+    Return FR_Tok_EvNormal
+EndFunction
 
 Bool Function IsClassicPopupMode()
     Return bUseClassicPopup
@@ -1192,8 +1228,12 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p, Int aiMode)
             t.AddTextReplacementValue("SiteGrowthReq", actSite.GetCyclesRequiredForNextGrowth())
             If stg >= 3
                 t.AddTextReplacementValue("SiteDailyCr", actSite.GetDailyCreditsEstimate())
+                t.AddTextReplacementValue("SiteLastCr", actSite.GetLastCyclePayout())
+                SetTokenDataSafe(t, "SiteEventTok", GetSiteEventToken(actSite.GetActiveEventCode()))
             Else
                 t.AddTextReplacementValue("SiteDailyCr", 0)
+                t.AddTextReplacementValue("SiteLastCr", 0)
+                SetTokenDataSafe(t, "SiteEventTok", FR_Tok_EvNormal)
             EndIf
             t.AddTextReplacementValue("SitePendCr", actSite.GetPendingCredits())
             t.AddTextReplacementValue("SitePendSup", actSite.GetPendingSupplyCycles())
@@ -1213,6 +1253,8 @@ Function PopulateDesktopTokens(ObjectReference t, Actor p, Int aiMode)
             t.AddTextReplacementValue("SiteGrowthDays", 0)
             t.AddTextReplacementValue("SiteGrowthReq", 5)
             t.AddTextReplacementValue("SiteDailyCr", 0)
+            t.AddTextReplacementValue("SiteLastCr", 0)
+            SetTokenDataSafe(t, "SiteEventTok", FR_Tok_EvNormal)
             t.AddTextReplacementValue("SitePendCr", 0)
             t.AddTextReplacementValue("SitePendSup", 0)
             SetTokenDataSafe(t, "SiteSecTok", FR_Tok_SecSafe)
@@ -1235,6 +1277,11 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
     Else
         SetTokenDataSafe(t, "AutoMatchTok", FR_Tok_Off)
     EndIf
+    If bEnableDynamicEvents
+        SetTokenDataSafe(t, "DynEventsTok", FR_Tok_On)
+    Else
+        SetTokenDataSafe(t, "DynEventsTok", FR_Tok_Off)
+    EndIf
     If bMapTrackingHidden
         SetTokenDataSafe(t, "MapTrackTok", FR_Tok_Off)
     Else
@@ -1254,12 +1301,14 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
             t.AddTextReplacementValue("S" + slot + "Growth", s.GetGrowthLevel())
             t.AddTextReplacementValue("S" + slot + "Staff", s.GetStaffCount())
             t.AddTextReplacementValue("S" + slot + "PendCr", pend)
+            SetTokenDataSafe(t, "S" + slot + "EvTok", GetSiteEventToken(s.GetActiveEventCode()))
         Else
             SetTokenDataSafe(t, "S" + slot + "Role", FR_Tok_EmptySlot)
             SetTokenDataSafe(t, "S" + slot + "Stage", FR_Tok_None)
             t.AddTextReplacementValue("S" + slot + "Growth", 0)
             t.AddTextReplacementValue("S" + slot + "Staff", 0)
             t.AddTextReplacementValue("S" + slot + "PendCr", 0)
+            SetTokenDataSafe(t, "S" + slot + "EvTok", FR_Tok_EvNormal)
         EndIf
         slot += 1
     EndWhile
@@ -1297,8 +1346,12 @@ Function PopulateSubpageTokens(ObjectReference t, Actor p)
         t.AddTextReplacementValue("SiteGrowthReq", actSite.GetCyclesRequiredForNextGrowth())
         If stg >= 3
             t.AddTextReplacementValue("SiteDailyCr", actSite.GetDailyCreditsEstimate())
+            t.AddTextReplacementValue("SiteLastCr", actSite.GetLastCyclePayout())
+            SetTokenDataSafe(t, "SiteEventTok", GetSiteEventToken(actSite.GetActiveEventCode()))
         Else
             t.AddTextReplacementValue("SiteDailyCr", 0)
+            t.AddTextReplacementValue("SiteLastCr", 0)
+            SetTokenDataSafe(t, "SiteEventTok", FR_Tok_EvNormal)
         EndIf
         t.AddTextReplacementValue("SitePendCr", actSite.GetPendingCredits())
         t.AddTextReplacementValue("SitePendSup", actSite.GetPendingSupplyCycles())
@@ -1878,6 +1931,14 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, int auiMen
             Debug.Notification("Auto-Match Site Console Theme: ON. Reopen consoles to apply.")
         Else
             Debug.Notification("Auto-Match Site Console Theme: OFF (using your selected global theme).")
+        EndIf
+        PopulateAllTerminalTokens(tRef, p)
+    ElseIf auiMenuItemID == 902
+        bEnableDynamicEvents = !bEnableDynamicEvents
+        If bEnableDynamicEvents
+            Debug.Notification("Dynamic Site Events & Variance: ON (auto-resolving booms, slumps & raid checks).")
+        Else
+            Debug.Notification("Dynamic Site Events & Variance: OFF (flat deterministic daily payouts).")
         EndIf
         PopulateAllTerminalTokens(tRef, p)
     ElseIf auiMenuItemID >= 911 && auiMenuItemID <= 917

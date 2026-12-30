@@ -93,6 +93,11 @@ ObjectReference[] ActiveScaffoldRefs
 ObjectReference[] BuiltProjectRefs
 Int CompletedBeaconCount = 0
 
+; v2.0 Dynamic Site Operations & Auto-Resolving Random Events (appended save-safely)
+Int ActiveEventCode = 0
+Int EventCyclesLeft = 0
+Int LastCyclePayout = 0
+
 ; ============================================================================
 ; Lifecycle & Getters
 ; ============================================================================
@@ -250,7 +255,103 @@ Int Function GetDailyCreditsEstimate()
     ElseIf GrowthLevel >= 3
         cycleCredits = (cycleCredits * 7) / 4
     EndIf
-    Return cycleCredits
+    Return ApplyEventModifier(cycleCredits)
+EndFunction
+
+Int Function GetActiveEventCode()
+    Return ActiveEventCode
+EndFunction
+
+Int Function GetEventCyclesLeft()
+    Return EventCyclesLeft
+EndFunction
+
+Int Function GetLastCyclePayout()
+    Return LastCyclePayout
+EndFunction
+
+Int Function ApplyEventModifier(Int aiCredits)
+    If ActiveEventCode == 1 ; Role Boom
+        Return (aiCredits * 145) / 100
+    ElseIf ActiveEventCode == 2 ; Crew Morale Surge
+        Return (aiCredits * 125) / 100
+    ElseIf ActiveEventCode == 3 ; Equipment Fault
+        Return (aiCredits * 65) / 100
+    ElseIf ActiveEventCode == 4 ; Mitigated Fault (Workshop/Research/Hydro buffer)
+        Return (aiCredits * 90) / 100
+    ElseIf ActiveEventCode == 5 ; Transit Delay / Solar Storm
+        Return (aiCredits * 75) / 100
+    ElseIf ActiveEventCode == 6 ; Raid Repelled (Salvage Bounty)
+        Return (aiCredits * 130) / 100
+    ElseIf ActiveEventCode == 7 ; Spacer Shakedown
+        Return (aiCredits * 60) / 100
+    ElseIf ActiveEventCode == 8 ; Priority Bulk Order
+        Return (aiCredits * 160) / 100
+    EndIf
+    Return aiCredits
+EndFunction
+
+Function RollDynamicSiteEvent()
+    If EventCyclesLeft > 0
+        EventCyclesLeft -= 1
+        If EventCyclesLeft <= 0
+            ActiveEventCode = 0
+        EndIf
+    EndIf
+
+    If ActiveEventCode != 0
+        Return
+    EndIf
+
+    ; 50% chance per cycle to trigger a new auto-resolving site event
+    If Utility.RandomInt(1, 100) > 50
+        Return
+    EndIf
+
+    Int r = Utility.RandomInt(1, 100)
+    If r <= 22
+        ActiveEventCode = 1
+        EventCyclesLeft = 2
+        If SiteRole == 1
+            Debug.Notification(SiteName + ": Rich Ore Vein struck! (+45% credits & bonus crate for 2 cycles)")
+        ElseIf SiteRole == 2
+            Debug.Notification(SiteName + ": Trade Caravan windfall! (+45% credits & bonus crate for 2 cycles)")
+        ElseIf SiteRole == 3
+            Debug.Notification(SiteName + ": Research patent breakthrough! (+45% credits & bonus crate for 2 cycles)")
+        Else
+            Debug.Notification(SiteName + ": Bumper Hydro-Harvest! (+45% credits & bonus crate for 2 cycles)")
+        EndIf
+    ElseIf r <= 38
+        ActiveEventCode = 2
+        EventCyclesLeft = 1
+        Debug.Notification(SiteName + ": Crew Morale Surge! (+25% credits & faster crew growth this cycle)")
+    ElseIf r <= 52
+        ActiveEventCode = 8
+        EventCyclesLeft = 1
+        Debug.Notification(SiteName + ": Priority Off-World Bulk Order! (+60% credits this cycle)")
+    ElseIf r <= 70
+        EventCyclesLeft = 2
+        If bBoughtWorkshop || bBoughtResearch || bBoughtHydroponics
+            ActiveEventCode = 4
+            Debug.Notification(SiteName + ": Minor conduit fault - on-site modules buffered it (-10%, auto-repairs in 2 cycles).")
+        Else
+            ActiveEventCode = 3
+            Debug.Notification(SiteName + ": Equipment fault (-35% income) - crew auto-repairing over 2 cycles.")
+        EndIf
+    ElseIf r <= 84
+        ActiveEventCode = 5
+        EventCyclesLeft = 1
+        Debug.Notification(SiteName + ": Solar storm & transit delay (-25% income this cycle, auto-clears next cycle).")
+    Else
+        EventCyclesLeft = 1
+        If GetStaffCount() >= 6 || GrowthLevel >= 2
+            ActiveEventCode = 6
+            Debug.Notification(SiteName + ": Spacer raid repelled by your defenses! (+30% salvage bounty & bonus crate)")
+        Else
+            ActiveEventCode = 7
+            Debug.Notification(SiteName + ": Spacer shakedown (-40% this cycle). Grow defenses to turn raids into bounties!")
+        EndIf
+    EndIf
 EndFunction
 
 Bool Function IsModuleBought(Int aiBundleType)
@@ -384,14 +485,35 @@ Event OnTimerGameTime(Int aiTimerID)
             cycleCredits = (cycleCredits * 7) / 4
         EndIf
 
+        Bool dynEvents = true
+        If FR_ManagerQuest != None
+            dynEvents = FR_ManagerQuest.IsDynamicEventsEnabled()
+        EndIf
+        If dynEvents
+            RollDynamicSiteEvent()
+            cycleCredits = ApplyEventModifier(cycleCredits)
+            ; Natural +/-15% daily market & operations variance
+            cycleCredits = (cycleCredits * Utility.RandomInt(85, 115)) / 100
+        Else
+            ActiveEventCode = 0
+            EventCyclesLeft = 0
+        EndIf
+
+        LastCyclePayout = cycleCredits
         PendingCredits += cycleCredits
         PendingSupplyCycles += 1
         If GrowthLevel >= 3
             PendingSupplyCycles += 1
         EndIf
+        If dynEvents && (ActiveEventCode == 1 || ActiveEventCode == 6)
+            PendingSupplyCycles += 1
+        EndIf
 
         If AutoExpand && GrowthLevel < 3
             CyclesSinceGrowth += 1
+            If dynEvents && ActiveEventCode == 2
+                CyclesSinceGrowth += 1
+            EndIf
             Int reqCycles = GetCyclesRequiredForNextGrowth()
             If CyclesSinceGrowth >= reqCycles
                 AdvanceSiteGrowth(true)

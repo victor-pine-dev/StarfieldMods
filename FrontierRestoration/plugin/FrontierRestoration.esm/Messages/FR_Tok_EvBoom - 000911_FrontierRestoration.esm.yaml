@@ -1,0 +1,11 @@
+FormKey: 000911:FrontierRestoration.esm
+EditorID: FR_Tok_EvBoom
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Boom Cycle (+45%, +1 crate)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Boom Cycle (+45%, +1 crate)</font>'
+Flags: []
+BNAM: 4294967295

@@ -15,15 +15,21 @@ BodyTexts:
 - Text:
     TargetLanguage: English
     Value: |-
-      Sites: <Token.Name=TotalSites>  |  Pending: <Token.Name=TotalPendCr> cr
-      (Supply crates go to each Yield Locker)
+      Sites: <Token.Name=TotalSites>
+      Total Pending: <Token.Name=TotalPendCr> cr (crates go to each Yield Locker)
 
-      #1: <Token.Name=S0Role>  |  Lv <Token.Name=S0Growth>/3  |  Staff <Token.Name=S0Staff>  |  <Token.Name=S0PendCr> cr
-      #2: <Token.Name=S1Role>  |  Lv <Token.Name=S1Growth>/3  |  Staff <Token.Name=S1Staff>  |  <Token.Name=S1PendCr> cr
-      #3: <Token.Name=S2Role>  |  Lv <Token.Name=S2Growth>/3  |  Staff <Token.Name=S2Staff>  |  <Token.Name=S2PendCr> cr
-      #4: <Token.Name=S3Role>  |  Lv <Token.Name=S3Growth>/3  |  Staff <Token.Name=S3Staff>  |  <Token.Name=S3PendCr> cr
-      #5: <Token.Name=S4Role>  |  Lv <Token.Name=S4Growth>/3  |  Staff <Token.Name=S4Staff>  |  <Token.Name=S4PendCr> cr
-      #6: <Token.Name=S5Role>  |  Lv <Token.Name=S5Growth>/3  |  Staff <Token.Name=S5Staff>  |  <Token.Name=S5PendCr> cr
+      #1: <Token.Name=S0Role> (Lv <Token.Name=S0Growth>/3, Staff <Token.Name=S0Staff>, <Token.Name=S0PendCr> cr)
+        <Token.Name=S0EvTok>
+      #2: <Token.Name=S1Role> (Lv <Token.Name=S1Growth>/3, Staff <Token.Name=S1Staff>, <Token.Name=S1PendCr> cr)
+        <Token.Name=S1EvTok>
+      #3: <Token.Name=S2Role> (Lv <Token.Name=S2Growth>/3, Staff <Token.Name=S2Staff>, <Token.Name=S2PendCr> cr)
+        <Token.Name=S2EvTok>
+      #4: <Token.Name=S3Role> (Lv <Token.Name=S3Growth>/3, Staff <Token.Name=S3Staff>, <Token.Name=S3PendCr> cr)
+        <Token.Name=S3EvTok>
+      #5: <Token.Name=S4Role> (Lv <Token.Name=S4Growth>/3, Staff <Token.Name=S4Staff>, <Token.Name=S4PendCr> cr)
+        <Token.Name=S4EvTok>
+      #6: <Token.Name=S5Role> (Lv <Token.Name=S5Growth>/3, Staff <Token.Name=S5Staff>, <Token.Name=S5PendCr> cr)
+        <Token.Name=S5EvTok>
   UseTemplatedText: False
 MenuItems:
 - Text:

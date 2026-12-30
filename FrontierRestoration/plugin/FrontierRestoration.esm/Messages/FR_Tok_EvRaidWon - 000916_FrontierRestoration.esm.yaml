@@ -1,0 +1,11 @@
+FormKey: 000916:FrontierRestoration.esm
+EditorID: FR_Tok_EvRaidWon
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Raid Repelled (+30% bounty)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Raid Repelled (+30% bounty)</font>'
+Flags: []
+BNAM: 4294967295

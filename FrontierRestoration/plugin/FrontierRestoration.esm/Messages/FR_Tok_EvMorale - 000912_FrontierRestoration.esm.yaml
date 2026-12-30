@@ -1,0 +1,11 @@
+FormKey: 000912:FrontierRestoration.esm
+EditorID: FR_Tok_EvMorale
+FormVersion: 582
+Description:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Crew Surge (+25%, +1 growth)</font>'
+Name:
+  TargetLanguage: English
+  Value: '<font color="#16A34A">Crew Surge (+25%, +1 growth)</font>'
+Flags: []
+BNAM: 4294967295
