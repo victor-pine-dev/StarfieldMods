@@ -45,6 +45,7 @@ class ExchangeTradeCard {
     static var lastSeenSelIdx:Int;
     static var activeMode:Int; // 0=none, 1=commodityList, 2=orderDesk, 3=bestRoutes, 4=contracts
     static var activeView:Dynamic;
+    static var activeData:Dynamic;
     static var cachedFont:String;
 
     static var NAMES:Array<String>;
@@ -201,6 +202,7 @@ class ExchangeTradeCard {
             var body:String = asStr(data.sBody);
             var hasIcons:Bool = (data.aIcons != null && data.aIcons.length > 0);
             activeView = view;
+            activeData = data;
             lastSeenSelIdx = -999;
 
             if (hasIcons && data.bUseKioskLongEntry) {
@@ -256,6 +258,7 @@ class ExchangeTradeCard {
 
     static function restoreVanillaLayout(view:Dynamic, data:Dynamic):Void {
         try {
+            activeData = null;
             var hasBody:Bool = (data.sBody != null && asStr(data.sBody).length > 0);
             if (view.PageContents_mc != null) {
                 view.PageContents_mc.x = 236.0;
@@ -266,6 +269,9 @@ class ExchangeTradeCard {
                     view.PageContentMask.height = (data.aIcons == null || data.aIcons.length == 0) ? 564.0 : 240.0;
                 }
             }
+            if (view.PageIndicator != null) {
+                view.PageIndicator.visible = true;
+            }
             if (view.KioskButtonListContainer_mc != null) {
                 view.KioskButtonListContainer_mc.x = hasBody ? 591.0 : 589.5;
                 view.KioskButtonListContainer_mc.y = hasBody ? 561.1 : 337.1;
@@ -275,7 +281,7 @@ class ExchangeTradeCard {
 
     static function applyModTwoColumnLayout(view:Dynamic, data:Dynamic):Void {
         try {
-            // Left Column: x=55, y=170, mask=655x710 px
+            // 1. Left Column: x=55, y=170, mask=655x710 px (ZERO private KioskView calls!)
             if (view.PageContents_mc != null) {
                 view.PageContents_mc.x = 55.0;
                 view.PageContents_mc.y = 170.0;
@@ -284,19 +290,35 @@ class ExchangeTradeCard {
                     view.PageContentMask.height = 710.0;
                 }
             }
-            // Reflow body text at 655 px width and crisp 25 px size (preserving all inline HTML colors)
-            if (data.sBody != null && asStr(data.sBody).length > 0) {
-                if (view.PageContentMask != null) view.PageContentMask.height = 960.0;
-                view.ClearBodyText();
-                view.SetBodyText(data.sBody);
-                tuneBodyTextSize(view, 25);
-                if (view.PageContentMask != null) view.PageContentMask.height = 710.0;
-                if (view.PageIndicator != null && view.Pages != null) {
-                    view.PageIndicator.UpdateIndicators(view.Pages.length);
+            // Reflow full body text cleanly into child 0 at 655x710 px @ 25 px (preserving all inline HTML colors)
+            var bodyStr:String = asStr(data.sBody);
+            if (bodyStr.length > 0 && view.PageContent != null && view.PageContent.numChildren > 0) {
+                var pc:Dynamic = view.PageContent;
+                var n:Int = pc.numChildren;
+                for (i in 0...n) {
+                    var ch:Dynamic = pc.getChildAt(i);
+                    if (ch == null) continue;
+                    if (i == 0 && ch.Text_tf != null) {
+                        ch.visible = true;
+                        ch.x = 0.0;
+                        ch.y = 0.0;
+                        var tf:TextField = ch.Text_tf;
+                        tf.width = 655.0;
+                        tf.height = 710.0;
+                        tf.multiline = true;
+                        tf.wordWrap = true;
+                        tf.htmlText = bodyStr;
+                        var fmt = new TextFormat();
+                        fmt.size = 25;
+                        fmt.leading = 6;
+                        tf.setTextFormat(fmt);
+                    } else {
+                        ch.visible = false;
+                    }
                 }
-                view.SetPage(0);
+                if (view.PageIndicator != null) view.PageIndicator.visible = false;
             }
-            // Right Column: x=780, y=170 using Mod-Only Frame 3 (uniform 0.72 scale -> 1,045 x 54 px crisp 24.5 px rows)
+            // 2. Right Column: x=780, y=170 using Mod-Only Frame 3 (uniform 0.72 scale -> 1,045 x 54 px crisp 24.5 px rows)
             if (view.KioskButtonListContainer_mc != null) {
                 view.KioskButtonListContainer_mc.x = 780.0;
                 view.KioskButtonListContainer_mc.y = 170.0;
@@ -305,6 +327,7 @@ class ExchangeTradeCard {
             if (view.ButtonList != null) {
                 view.ButtonList.gotoAndStop(3);
                 view.ButtonList.UpdateContainerRect();
+                view.ButtonList.RecreateEntryClips();
                 view.ButtonList.InitializeEntries(data.aIcons);
                 if (view.ButtonList.selectedIndex < 0) {
                     view.ButtonList.SetInitSelection();
@@ -323,6 +346,7 @@ class ExchangeTradeCard {
                     view.PageContentMask.height = 564.0;
                 }
             }
+            if (view.PageIndicator != null) view.PageIndicator.visible = true;
             if (data.sBody != null && asStr(data.sBody).length > 0) {
                 tuneBodyTextSize(view, 26);
             }
@@ -341,7 +365,6 @@ class ExchangeTradeCard {
                 var ch:Dynamic = pc.getChildAt(i);
                 if (ch != null && ch.Text_tf != null) {
                     var tf:TextField = ch.Text_tf;
-                    tf.defaultTextFormat = fmt;
                     tf.setTextFormat(fmt);
                 }
             }
@@ -351,8 +374,8 @@ class ExchangeTradeCard {
     public static function onFocusChanged(view:Dynamic):Void {
         try {
             ensureInit();
-            if (view == null || view.KioskData == null) return;
-            var data:Dynamic = view.KioskData;
+            if (view == null || activeData == null) return;
+            var data:Dynamic = activeData;
             if (!data.bUseKioskLongEntry) {
                 hideCard(view);
                 return;
@@ -396,20 +419,20 @@ class ExchangeTradeCard {
 
     static function onEnterFrameTick(e:Event):Void {
         try {
-            if (activeView == null || activeView.KioskData == null) return;
+            if (activeView == null || activeData == null) return;
             if (activeMode != 1 && activeMode != 3 && activeMode != 4) return;
             var bl:Dynamic = activeView.ButtonList;
             if (bl == null) return;
             var idx:Int = bl.selectedIndex;
             if (idx != lastSeenSelIdx) {
                 lastSeenSelIdx = idx;
-                var body:String = asStr(activeView.KioskData.sBody);
+                var body:String = asStr(activeData.sBody);
                 if (activeMode == 1) {
                     renderFromHoveredRow(activeView, body);
                 } else if (activeMode == 3) {
                     renderFromHoveredRoute(activeView, body);
                 } else if (activeMode == 4) {
-                    var hdr:String = trimStr(asStr(activeView.KioskData.sHeader)).toUpperCase();
+                    var hdr:String = trimStr(asStr(activeData.sHeader)).toUpperCase();
                     renderFromHoveredContract(activeView, body, hdr.indexOf("RUSH") >= 0);
                 }
             }
@@ -504,13 +527,13 @@ class ExchangeTradeCard {
             entry = view.ButtonList.selectedEntry;
             if (entry == null) {
                 var idx:Int = view.ButtonList.selectedIndex;
-                if (idx >= 0 && view.KioskData != null && view.KioskData.aIcons != null && idx < view.KioskData.aIcons.length) {
-                    entry = view.KioskData.aIcons[idx];
+                if (idx >= 0 && activeData != null && activeData.aIcons != null && idx < activeData.aIcons.length) {
+                    entry = activeData.aIcons[idx];
                 }
             }
         }
-        if (entry == null && view.KioskData != null && view.KioskData.aIcons != null && view.KioskData.aIcons.length > 0) {
-            entry = view.KioskData.aIcons[0];
+        if (entry == null && activeData != null && activeData.aIcons != null && activeData.aIcons.length > 0) {
+            entry = activeData.aIcons[0];
         }
         return entry;
     }
